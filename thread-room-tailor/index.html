@@ -75,6 +75,19 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
 .days div{position:relative}.days input{position:absolute;opacity:0;pointer-events:none}
 .days input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
 .vnote{font-size:16px;color:var(--slate);margin:12px 0 0}
+.fabrics{margin-top:6px}
+.fabrics[hidden]{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.fgrid div{position:relative}
+.fgrid input{position:absolute;opacity:0;pointer-events:none}
+.fgrid label{display:flex;flex-direction:column;height:100%;border:1px solid var(--silver);background:#fff;cursor:pointer;overflow:hidden}
+.fgrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
+.fgrid label span{padding:8px 10px 10px;font-weight:600;font-size:16px;line-height:1.25}
+.fgrid label small{display:block;font-weight:400;font-size:14px;color:var(--slate);margin-top:2px}
+.fgrid .none{align-items:center;justify-content:center;text-align:center;min-height:140px}
+.fgrid input:checked+label{border:3px solid var(--navy)}
+.fgrid input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.fgrid .out{opacity:.55}
 .who{display:grid;gap:12px;margin-top:22px}
 .who label{display:grid;gap:4px;font-weight:600;font-size:17px}
 .who input,.who select{min-height:52px;border:1px solid var(--silver);padding:0 12px;background:#fff;width:100%}
@@ -170,6 +183,11 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
       <div class="who">
         <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
         <label for="c-fab">Fabric<select id="c-fab" name="fabric"><option>I'll bring my own</option><option>Show me what you have</option></select></label>
+      </div>
+      <div class="fabrics" id="fabrics" hidden>
+        <p class="q" id="q-fab">Pick a fabric you like</p>
+        <div class="fgrid" role="radiogroup" aria-labelledby="q-fab" id="fgrid"></div>
+        <p class="vnote" id="fnote">Colours on screen can look different from the cloth. We'll show you the real piece at the fitting.</p>
       </div>
       <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button class="send" type="submit" id="send">Send card to the tailor</button>
@@ -367,15 +385,41 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
   const pick = (s, id, mode) => {
     sec = s; gid = id; f.querySelector(`[name=sec][value=${s}]`).checked = true;
     if (mode) { f.querySelector(`[name=mode][value=${mode}]`).checked = true; setMode(mode); }
-    buildGarments(); buildMeas(); save();
+    buildGarments(); buildMeas(); buildFabrics(); save();
     f.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
   };
   $('bookvisit').onclick = () => pick(sec, gid, 'visit');
-  f.querySelectorAll('[name=sec]').forEach(r => r.addEventListener('change', () => { sec = r.value; buildGarments(); buildMeas(); save(); }));
+  f.querySelectorAll('[name=sec]').forEach(r => r.addEventListener('change', () => { sec = r.value; buildGarments(); buildMeas(); buildFabrics(); save(); }));
   f.querySelectorAll('[name=mode]').forEach(r => r.addEventListener('change', () => setMode(r.value)));
+
+  // Fabric gallery. The studio edits fabrics.json from admin.html; customers only read it.
+  let FAB = [];
+  const fabBox = $('fabrics'), fgrid = $('fgrid');
+  const buildFabrics = () => {
+    const keep = val('fabpick');
+    fgrid.innerHTML = '';
+    const list = FAB.filter(x => x.inStock !== false && (!x.for || !x.for.length || x.for.includes(sec)));
+    const add = (id, html, cls) => {
+      const d = document.createElement('div');
+      d.innerHTML = `<input type="radio" name="fabpick" id="fp-${id}"><label for="fp-${id}" class="${cls || ''}">${html}</label>`;
+      d.querySelector('input').value = id; fgrid.appendChild(d);
+    };
+    list.forEach(x => {
+      const safe = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      add(x.id, `<img src="${safe(x.image)}" alt="" loading="lazy"><span>${safe(x.name)}<small>${safe(x.type)}</small></span>`);
+    });
+    add('studio', '<span>Not sure yet<small>Show me at the studio</small></span>', 'none');
+    const pickEl = fgrid.querySelector(`[name=fabpick][value="${keep}"]`) || fgrid.querySelector('[name=fabpick][value=studio]');
+    pickEl.checked = true;
+    $('fnote').textContent = list.length ? 'Colours on screen can look different from the cloth. We\'ll show you the real piece at the fitting.' : 'No fabrics are listed for this section yet. We\'ll show you what we have at the studio.';
+  };
+  const fabName = () => { const id = val('fabpick'); const x = FAB.find(y => y.id === id); return x ? `${x.name} (${x.type})` : 'Not sure yet, show me at the studio'; };
+  f.elements.fabric.addEventListener('change', () => { fabBox.hidden = f.elements.fabric.value !== 'Show me what you have'; });
+  fetch('fabrics.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).then(j => { FAB = Array.isArray(j) ? j : []; buildFabrics(); }).catch(() => buildFabrics());
 
   const save = () => { try { localStorage.setItem('thread-room-card2', JSON.stringify({ sec, gid, vals, name: f.elements.name.value.trim() })); } catch (_) {} };
   f.elements.name.addEventListener('input', save);
+  const fabText = () => f.elements.fabric.value === 'Show me what you have' ? 'Show me what you have. I like: ' + fabName() : f.elements.fabric.value;
   const m = $('cmsg');
   const fail = (msg, el) => { m.textContent = msg; m.classList.add('err'); if (el) el.focus(); };
   f.addEventListener('submit', e => {
@@ -387,11 +431,11 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
       if (!val('slot')) return fail('Pick morning, afternoon or evening.', f.querySelector('[name=slot]'));
       if (!name) return fail('Add your name.', f.elements.name);
       const day = new Date(val('day') + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
-      text = `Hello Thread Room, I would like to come in to be measured.\nFor: ${who}, ${g.n}\nDay: ${day}, ${val('slot').toLowerCase()}\nFabric: ${f.elements.fabric.value}\nName: ${name}`;
+      text = `Hello Thread Room, I would like to come in to be measured.\nFor: ${who}, ${g.n}\nDay: ${day}, ${val('slot').toLowerCase()}\nFabric: ${fabText()}\nName: ${name}`;
     } else {
       if (!name) return fail('Add your name so we know whose card it is.', f.elements.name);
       const lines = keys(g).map(k => `${label(k)}: ${vals[k] ? vals[k] + ' cm' : 'take at fitting'}`).join('\n');
-      text = `Hello Thread Room, here is my measurement card.\nFor: ${who}, ${g.n}\n${lines}\nFabric: ${f.elements.fabric.value}\nName: ${name}`;
+      text = `Hello Thread Room, here is my measurement card.\nFor: ${who}, ${g.n}\n${lines}\nFabric: ${fabText()}\nName: ${name}`;
     }
     save();
     window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
