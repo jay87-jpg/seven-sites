@@ -4,241 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Inkhouse print desk, set up your print job (sample)</title>
-<meta name="description" content="Sample print shop site. Pick a product, paper and quantity, see a live preview and send the job spec on WhatsApp.">
+<title>Inkhouse print shop, order your printing in 4 steps (sample)</title>
+<meta name="description" content="Sample print shop site. Choose what to print, how many and how the design reaches us, then send the order on WhatsApp.">
 <link rel="canonical" href="https://jay87-jpg.github.io/seven-sites/inkhouse-print/">
-<meta property="og:title" content="Inkhouse print desk (sample)">
-<meta property="og:description" content="Set up a print job with a live preview. Sample site.">
-<meta name="theme-color" content="#E7E7E2">
+<meta property="og:title" content="Inkhouse print shop (sample)">
+<meta property="og:description" content="Order printing in four short steps. Sample site.">
+<meta name="theme-color" content="#1F1D1E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Inkhouse (sample)","description":"Sample site for a print shop. Replace with real details before launch."}</script>
 <style>
-:root{--desk:#E7E7E2;--panel:#FFFFFF;--line:#C9C9C2;--k:#1F1D1E;--c:#0093CB;--m:#D1006F;--y:#F4D800;--muted:#55534F}
+:root{--desk:#ECECE7;--white:#FFFFFF;--line:#C9C9C2;--k:#1F1D1E;--c:#0093CB;--m:#D1006F;--y:#F4D800;--muted:#55534F}
 *{box-sizing:border-box}
-body{margin:0;background:var(--desk);color:var(--k);font:400 18px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-button,input,select{font:inherit;color:inherit}
+body{margin:0;background:var(--desk);color:var(--k);font:400 19px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--m);outline-offset:2px}
 .skip{position:absolute;left:12px;top:-80px;background:var(--y);padding:10px 16px;z-index:9}
 .skip:focus{top:12px}
-.toolbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--k);color:#fff;position:sticky;top:0;z-index:5}
-.toolbar .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px}
-.toolbar .logo i{width:10px;height:20px;display:inline-block}
-.toolbar .tag{font-size:14px;color:#D8D6D0;margin-left:4px}
-.toolbar a{margin-left:auto;color:#fff;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #6D6A66;text-decoration:none;font-size:16px}
-h1{font:400 clamp(34px,4.5vw,54px)/1 Anton,sans-serif;letter-spacing:.01em;margin:0}
-.ws{display:grid;grid-template-columns:340px minmax(0,1fr) 300px;gap:0;min-height:calc(100vh - 64px)}
-.opts{background:var(--panel);border-right:1px solid var(--line);padding:22px 20px 40px;overflow:auto}
-.opts .intro{color:var(--muted);margin:10px 0 20px;font-size:17px}
-.grp{border:0;margin:0 0 22px;padding:0}
-.grp legend,.lab{font-weight:700;font-size:15px;color:var(--muted);margin-bottom:8px;padding:0;display:block}
-.prod{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.prod input,.fin input,.sides input{position:absolute;opacity:0}
-.prod div,.fin div,.sides div{position:relative}
-.prod label{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);min-height:62px;cursor:pointer;font-weight:500;font-size:16px;line-height:1.2}
-.prod label small{color:var(--muted);font-weight:400;font-size:14px}
-.prod input:checked+label,.sides input:checked+label{border:2px solid var(--k);background:#F6F6F2}
-.prod input:focus-visible+label,.fin input:focus-visible+label,.sides input:focus-visible+label{outline:3px solid var(--m)}
-.fin{display:flex;gap:8px}
-.fin label{display:grid;place-items:center;gap:4px;width:84px;min-height:84px;border:1px solid var(--line);cursor:pointer;font-size:15px;padding:6px}
-.fin label span{width:40px;height:30px;border:1px solid var(--line)}
-.fin .matte span{background:#F1F0EB}
-.fin .gloss span{background:linear-gradient(135deg,#fff 0 35%,#E3E3DE 45%,#fff 55%)}
-.fin .tex span{background:repeating-linear-gradient(45deg,#EFEDE6 0 2px,#E2DFD6 2px 4px)}
-.fin input:checked+label{border:2px solid var(--k)}
-.sides{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.sides label{display:grid;place-items:center;min-height:50px;border:1px solid var(--line);cursor:pointer}
-.fld{display:grid;gap:4px;margin-bottom:14px}
-.fld input{min-height:50px;border:1px solid var(--line);padding:0 12px;background:#fff;font-size:18px}
-.qty{display:grid;grid-template-columns:50px 1fr 50px;border:1px solid var(--line)}
-.qty button{border:0;background:#F1F0EB;font-size:24px;cursor:pointer;min-height:50px}
-.qty input{border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;min-height:50px;font-size:20px;width:100%}
-/* canvas */
-.canvas{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;background-image:linear-gradient(#DADAD4 1px,transparent 1px),linear-gradient(90deg,#DADAD4 1px,transparent 1px);background-size:24px 24px;position:relative;min-width:0}
-.canvas .zoomtag{position:absolute;left:16px;top:12px;font-size:14px;color:var(--muted);background:var(--desk);padding:2px 8px}
-.bleedtoggle{position:absolute;right:16px;top:8px;display:flex;align-items:center;gap:8px;font-size:15px;background:var(--desk);padding:2px 8px;min-height:44px}
-.bleedtoggle input{width:22px;height:22px}
-.art{position:relative;background:#fff;box-shadow:0 14px 30px rgba(31,29,30,.18);transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),border-radius .35s;display:flex;flex-direction:column;justify-content:center;padding:max(12px,6%) max(12px,6%) max(12px,6%) max(24px,13%);overflow:hidden}
-.art.gloss::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none}
-.art.tex{background:repeating-linear-gradient(45deg,#FBFAF6 0 2px,#F2F0E8 2px 4px)}
-.art .bar{position:absolute;left:0;top:0;bottom:0;width:7%;background:var(--c)}
-.art .nm{font:400 clamp(22px,3.2vw,44px)/1 Anton,sans-serif;position:relative;z-index:1;overflow-wrap:anywhere}
-.art .ln{font-size:clamp(13px,1.4vw,18px);color:var(--muted);position:relative;z-index:1;margin-top:6px;overflow-wrap:anywhere}
-.art .dot{position:absolute;right:8%;bottom:10%;width:18%;aspect-ratio:1;border-radius:50%;background:var(--m);mix-blend-mode:multiply}
-.art .dot2{position:absolute;right:16%;bottom:16%;width:14%;aspect-ratio:1;border-radius:50%;background:var(--y);mix-blend-mode:multiply}
-.bleed{position:absolute;inset:-12px;border:1px dashed var(--m);pointer-events:none;display:none}
-.safe{position:absolute;inset:12px;border:1px dashed var(--c);pointer-events:none;display:none}
-.showbleed .bleed,.showbleed .safe{display:block}
-.wrapart{position:relative}
-.crop{position:absolute;width:18px;height:18px;border-color:var(--k);border-style:solid;border-width:0}
-.crop.tl{left:-28px;top:-28px;border-right-width:1px;border-bottom-width:1px}
-.crop.tr{right:-28px;top:-28px;border-left-width:1px;border-bottom-width:1px}
-.crop.bl{left:-28px;bottom:-28px;border-right-width:1px;border-top-width:1px}
-.crop.br{right:-28px;bottom:-28px;border-left-width:1px;border-top-width:1px}
-.dims{margin-top:40px;font-size:15px;color:var(--muted);text-align:center}
-.legend{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
-/* spec */
-.spec{background:var(--panel);border-left:1px solid var(--line);padding:22px 20px 40px;display:flex;flex-direction:column;gap:16px}
-.spec h2{font-size:15px;color:var(--muted);margin:0;font-weight:700}
-.spec dl{margin:0;border-top:1px solid var(--line)}
-.spec dl div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
-.spec dt{color:var(--muted)}
-.spec dd{margin:0;font-weight:500;text-align:right}
-.send{min-height:58px;border:0;background:var(--k);color:#fff;font-weight:700;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-.send i{width:8px;height:18px;display:inline-block}
-.smsg{font-size:16px;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--k);color:#fff}
+.logo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px}
+.logo i{width:9px;height:20px;display:inline-block}
+.bar a{margin-left:auto;color:#fff;min-height:46px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #77736E;text-decoration:none;font-size:17px;white-space:nowrap}
+.note{font-size:15px;color:var(--muted);text-align:center;padding:8px 16px;margin:0;background:var(--white);border-bottom:1px solid var(--line)}
+.page{width:min(1080px,100% - 32px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;padding:36px 0 60px}
+h1{font:400 clamp(40px,6vw,64px)/1 Anton,sans-serif;margin:0;letter-spacing:.01em}
+.lead{font-size:21px;color:var(--muted);margin:12px 0 30px;max-width:36ch}
+.step{border:0;margin:0 0 34px;padding:0;min-width:0}
+.step legend{display:flex;align-items:center;gap:12px;font-weight:700;font-size:23px;margin-bottom:14px;padding:0}
+.step legend b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--k);color:#fff;font-size:18px;flex:none}
+.hint{margin:-6px 0 14px;color:var(--muted);font-size:17px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt label{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 40px 14px 14px;background:var(--white);border:2px solid var(--line);border-radius:10px;cursor:pointer;min-height:64px}
+.opt label strong{font-size:19px;font-weight:700}
+.opt label span{font-size:16px;color:var(--muted);line-height:1.35}
+.opt svg{width:56px;height:44px;margin-bottom:4px}
+.opt input:checked+label{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k);background:#FAFAF6}
+.opt input:checked+label::after{content:"";position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
+.opt input:focus-visible+label{outline:3px solid var(--m);outline-offset:2px}
+.qty{display:flex;flex-wrap:wrap;gap:10px}
+.qty .opt label{min-width:88px;padding:0 16px;align-items:center;justify-content:center;font-weight:700;font-size:19px;min-height:56px}
+.qty .opt input:checked+label::after{display:none}
+.qty .opt input:checked+label{background:var(--k);color:#fff}
+.fld.other{display:none}
+.fld.other.show{display:grid}
+.fld{display:grid;gap:6px;margin-top:12px}
+.fld label{font-weight:700;font-size:17px}
+.fld label span{font-weight:400;color:var(--muted)}
+.fld input,.fld textarea{min-height:54px;border:2px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff;font-size:19px;width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.ticket{position:sticky;top:20px;background:var(--white);border-radius:14px;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(31,29,30,.1);overflow:hidden}
+.ticket .top{height:8px;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,var(--k) 75%)}
+.ticket .in{padding:20px 22px 22px}
+.ticket h2{font:400 28px/1 Anton,sans-serif;margin:0 0 14px}
+.shape{height:150px;display:grid;place-items:center;background:var(--desk);border-radius:10px;margin-bottom:14px;position:relative}
+.shape div{background:#fff;border:2px solid var(--k);transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),border-radius .3s;position:relative;overflow:hidden}
+.shape div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14%;background:var(--c)}
+.shape small{position:absolute;bottom:6px;right:10px;font-size:14px;color:var(--muted)}
+.ticket dl{margin:0}
+.ticket dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.ticket dt{color:var(--muted)}
+.ticket dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.ticket dd.empty{color:#6E6B64;font-weight:400}
+.send{margin-top:18px;width:100%;min-height:58px;border:0;border-radius:10px;background:var(--k);color:#fff;font-weight:700;font-size:19px;cursor:pointer}
+.send:active{transform:scale(.98)}
+.smsg{margin:12px 0 0;font-size:16px;font-weight:500}
 .smsg:empty{display:none}
-.spec .note{font-size:15px;color:var(--muted)}
-.spec .call{font-weight:700;font-size:20px;color:var(--k);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.check{background:var(--k);color:#fff;padding:40px 20px}
-.check .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.check h2{font:400 34px/1 Anton,sans-serif;margin:0 0 20px;max-width:1000px;margin-inline:auto}
-.check b{display:block;font-size:20px;margin-bottom:4px}
-.check p{margin:0;color:#D8D6D0}
-.foot{text-align:center;font-size:15px;color:var(--muted);padding:20px 16px 40px}
-@media (max-width:1100px){.ws{grid-template-columns:300px minmax(0,1fr)}.spec{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}}
-@media (max-width:760px){
-  .ws{grid-template-columns:1fr}
-  .canvas{order:-1;position:sticky;top:64px;z-index:3;min-height:0;height:min(42vh,300px);padding:18px 16px;border-bottom:1px solid var(--line);background-color:var(--desk)}
-  .opts{border-right:0}
-  .dims{margin-top:24px}
-  .legend,.zoomtag{display:none}
-  .bleedtoggle{top:auto;bottom:4px;right:10px}
-  .dims{align-self:flex-start;margin-top:30px}
-  .spec{display:flex;padding-bottom:110px}
-  .sendbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);z-index:6}
-  .sendbar .send{width:100%}
-  .check .in{grid-template-columns:1fr}
-}
+.smsg.err{color:#A1004F}
+.after{font-size:16px;color:var(--muted);margin:12px 0 0}
+.shop{background:var(--k);color:#fff;padding:44px 0}
+.shop .in{width:min(1080px,100% - 32px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.shop h2{font:400 30px/1 Anton,sans-serif;margin:0 0 10px}
+.shop p{margin:0;color:#DAD8D2}
+.shop a{color:#fff;font-weight:700;font-size:24px;text-decoration:none;min-height:46px;display:inline-flex;align-items:center}
+.foot{text-align:center;font-size:15px;color:var(--muted);padding:18px 16px 30px}
+@media (max-width:900px){.page{grid-template-columns:1fr;gap:10px;padding-bottom:20px}.ticket{position:static}.shop .in{grid-template-columns:1fr}}
+@media (max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.two{grid-template-columns:1fr}.shape{height:120px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#opts">Skip to job options</a>
-<header class="toolbar"><span class="logo"><i style="background:#0093CB"></i><i style="background:#D1006F"></i><i style="background:#F4D800"></i><i style="background:#fff"></i> Inkhouse</span><span class="tag">Sample site</span><a href="tel:+910000000000">Call the shop</a></header>
-<main class="ws" id="main">
-  <form class="opts" id="opts" novalidate>
-    <h1>Set up your print job</h1>
-    <p class="intro">Pick what to print. The preview changes as you go. Send the spec, then attach your file in the chat.</p>
-    <fieldset class="grp"><legend>Product</legend>
-      <div class="prod">
-        <div><input type="radio" name="prod" id="p1" value="card" checked><label for="p1">Visiting cards<small>90 × 54 mm</small></label></div>
-        <div><input type="radio" name="prod" id="p2" value="flyer"><label for="p2">Flyer<small>A5, 148 × 210 mm</small></label></div>
-        <div><input type="radio" name="prod" id="p3" value="poster"><label for="p3">Poster<small>A3, 297 × 420 mm</small></label></div>
-        <div><input type="radio" name="prod" id="p4" value="sticker"><label for="p4">Round stickers<small>50 mm across</small></label></div>
-        <div><input type="radio" name="prod" id="p5" value="banner"><label for="p5">Flex banner<small>Size to order</small></label></div>
-        <div><input type="radio" name="prod" id="p6" value="invite"><label for="p6">Wedding card<small>Folded, with envelope</small></label></div>
+<a class="skip" href="#order">Skip to the order form</a>
+<header class="bar"><span class="logo"><i style="background:#0093CB"></i><i style="background:#D1006F"></i><i style="background:#F4D800"></i><i style="background:#fff"></i>&nbsp;Inkhouse</span><a href="tel:+910000000000">Call the shop</a></header>
+<p class="note">Sample site for a made-up print shop. Products and the phone number are placeholders.</p>
+
+<main class="page" id="main">
+  <form id="order" novalidate>
+    <h1>Order your printing</h1>
+    <p class="lead">Four quick steps. We reply on WhatsApp with the price and a proof before anything is printed.</p>
+
+    <fieldset class="step"><legend><b>1</b>What do you want printed?</legend>
+      <div class="choices">
+        <div class="opt"><input type="radio" name="prod" id="p1" value="card" checked><label for="p1"><svg viewBox="0 0 56 44" aria-hidden="true"><rect x="4" y="9" width="48" height="28" rx="3" fill="#fff" stroke="#1F1D1E" stroke-width="2"/><rect x="4" y="9" width="7" height="28" fill="#0093CB"/></svg><strong>Visiting cards</strong><span>Pocket size</span></label></div>
+        <div class="opt"><input type="radio" name="prod" id="p2" value="flyer"><label for="p2"><svg viewBox="0 0 56 44" aria-hidden="true"><rect x="16" y="2" width="26" height="38" fill="#fff" stroke="#1F1D1E" stroke-width="2"/><path d="M21 10h16M21 16h12" stroke="#D1006F" stroke-width="3"/></svg><strong>Flyers</strong><span>Half a sheet of A4</span></label></div>
+        <div class="opt"><input type="radio" name="prod" id="p3" value="poster"><label for="p3"><svg viewBox="0 0 56 44" aria-hidden="true"><rect x="14" y="1" width="30" height="42" fill="#fff" stroke="#1F1D1E" stroke-width="2"/><circle cx="29" cy="17" r="8" fill="#F4D800"/></svg><strong>Posters</strong><span>For walls and notice boards</span></label></div>
+        <div class="opt"><input type="radio" name="prod" id="p4" value="sticker"><label for="p4"><svg viewBox="0 0 56 44" aria-hidden="true"><circle cx="28" cy="22" r="18" fill="#fff" stroke="#1F1D1E" stroke-width="2"/><circle cx="28" cy="22" r="8" fill="#D1006F"/></svg><strong>Stickers</strong><span>Round, for packs and jars</span></label></div>
+        <div class="opt"><input type="radio" name="prod" id="p5" value="banner"><label for="p5"><svg viewBox="0 0 56 44" aria-hidden="true"><rect x="2" y="14" width="52" height="18" fill="#fff" stroke="#1F1D1E" stroke-width="2"/><path d="M8 23h30" stroke="#0093CB" stroke-width="4"/></svg><strong>Banners</strong><span>Shop fronts and events</span></label></div>
+        <div class="opt"><input type="radio" name="prod" id="p6" value="invite"><label for="p6"><svg viewBox="0 0 56 44" aria-hidden="true"><path d="M8 8h40v30H8z" fill="#fff" stroke="#1F1D1E" stroke-width="2"/><path d="M8 8l20 16 20-16" fill="none" stroke="#1F1D1E" stroke-width="2"/></svg><strong>Wedding cards</strong><span>With envelopes</span></label></div>
       </div>
     </fieldset>
-    <fieldset class="grp"><legend>Paper finish</legend>
-      <div class="fin">
-        <div><input type="radio" name="fin" id="f1" value="Matte" checked><label for="f1" class="matte"><span></span>Matte</label></div>
-        <div><input type="radio" name="fin" id="f2" value="Gloss"><label for="f2" class="gloss"><span></span>Gloss</label></div>
-        <div><input type="radio" name="fin" id="f3" value="Textured"><label for="f3" class="tex"><span></span>Textured</label></div>
-      </div>
+
+    <fieldset class="step"><legend><b>2</b>How many?</legend>
+      <p class="hint">Not sure? Pick the closest. You can change it later.</p>
+      <div class="qty" id="qtys"></div>
+      <div class="fld other" id="otherbox"><label for="qother">Type how many</label><input id="qother" name="qother" inputmode="numeric" maxlength="6"></div>
     </fieldset>
-    <fieldset class="grp" id="sidesgrp"><legend>Sides</legend>
-      <div class="sides">
-        <div><input type="radio" name="sides" id="s1" value="Single sided" checked><label for="s1">Single</label></div>
-        <div><input type="radio" name="sides" id="s2" value="Double sided"><label for="s2">Double</label></div>
+
+    <fieldset class="step"><legend><b>3</b>Do you have a design?</legend>
+      <div class="choices two">
+        <div class="opt"><input type="radio" name="design" id="d1" value="I have a ready design" checked><label for="d1"><strong>Yes, I have one</strong><span>You'll send it in the WhatsApp chat. A PDF works best.</span></label></div>
+        <div class="opt"><input type="radio" name="design" id="d2" value="Please design it for me"><label for="d2"><strong>No, design it for me</strong><span>Tell us what it should say below.</span></label></div>
       </div>
+      <div class="fld"><label for="words">What should it say? <span>(optional)</span></label><textarea id="words" name="words" placeholder="Name, phone number, shop name, event date"></textarea></div>
     </fieldset>
-    <div class="fld"><span class="lab" id="q-l">How many</span><div class="qty" role="group" aria-labelledby="q-l"><button type="button" id="qm" aria-label="Fewer">−</button><input id="qn" name="qty" inputmode="numeric" value="100" aria-labelledby="q-l"><button type="button" id="qp" aria-label="More">+</button></div></div>
-    <div class="fld"><label class="lab" for="t1">Main line on the preview</label><input id="t1" name="line1" value="Your Name" maxlength="40"></div>
-    <div class="fld"><label class="lab" for="t2">Second line</label><input id="t2" name="line2" value="Job title, phone" maxlength="60"></div>
-    <div class="fld"><label class="lab" for="yn">Your name, for the order</label><input id="yn" name="name" autocomplete="name"></div>
+
+    <fieldset class="step"><legend><b>4</b>Your name</legend>
+      <div class="fld" style="margin-top:0"><label for="yn" class="sr">Your name</label><input id="yn" name="name" autocomplete="name" placeholder="So we know who the order is for"></div>
+    </fieldset>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <p class="note" style="font-size:15px;color:var(--muted)">Sizes and finishes shown are sample options. Placeholder: replace with what you really offer.</p>
   </form>
 
-  <section class="canvas" aria-label="Live preview">
-    <span class="zoomtag" id="zoom">Preview, not to scale</span>
-    <label class="bleedtoggle"><input type="checkbox" id="bt"> Show bleed and safe area</label>
-    <div class="wrapart" id="wrapart">
-      <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-      <div class="art" id="art" aria-hidden="true"><span class="bar"></span><span class="nm" id="nm">Your Name</span><span class="ln" id="ln">Job title, phone</span><span class="dot2"></span><span class="dot"></span><span class="bleed"></span><span class="safe"></span></div>
-    </div>
-    <p class="dims" id="dims">90 × 54 mm</p>
-    <p class="legend">Pink dashes: bleed, 3 mm past the edge. Blue dashes: keep text inside.</p>
-  </section>
-
-  <aside class="spec" aria-labelledby="sp-h">
-    <div>
-      <h2 id="sp-h">Job spec</h2>
-      <dl id="specdl"></dl>
-    </div>
-    <div>
-      <div class="sendbar"><button class="send" type="submit" form="opts"><i style="background:#0093CB"></i>Send spec on WhatsApp</button></div>
+  <aside class="ticket" aria-labelledby="t-h">
+    <div class="top"></div>
+    <div class="in">
+      <h2 id="t-h">Your order</h2>
+      <div class="shape" aria-hidden="true"><div id="shape"></div><small id="shapesize"></small></div>
+      <dl>
+        <div><dt>Printing</dt><dd id="o-prod"></dd></div>
+        <div><dt>How many</dt><dd id="o-qty"></dd></div>
+        <div><dt>Design</dt><dd id="o-des"></dd></div>
+        <div><dt>Name</dt><dd id="o-name" class="empty">Not added yet</dd></div>
+      </dl>
+      <button class="send" type="submit" form="order">Send order on WhatsApp</button>
       <p class="smsg" id="smsg" role="status"></p>
-      <p class="note">We reply with the price and a proof. Nothing prints until you say yes.</p>
-      <a class="call" href="tel:+910000000000">+91 00000 00000</a>
-      <p class="note">Sample number. [Owner's name], placeholder. Address and hours: add yours.</p>
+      <p class="after">Nothing is printed or paid for until you say yes to the proof.</p>
     </div>
   </aside>
 </main>
-<section class="check" aria-labelledby="ck-h">
-  <h2 id="ck-h">Before you attach the file</h2>
+
+<section class="shop" aria-label="Contact the shop">
   <div class="in">
-    <div><b>Add 3 mm bleed</b><p>Let colours run past the edge so no white shows after trimming.</p></div>
-    <div><b>Use big images</b><p>Photos saved from social media often print blurry.</p></div>
-    <div><b>Send a PDF</b><p>With fonts embedded, or text turned into outlines.</p></div>
+    <div><h2>Call us</h2><a href="tel:+910000000000">+91 00000 00000</a><p>Sample number. [Owner's name], placeholder.</p></div>
+    <div><h2>Visit</h2><p>Address: add yours.<br>Hours: add yours.</p></div>
+    <div><h2>Good to know</h2><p>Photos saved from social media can print blurry. Send the original file if you can.</p></div>
   </div>
 </section>
 <p class="foot">Inkhouse is a sample site for a made-up print shop.</p>
+
 <script>
 (() => {
   const P = {
-    card:{n:'Visiting cards',w:90,h:54,d:'90 × 54 mm',r:'8px',sides:true},
-    flyer:{n:'Flyer A5',w:148,h:210,d:'A5, 148 × 210 mm',r:'0',sides:true},
-    poster:{n:'Poster A3',w:297,h:420,d:'A3, 297 × 420 mm',r:'0',sides:false},
-    sticker:{n:'Round stickers',w:50,h:50,d:'50 mm across',r:'50%',sides:false},
-    banner:{n:'Flex banner',w:300,h:100,d:'Size to order, shown 3 : 1',r:'0',sides:false},
-    invite:{n:'Wedding card',w:150,h:150,d:'Folded, about 150 × 150 mm',r:'0',sides:true}
+    card:    { n: 'Visiting cards', w: 90, h: 54, r: '6px', size: '90 × 54 mm', q: [100, 250, 500, 1000] },
+    flyer:   { n: 'Flyers', w: 148, h: 210, r: '0', size: 'A5, 148 × 210 mm', q: [100, 500, 1000, 2000] },
+    poster:  { n: 'Posters', w: 297, h: 420, r: '0', size: 'A3, 297 × 420 mm', q: [1, 10, 25, 50] },
+    sticker: { n: 'Stickers', w: 50, h: 50, r: '50%', size: '50 mm round', q: [50, 100, 250, 500] },
+    banner:  { n: 'Banners', w: 300, h: 100, r: '0', size: 'Size to order', q: [1, 2, 5, 10] },
+    invite:  { n: 'Wedding cards', w: 150, h: 150, r: '0', size: 'Folded, with envelope', q: [50, 100, 200, 500] }
   };
-  const f = document.getElementById('opts'), art = document.getElementById('art'), wrap = document.getElementById('wrapart'), canvas = document.querySelector('.canvas');
-  const qn = document.getElementById('qn');
-  const val = n => f.querySelector(`[name="${n}"]:checked`).value;
-  const fit = () => {
-    const p = P[val('prod')];
-    const mob = matchMedia('(max-width:760px)').matches; const cw = canvas.clientWidth - 90, ch = canvas.clientHeight - (mob ? 130 : 190);
-    const s = Math.min(cw / p.w, ch / p.h);
-    art.style.width = Math.max(60, p.w * s) + 'px'; art.style.height = Math.max(40, p.h * s) + 'px';
-    art.style.borderRadius = p.r;
+  const f = document.getElementById('order'), qtys = document.getElementById('qtys'), other = document.getElementById('otherbox');
+  const $ = id => document.getElementById(id);
+  const val = n => (f.querySelector(`[name="${n}"]:checked`) || {}).value;
+  const buildQty = () => {
+    const p = P[val('prod')], keep = val('qty');
+    qtys.innerHTML = '';
+    [...p.q.map(String), 'Other'].forEach((q, i) => {
+      const d = document.createElement('div'); d.className = 'opt';
+      d.innerHTML = `<input type="radio" name="qty" id="q${i}" value="${q}"><label for="q${i}">${q}</label>`;
+      qtys.appendChild(d);
+    });
+    (f.querySelector(`[name=qty][value="${keep}"]`) || f.querySelector('[name=qty]')).checked = true;
   };
+  const qtyText = () => val('qty') === 'Other' ? $('qother').value.trim() : val('qty');
   const render = () => {
-    const k = val('prod'), p = P[k];
-    document.getElementById('sidesgrp').hidden = !p.sides;
-    art.classList.toggle('gloss', val('fin') === 'Gloss'); art.classList.toggle('tex', val('fin') === 'Textured');
-    document.getElementById('nm').textContent = f.elements.line1.value || ' ';
-    document.getElementById('ln').textContent = f.elements.line2.value || ' ';
-    document.getElementById('dims').textContent = p.d;
-    fit();
-    const rows = [['Product', p.n], ['Size', p.d], ['Finish', val('fin')]];
-    if (p.sides) rows.push(['Sides', val('sides')]);
-    rows.push(['Quantity', qn.value || '0']);
-    const dl = document.getElementById('specdl'); dl.innerHTML = '';
-    rows.forEach(([a, b]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; d.append(dt, dd); dl.appendChild(d); });
-    return rows;
+    const p = P[val('prod')];
+    other.classList.toggle('show', val('qty') === 'Other');
+    const s = Math.min(200 / p.w, 100 / p.h), sh = $('shape');
+    sh.style.width = p.w * s + 'px'; sh.style.height = p.h * s + 'px'; sh.style.borderRadius = p.r;
+    $('shapesize').textContent = p.size;
+    $('o-prod').textContent = p.n;
+    const q = qtyText(); $('o-qty').textContent = q || 'Type a number'; $('o-qty').classList.toggle('empty', !q);
+    $('o-des').textContent = val('design') === 'I have a ready design' ? 'I have one' : 'Design it for me';
+    const n = f.elements.name.value.trim(); $('o-name').textContent = n || 'Not added yet'; $('o-name').classList.toggle('empty', !n);
   };
-  f.addEventListener('input', render); f.addEventListener('change', render);
-  const step = d => { const v = Math.max(1, (parseInt(qn.value, 10) || 0) + d); qn.value = v; render(); };
-  document.getElementById('qm').onclick = () => step(-50); document.getElementById('qp').onclick = () => step(50);
-  qn.addEventListener('input', () => { qn.value = qn.value.replace(/\D/g, '').slice(0, 6); });
-  document.getElementById('bt').addEventListener('change', e => wrap.classList.toggle('showbleed', e.target.checked));
-  addEventListener('resize', fit);
-  const m = document.getElementById('smsg');
+  f.addEventListener('change', e => { if (e.target.name === 'prod') buildQty(); render(); if (e.target.name === 'qty' && e.target.value === 'Other') $('qother').focus(); });
+  f.addEventListener('input', render);
+  $('qother').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); render(); });
+  const m = $('smsg');
+  const fail = (msg, el) => { m.textContent = msg; m.classList.add('err'); el.focus(); };
   f.addEventListener('submit', e => {
     e.preventDefault(); if (f.elements.website.value) return;
-    if (!(parseInt(qn.value, 10) > 0)) { m.textContent = 'Add how many you need.'; qn.focus(); return; }
-    if (!f.elements.name.value.trim()) { m.textContent = 'Add your name for the order.'; f.elements.name.focus(); return; }
-    const rows = render();
-    const text = 'Hello Inkhouse, I want to print:\n' + rows.map(([a, b]) => `${a}: ${b}`).join('\n') + `\nName: ${f.elements.name.value.trim()}\nI will attach my file here.`;
-    try { const all = JSON.parse(localStorage.getItem('inkhouse-jobs') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('inkhouse-jobs', JSON.stringify(all)); } catch (_) {}
+    if (!qtyText()) return fail('Step 2: type how many you need.', $('qother'));
+    if (!f.elements.name.value.trim()) return fail('Step 4: add your name.', f.elements.name);
+    const p = P[val('prod')], words = f.elements.words.value.trim();
+    const text = `Hello Inkhouse, I would like to order:\n${p.n} (${p.size})\nHow many: ${qtyText()}\nDesign: ${val('design')}` + (words ? `\nIt should say: ${words}` : '') + `\nName: ${f.elements.name.value.trim()}`;
+    try { const all = JSON.parse(localStorage.getItem('inkhouse-orders') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('inkhouse-orders', JSON.stringify(all)); } catch (_) {}
     window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    m.textContent = 'WhatsApp opened with your spec. Attach your file and press send there.';
+    m.classList.remove('err');
+    m.textContent = val('design') === 'I have a ready design' ? 'WhatsApp opened with your order. Attach your design file there, then press send.' : 'WhatsApp opened with your order. Press send there to finish.';
   });
-  render();
+  buildQty(); render();
 })();
 </script>
 </body>
