@@ -38,6 +38,19 @@ h2{font-weight:400;font-size:44px;margin:0 0 6px;line-height:1}
 h2.c1{color:var(--sun)} h2.c2{color:var(--pink)} h2.c3{color:var(--sky)}
 .note{font-size:20px;opacity:.8;margin:0 0 16px}
 .menu{list-style:none;margin:0;padding:0}
+.gallery{margin-top:56px;position:relative}
+.gallery[hidden]{display:none}
+.gallery h2{font-size:clamp(38px,5vw,56px);font-weight:400;margin:0;line-height:1;color:var(--pink)}
+.gnote{font-size:21px;margin:8px 0 26px;opacity:.9;max-width:40ch}
+.pins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,40vw),1fr));gap:30px 18px}
+.pin{background:#FBF8F0;color:var(--board);padding:12px 12px 14px;box-shadow:0 10px 22px rgba(0,0,0,.35);position:relative;transform:rotate(var(--r,-1.5deg))}
+.pin:nth-child(2n){--r:1.4deg}.pin:nth-child(3n){--r:-.6deg}
+.pin::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(247,215,116,.75);transform:rotate(-3deg)}
+.pin img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#E8E2D2}
+.pin h3{font-weight:400;font-size:clamp(22px,2vw,27px);margin:10px 0 0;line-height:1.05}
+.pin p{margin:2px 0 10px;font-size:19px;color:#4B5650}
+.pin button{min-height:48px;width:100%;border:2px solid var(--board);background:transparent;color:var(--board);font:800 17px Nunito,sans-serif;border-radius:6px;cursor:pointer}
+.pin button[aria-pressed=true]{background:var(--board);color:var(--chalk)}
 .item{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px 0;border-bottom:2px dotted rgba(244,241,232,.25)}
 .item svg{width:52px;height:44px;margin-top:4px}
 .item h3{font-weight:400;font-size:28px;margin:0;line-height:1.05}
@@ -120,6 +133,12 @@ details.q p{margin:0 0 14px;font-size:21px}
     </section>
   </div>
 
+  <section class="gallery" id="gallery" aria-labelledby="g-h" hidden>
+    <h2 id="g-h">Cakes we've made</h2>
+    <p class="gnote">Like one of these? Add it to your order and tell us the size and flavour in the note.</p>
+    <ul class="pins" id="pins"></ul>
+  </section>
+
   <div class="pickup">
     <div><b>Where</b>Address: add yours</div>
     <div><b>When</b>Open: add your hours</div>
@@ -189,6 +208,28 @@ details.q p{margin:0 0 14px;font-size:21px}
     window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
     msg.textContent = 'WhatsApp opened with your list. Press send there to finish.';
   });
+  // Cake photos added by the bakery in admin.html.
+  const pins = document.getElementById('pins');
+  const pinBtns = [];
+  const syncPins = () => pinBtns.forEach(([b, key]) => { const on = cart.has(key); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Added to your order' : 'Order one like this'; });
+  fetch('cakes.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).then(list => {
+    if (!Array.isArray(list) || !list.length) return;
+    list.forEach(c => {
+      const li = document.createElement('li'); li.className = 'pin';
+      const img = new Image(); img.src = c.photo; img.alt = c.name; img.loading = 'lazy'; img.decoding = 'async';
+      const h = document.createElement('h3'); h.textContent = c.name;
+      const pdesc = document.createElement('p'); pdesc.textContent = c.desc || '';
+      const b = document.createElement('button'); b.type = 'button';
+      const key = 'Cake like the photo: ' + c.name;
+      b.addEventListener('click', () => {
+        if (cart.has(key)) cart.delete(key); else { cart.set(key, 1); const r = b.getBoundingClientRect(); dust(r.left + r.width / 2, r.top + r.height / 2); bbar.classList.remove('bump'); void bbar.offsetWidth; bbar.classList.add('bump'); }
+        render(); syncPins();
+      });
+      pinBtns.push([b, key]);
+      li.append(img, h, pdesc, b); pins.appendChild(li);
+    });
+    document.getElementById('gallery').hidden = false; syncPins();
+  }).catch(() => {});
   render();
 })();
 </script>
