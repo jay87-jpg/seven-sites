@@ -117,6 +117,15 @@ legend:focus,.step h2:focus{outline:none}
 @media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.apptop .logo{display:block}.mob-h1{position:static;width:auto;height:auto;clip:auto;overflow:visible}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:360px){.apptop{padding:10px 12px;gap:6px}.callbtn{padding:0 10px;font-size:15px;gap:6px}.pill{font-size:13px;padding:4px 8px}.apptop .logo{font-size:20px}}
+.row label.hasimg{grid-template-columns:28px minmax(0,1fr) 76px}
+.row .thumb{width:76px;height:76px;object-fit:cover;border-radius:14px;align-self:center}
+.crew{padding:6px 0 16px}
+.crew[hidden]{display:none}
+.crew h2{font-size:24px;font-weight:800;color:var(--navy);margin:0 20px 10px;letter-spacing:-.01em}
+.crew ul{list-style:none;margin:0;padding:0 20px 8px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.crew li{flex:0 0 min(78%,300px);scroll-snap-align:start;background:#fff;border-radius:20px;border:3px solid #DCE2F7;overflow:hidden}
+.crew img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#DCE2F7}
+.crew p{margin:0;padding:10px 14px 12px;font-size:16px;font-weight:600;color:#33406B}
 </style>
 </head>
 <body>
@@ -216,6 +225,10 @@ legend:focus,.step h2:focus{outline:none}
         <button type="submit" class="btn next" id="next" hidden>Check booking</button>
       </div>
     </form>
+    <section class="crew" id="crew" aria-labelledby="crew-h" hidden>
+      <h2 id="crew-h">Our van and team</h2>
+      <ul id="crew-list"></ul>
+    </section>
     <div class="more">
       <details><summary>How a doorstep wash works</summary><p>The van parks next to your car. We rinse, foam, brush and dry it by hand, then walk round it with you. Placeholder: replace with your real process.</p></details>
       <details><summary>Do I need to give you water or power?</summary><p>Placeholder answer. Say whether the van carries its own water and power.</p></details>
@@ -295,6 +308,20 @@ legend:focus,.step h2:focus{outline:none}
     document.getElementById('sent').hidden = false;
   });
   back.onclick = () => go(Math.max(0, i - 1), true);
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+const map = { outside: 'w1', inside: 'w2', full: 'w3', wax: 'x1', shampoo: 'x2' };
+    Object.entries(map).forEach(([id, inp]) => { const p = prod[id], lab = document.querySelector(`label[for="${inp}"]`); if (!p || !lab) return; lab.classList.add('hasimg'); lab.appendChild(mk(p.photo, '', 'thumb')); });
+    if (!store.length) return;
+    const ul = document.getElementById('crew-list');
+    store.forEach(s => { const li = document.createElement('li'); li.appendChild(mk(s.photo, s.caption || 'Rinse van and team')); if (s.caption) { const p = document.createElement('p'); p.textContent = s.caption; li.appendChild(p); } ul.appendChild(li); });
+    document.getElementById('crew').hidden = false;
+  }).catch(() => {});
 })();
 </script>
 </body>

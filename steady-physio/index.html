@@ -77,6 +77,15 @@ form button{min-height:56px;border:0;border-radius:28px;background:var(--ink);co
 footer{border-top:1px solid var(--blue2);padding:26px 0 40px;font-size:16px;color:var(--grey)}
 @media (max-width:900px){.finder{grid-template-columns:1fr;gap:30px}.visit ol{grid-template-columns:1fr;gap:26px}.contact{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.pphoto{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:18px;margin:14px 0 4px}
+.pphoto[hidden]{display:none}
+.clinic{padding:70px 0 10px}
+.clinic[hidden]{display:none}
+.clinic h2{font-size:clamp(32px,4.5vw,50px);margin:0 0 24px;line-height:1.1}
+.clinic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.clinic figure{margin:0}
+.clinic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;background:var(--blue)}
+.clinic figcaption{margin-top:8px;font-size:18px;color:var(--grey)}
 </style>
 </head>
 <body>
@@ -136,6 +145,10 @@ footer{border-top:1px solid var(--blue2);padding:26px 0 40px;font-size:16px;colo
   </div>
 </section>
 
+<section class="wrap clinic" id="clinic" aria-labelledby="h-cl" hidden>
+  <h2 id="h-cl">Inside the clinic</h2>
+  <ul id="clinic-list"></ul>
+</section>
 <section class="wrap contact" id="contact" aria-labelledby="h-c">
   <div>
     <h2 id="h-c">Book an assessment</h2>
@@ -196,6 +209,22 @@ footer{border-top:1px solid var(--blue2);padding:26px 0 40px;font-size:16px;colo
     window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.textContent = 'WhatsApp opened with your request. Press send there to finish.';
   });
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+const intro = document.getElementById('p-intro'), ph = new Image(); ph.className = 'pphoto'; ph.hidden = true; ph.alt = ''; intro.after(ph);
+    const setPhoto = k => { const p = prod[k]; ph.hidden = !p; if (p) { ph.src = p.photo; ph.alt = 'Treatment for ' + (document.querySelector(`.chips [data-area="${k}"]`) || {}).textContent; } };
+    document.addEventListener('click', e => { const c = e.target.closest('[data-area]'); if (c) setPhoto(c.dataset.area); });
+    const on = document.querySelector('.chips [aria-pressed="true"]'); if (on) setPhoto(on.dataset.area);
+    if (!store.length) return;
+    const ul = document.getElementById('clinic-list');
+    store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Steady clinic')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
+    document.getElementById('clinic').hidden = false;
+  }).catch(() => {});
 })();
 </script>
 </body>

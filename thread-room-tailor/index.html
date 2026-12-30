@@ -126,6 +126,13 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
 }
 @media (max-width:420px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}.seg label{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.cols button.hasimg{grid-template-columns:72px minmax(0,1fr);column-gap:14px;align-items:center}
+.cols button.hasimg img{grid-row:1 / span 2;width:72px;height:90px;object-fit:cover;border:1px solid var(--line)}
+.studiopics{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:30px 28px;padding:6px}
+.studiopics[hidden]{display:none}
+.studiopics figure{margin:0}
+.studiopics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;outline:1px solid var(--navy);outline-offset:6px;background:var(--line)}
+.studiopics figcaption{font:500 18px/1.3 "Bodoni Moda",serif;margin-top:12px}
 </style>
 </head>
 <body>
@@ -208,10 +215,12 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
       <p>[Tailor's name], placeholder</p>
       <p>Address: add yours. Hours: add yours.</p>
       <p>The number above is a sample placeholder.</p>
+
       <div class="links">
         <button type="button" class="wa solid" id="bookvisit">Book a measuring visit</button>
         <a class="wa" href="https://wa.me/910000000000" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
+      <ul class="studiopics" id="studiopics" aria-label="Photos of the studio" hidden></ul>
     </section>
   </main>
 </div>
@@ -374,7 +383,7 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
     const c = document.createElement('div'); c.innerHTML = `<h3>${title}</h3><ul></ul>`;
     G[s].forEach(g => {
       const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = `<b>${g.n}</b><span>${g.d}</span>`; b.setAttribute('aria-label', `Start a card for ${title.toLowerCase()}'s ${g.n.toLowerCase()}`);
+      b.innerHTML = `<b>${g.n}</b><span>${g.d}</span>`; b.dataset.gid = g.id; b.setAttribute('aria-label', `Start a card for ${title.toLowerCase()}'s ${g.n.toLowerCase()}`);
       b.onclick = () => pick(s, g.id);
       li.appendChild(b); c.querySelector('ul').appendChild(li);
     });
@@ -445,6 +454,19 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
 
   try { const s = JSON.parse(localStorage.getItem('thread-room-card2') || 'null'); if (s && G[s.sec]) { sec = s.sec; gid = s.gid; vals = s.vals || {}; f.querySelector(`[name=sec][value=${sec}]`).checked = true; f.elements.name.value = s.name || ''; } } catch (_) {}
   buildGarments(); buildMeas(); setMode('self');
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+document.querySelectorAll('#cols button[data-gid]').forEach(b => { const p = prod[b.dataset.gid]; if (!p) return; b.classList.add('hasimg'); b.prepend(mk(p.photo, '')); });
+    if (!store.length) return;
+    const ul = document.getElementById('studiopics');
+    store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Thread Room studio')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
+    ul.hidden = false;
+  }).catch(() => {});
 })();
 </script>
 </body>

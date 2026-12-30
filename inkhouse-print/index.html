@@ -85,6 +85,14 @@ h1{font:400 clamp(40px,6vw,64px)/1 Anton,sans-serif;margin:0;letter-spacing:.01e
 @media (max-width:900px){.page{grid-template-columns:1fr;gap:10px;padding-bottom:20px}.ticket{position:static}.shop .in{grid-template-columns:1fr}}
 @media (max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.two{grid-template-columns:1fr}.shape{height:120px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.opt label .pthumb{width:100%;height:96px;object-fit:cover;border-radius:6px;margin-bottom:6px;display:block}
+.shoppics{width:min(1080px,100% - 32px);margin:34px auto 0;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:18px}
+.shoppics[hidden]{display:none}
+.shoppics figure{margin:0}
+.shoppics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:6px 6px 0 var(--c),12px 12px 0 var(--m);background:#333}
+.shoppics li:nth-child(3n+2) img{box-shadow:6px 6px 0 var(--m),12px 12px 0 var(--y)}
+.shoppics li:nth-child(3n) img{box-shadow:6px 6px 0 var(--y),12px 12px 0 var(--c)}
+.shoppics figcaption{margin-top:18px;color:#DAD8D2;font-size:16px}
 </style>
 </head>
 <body>
@@ -152,6 +160,7 @@ h1{font:400 clamp(40px,6vw,64px)/1 Anton,sans-serif;margin:0;letter-spacing:.01e
     <div><h2>Visit</h2><p>Address: add yours.<br>Hours: add yours.</p></div>
     <div><h2>Good to know</h2><p>Photos saved from social media can print blurry. Send the original file if you can.</p></div>
   </div>
+  <ul class="shoppics" id="shoppics" aria-label="Photos of the shop" hidden></ul>
 </section>
 <p class="foot">Inkhouse is a sample site for a made-up print shop.</p>
 
@@ -207,6 +216,20 @@ h1{font:400 clamp(40px,6vw,64px)/1 Anton,sans-serif;margin:0;letter-spacing:.01e
     m.textContent = val('design') === 'I have a ready design' ? 'WhatsApp opened with your order. Attach your design file there, then press send.' : 'WhatsApp opened with your order. Press send there to finish.';
   });
   buildQty(); render();
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+const ids = { card: 'p1', flyer: 'p2', poster: 'p3', sticker: 'p4', banner: 'p5', invite: 'p6' };
+    Object.entries(ids).forEach(([id, inp]) => { const p = prod[id], lab = document.querySelector(`label[for="${inp}"]`), svg = lab && lab.querySelector('svg'); if (!p || !svg) return; svg.replaceWith(mk(p.photo, '', 'pthumb')); });
+    if (!store.length) return;
+    const ul = document.getElementById('shoppics');
+    store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Inside the Inkhouse shop')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
+    ul.hidden = false;
+  }).catch(() => {});
 })();
 </script>
 </body>

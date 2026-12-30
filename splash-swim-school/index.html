@@ -85,6 +85,13 @@ footer{text-align:center;font-size:17px;margin-top:50px}
   .cover svg{opacity:.35}
 }
 @media (prefers-reduced-motion:reduce){.panel.pop{animation:none}.js .panel:not(.seen){opacity:1}}
+.gameinfo img{display:block;width:100%;max-width:420px;aspect-ratio:16/10;object-fit:cover;border:4px solid var(--ink);border-radius:6px;margin-top:12px}
+.poolstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.poolstrip li{border:5px solid var(--ink);border-radius:6px;background:var(--white);box-shadow:6px 6px 0 var(--ink);overflow:hidden;transform:rotate(var(--r,0deg))}
+.poolstrip li:nth-child(odd){--r:-.8deg}.poolstrip li:nth-child(even){--r:.8deg}
+.poolstrip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--aqua)}
+.poolstrip p{margin:0;background:var(--sun);border-top:4px solid var(--ink);padding:8px 14px;font-weight:600;font-size:19px}
+.poolwrap[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -153,6 +160,10 @@ footer{text-align:center;font-size:17px;margin-top:50px}
     <div class="stub"><b>Admit one swimmer</b><span>Or call the coach</span><a href="tel:+910000000000">+91 00000 00000</a><span style="font-size:17px">Sample number. [Coach's name], placeholder. Pool address and hours: add yours.</span></div>
   </section>
 
+  <div class="poolwrap" id="poolwrap" hidden>
+    <div class="chapter"><h2>The pool</h2></div>
+    <ul class="poolstrip" id="poolstrip"></ul>
+  </div>
   <div class="chapter"><h2>Parents ask</h2></div>
   <div class="qs">
     <div class="q"><b>What age can they start?</b><p>Placeholder. Add the youngest age you teach.</p></div>
@@ -191,6 +202,22 @@ footer{text-align:center;font-size:17px;margin-top:50px}
     window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.textContent = 'WhatsApp opened with your booking. Press send there to finish.';
   });
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+const info = document.getElementById('gameinfo');
+    const addLevelPhoto = k => { const p = prod['l' + (k + 1)]; if (p) info.appendChild(mk(p.photo, 'Photo of ' + info.querySelector('b').textContent)); };
+    document.querySelectorAll('.game button[data-l]').forEach(b => b.addEventListener('click', () => addLevelPhoto(+b.dataset.l)));
+    const cur = document.querySelector('.game button[aria-pressed="true"]'); if (cur) addLevelPhoto(+cur.dataset.l);
+    if (!store.length) return;
+    const ul = document.getElementById('poolstrip');
+    store.forEach(s => { const li = document.createElement('li'); li.appendChild(mk(s.photo, s.caption || 'Splash Lane pool')); if (s.caption) { const p = document.createElement('p'); p.textContent = s.caption; li.appendChild(p); } ul.appendChild(li); });
+    document.getElementById('poolwrap').hidden = false;
+  }).catch(() => {});
 })();
 </script>
 </body>
