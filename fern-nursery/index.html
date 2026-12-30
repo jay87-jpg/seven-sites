@@ -72,16 +72,6 @@ p{margin:0}
 .hint{font-size:16px;margin-top:10px}
 @media (max-width:860px){.grow .split{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,1fr);order:2}.tabs button{padding:12px;font-size:17px;border-left:0;border-top:6px solid var(--twine)}}
 /* route */
-.trip{padding:60px 0 90px;background:var(--soil);color:var(--paper)}
-.trip .row{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;margin-top:30px}
-.trip svg{width:100%;height:auto}
-.route-path{fill:none;stroke:#7A6150;stroke-width:22;stroke-linecap:round}
-.route-draw{fill:none;stroke:var(--bud);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 12}
-.trip ol{list-style:none;padding:0;margin:0;display:grid;gap:26px}
-.trip li{padding-left:22px;border-left:3px solid #7A6150;transition:border-color .3s}
-.trip li.reached{border-color:var(--bud)}
-.trip li b{display:block;font-size:24px}
-@media (max-width:860px){.trip .row{grid-template-columns:1fr}}
 /* tags */
 .plants{padding:90px 0}
 .plants .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:30px 0 20px}
@@ -136,6 +126,25 @@ footer b{font-size:24px}
   .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45}
   .bar .btn{min-height:60px;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
 }
+/* hanging vine route */
+.vine{padding:70px 0 100px;background:var(--soil);color:var(--paper)}
+.hang{position:relative;max-width:940px;margin:30px auto 0;padding-top:90px}
+.hang .pot{position:absolute;left:50%;top:0;width:120px;margin-left:-60px;z-index:1}
+.cord{position:absolute;left:50%;top:80px;bottom:0;width:8px;margin-left:-4px}
+.cord i{display:block;height:100%;background:var(--leaf);border-radius:4px;transform-origin:50% 0}
+.hang ol{list-style:none;margin:0;padding:30px 0 0;display:grid;gap:80px}
+.hang li{display:flex;gap:16px;align-items:flex-start;width:calc(50% - 4px);opacity:.45;transition:opacity .4s}
+.hang li:nth-child(odd){flex-direction:row-reverse;text-align:right}
+.hang li:nth-child(even){margin-left:auto}
+.hang li.grown{opacity:1}
+.hang .leaf{width:72px;height:54px;flex:none;transform:scale(.15);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.hang li:nth-child(odd) .leaf{transform-origin:100% 50%;transform:scaleX(-1) scale(.15)}
+.hang li:nth-child(even) .leaf{transform-origin:0 50%}
+.hang li.grown .leaf{transform:none}
+.hang li:nth-child(odd).grown .leaf{transform:scaleX(-1)}
+.hang li b{display:block;font-size:26px;line-height:1.1;margin-bottom:6px}
+.hang li div{max-width:30ch}
+@media (max-width:760px){.hang .pot{left:30px;width:80px;margin-left:-40px}.cord{left:30px;top:56px}.hang{padding-top:60px}.hang ol{gap:50px}.hang li,.hang li:nth-child(odd),.hang li:nth-child(even){width:auto;margin-left:30px;flex-direction:row;text-align:left}.hang li:nth-child(odd) .leaf,.hang li:nth-child(odd).grown .leaf{transform-origin:0 50%}.hang li:nth-child(odd).grown .leaf{transform:none}.hang li:nth-child(odd):not(.grown) .leaf{transform:scale(.15)}}
 </style>
 </head>
 <body>
@@ -204,20 +213,17 @@ footer b{font-size:24px}
   </div>
 </section>
 
-<section class="trip" aria-labelledby="h-trip" data-route="rotate">
+<section class="vine" aria-labelledby="h-trip">
   <div class="wrap">
     <h2 id="h-trip" data-split>From our beds to your balcony</h2>
-    <div class="row">
+    <div class="hang">
+      <svg class="pot" viewBox="0 -40 120 110" aria-hidden="true"><path d="M30 0 L60 -38 L90 0" stroke="#B79A6B" stroke-width="3" fill="none"/><path d="M8 0 h104 l-14 62 h-76z" fill="#B5643C"/><rect x="4" y="-4" width="112" height="12" rx="4" fill="#C97A50"/></svg>
+      <span class="cord" aria-hidden="true"><i></i></span>
       <ol>
-        <li data-at="0.1"><b>You ask</b>Tell us your space: sunny, shady, indoor, balcony.</li>
-        <li data-at="0.5"><b>We pick</b>We choose healthy plants that suit it and set them aside.</li>
-        <li data-at="0.92"><b>You take them home</b>Collect at the nursery. Placeholder: add delivery only if you offer it.</li>
+        <li data-grow="0.12"><svg class="leaf" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 24 C 14 4 44 0 60 6 C 54 30 30 46 4 24z" fill="#6FA65A"/><path d="M4 24 C 24 20 40 14 56 8" stroke="#D9F07A" stroke-width="2" fill="none"/></svg><div><b>You ask</b>Tell us your space: sunny, shady, indoor or balcony.</div></li>
+        <li data-grow="0.48"><svg class="leaf" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 24 C 14 4 44 0 60 6 C 54 30 30 46 4 24z" fill="#6FA65A"/><path d="M4 24 C 24 20 40 14 56 8" stroke="#D9F07A" stroke-width="2" fill="none"/></svg><div><b>We pick</b>We choose healthy plants that suit it and set them aside.</div></li>
+        <li data-grow="0.84"><svg class="leaf" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 24 C 14 4 44 0 60 6 C 54 30 30 46 4 24z" fill="#6FA65A"/><path d="M4 24 C 24 20 40 14 56 8" stroke="#D9F07A" stroke-width="2" fill="none"/></svg><div><b>You take them home</b>Collect at the nursery. Placeholder: add delivery only if you offer it.</div></li>
       </ol>
-      <svg viewBox="0 0 600 300" aria-hidden="true">
-        <path class="route-path" d="M30 250 C 120 250 120 60 260 80 S 380 260 470 200 S 560 60 570 50"/>
-        <path class="route-draw" d="M30 250 C 120 250 120 60 260 80 S 380 260 470 200 S 560 60 570 50"/>
-        <g class="route-dot"><g transform="translate(-24 -22)"><path d="M6 14 h28 v22 a4 4 0 0 1 -4 4 h-20 a4 4 0 0 1 -4 -4z" fill="#D9F07A"/><path d="M34 18 l14 -10" stroke="#D9F07A" stroke-width="5" stroke-linecap="round"/><path d="M10 14 a10 10 0 0 1 20 0" fill="none" stroke="#D9F07A" stroke-width="4"/></g></g>
-      </svg>
     </div>
   </div>
 </section>
@@ -306,7 +312,12 @@ footer b{font-size:24px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
-window.SITE={init({gsap,anim}){ if(!anim) return;
+window.SITE={init({gsap,anim}){
+  const ST=window.ScrollTrigger;
+{const cord=document.querySelector('.cord i'),lis=[...document.querySelectorAll('.hang [data-grow]')];
+   const set=p=>{cord.style.transform='scaleY('+p+')';lis.forEach(l=>l.classList.toggle('grown',p>=+l.dataset.grow))};
+   if(anim&&ST){set(0);ST.create({trigger:'.hang',start:'top 75%',end:'bottom 70%',scrub:.5,onUpdate:s=>set(s.progress)})}else set(1);}
+ if(!anim) return;
   // The sprout grows: stem draws upward, then each leaf unfurls.
   const stem=document.querySelector('.sprout .stem'),L=stem.getTotalLength();
   gsap.set(stem,{strokeDasharray:L,strokeDashoffset:L});

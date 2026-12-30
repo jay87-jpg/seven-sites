@@ -64,16 +64,6 @@ p{margin:0}
 @keyframes bob{50%{transform:translateY(14px) rotate(4deg)}}
 @media (max-width:760px){.floaty{width:120px;top:auto;bottom:150px;right:16px;opacity:.9}}
 /* route: swimmer down the lane */
-.lane{background:var(--deep);color:#fff;padding:80px 0}
-.lane .pool{margin-top:40px;background:#0C6FA3;border-radius:24px;padding:30px 20px;position:relative}
-.lane svg{width:100%;height:auto}
-.route-path{fill:none;stroke:rgba(255,255,255,.18);stroke-width:4;stroke-dasharray:4 10}
-.route-draw{fill:none;stroke:var(--sun);stroke-width:5;stroke-linecap:round}
-.lane ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.lane li{background:rgba(255,255,255,.08);border-radius:18px;padding:18px 20px;transition:background .3s}
-.lane li.reached{background:var(--sun);color:var(--night)}
-.lane li b{display:block;font-size:24px}
-@media (max-width:760px){.lane ol{grid-template-columns:1fr}}
 /* steps */
 .learn{padding:90px 0}
 .learn .box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px}
@@ -139,6 +129,17 @@ footer b{font-size:30px}
   .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--tile);padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:8px solid var(--aqua)}
   .bar .btn{min-height:54px;padding:0 10px}
 }
+/* pool lap route */
+.pool-sec{background:var(--deep);color:#fff;padding:80px 0}
+.pool{position:relative;margin-top:36px}
+.pool svg{width:100%;height:auto}
+.pool .route-path{fill:none;stroke:none}
+.pool .route-draw{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.75}
+.boards{list-style:none;margin:0;padding:0}
+.boards li{position:absolute;left:var(--x);top:var(--y);width:36%;background:var(--sun);color:var(--night);border-radius:28px 28px 12px 12px;padding:8px 18px 10px;font-size:16px;line-height:1.35;transform:scale(.92);background-color:#E6F7FA;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background-color .3s}
+.boards li.reached{transform:none;background-color:var(--sun)}
+.boards b{display:block;font-size:20px}
+@media (max-width:900px){.boards{display:grid;gap:12px;margin-top:16px}.boards li{position:static;width:auto;font-size:18px}}
 </style>
 </head>
 <body>
@@ -169,21 +170,30 @@ footer b{font-size:30px}
   </div>
 </section>
 
-<section class="lane" aria-labelledby="h-lane" data-route>
+<section class="pool-sec" aria-labelledby="h-lane" data-route="rotate">
   <div class="wrap">
-    <h2 id="h-lane" data-split>Swim one length with us</h2>
+    <h2 id="h-lane" data-split>Swim a lap with us</h2>
     <div class="pool">
-      <svg viewBox="0 0 1000 90" aria-hidden="true">
-        <path class="route-path" d="M30 45 H970"/>
-        <path class="route-draw" d="M30 45 H970"/>
-        <g class="route-dot"><circle r="16" fill="#FFC845"/><circle cx="2" cy="-2" r="5" fill="#063B57"/><path d="M-30 6 q8 -10 16 0 t16 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 -10 l20 -14 M14 10 l20 14" stroke="#FFC845" stroke-width="7" stroke-linecap="round"/></g>
+      <svg viewBox="0 0 1000 440" aria-hidden="true">
+        <rect width="1000" height="440" rx="24" fill="#18B7C9"/>
+        <path d="M20 110H980M20 220H980M20 330H980" stroke="#F2545B" stroke-width="7" stroke-dasharray="20 10" fill="none"/>
+        <path d="M20 110H980M20 220H980M20 330H980" stroke="#FFC845" stroke-width="7" stroke-dasharray="10 20" stroke-dashoffset="-20" fill="none"/>
+        <path d="M110 165H890M110 275H890M110 55H890M110 385H890" stroke="#0A5E8C" stroke-width="8" stroke-linecap="round" opacity=".35" fill="none"/>
+        <path class="route-path" d="M60 165 H880 C 960 165 960 275 880 275 H60"/>
+        <path class="route-draw" d="M60 165 H880 C 960 165 960 275 880 275 H60"/>
+        <g font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+          <circle cx="140" cy="165" r="17" fill="#063B57"/><text x="140" y="172" fill="#fff">1</text>
+          <circle cx="955" cy="220" r="17" fill="#063B57"/><text x="955" y="227" fill="#fff">2</text>
+          <circle cx="100" cy="275" r="17" fill="#063B57"/><text x="100" y="282" fill="#fff">3</text>
+        </g>
+        <g class="route-dot"><path d="M-6 -18 L16 -12 M-6 18 L16 12" stroke="#FFC845" stroke-width="7" stroke-linecap="round"/><ellipse cx="-6" cy="0" rx="16" ry="10" fill="#063B57"/><circle cx="14" cy="0" r="9" fill="#FFC845"/></g>
       </svg>
+      <ol class="boards">
+        <li data-at="0.05" style="--x:3%;--y:2.5%"><b>1. Trial lesson</b>Your child joins a class so we can see where they are.</li>
+        <li data-at="0.5" style="--x:61%;--y:77%"><b>2. Their level</b>We place them in the group that matches what they can do.</li>
+        <li data-at="0.96" style="--x:3%;--y:77%"><b>3. Move up</b>When they can do every skill in the level, they move on.</li>
+      </ol>
     </div>
-    <ol>
-      <li data-at="0.05"><b>Trial lesson</b>Your child joins a class so we can see where they are.</li>
-      <li data-at="0.5"><b>Their level</b>We place them in the group that matches what they can do.</li>
-      <li data-at="0.95"><b>Move up</b>When they can do every skill in the level, they move to the next.</li>
-    </ol>
   </div>
 </section>
 

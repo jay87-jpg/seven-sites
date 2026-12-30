@@ -80,16 +80,6 @@ p{margin:0}
 .hint{font-size:16px;margin-top:12px}
 @media (max-width:900px){.visit .grid{grid-template-columns:1fr;gap:24px}}
 /* route */
-.path{padding-top:20px;padding-bottom:90px}
-.path svg{margin-top:36px;width:100%;height:auto}
-.route-path{fill:none;stroke:var(--line);stroke-width:4}
-.route-draw{fill:none;stroke:var(--teal);stroke-width:4}
-.path ol{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.path li{color:#7B8A8E;transition:color .4s}
-.path li.reached{color:var(--slate)}
-.path li b{display:block;color:inherit;font-size:21px;margin-bottom:4px}
-.path li.reached b{color:var(--teal)}
-@media (max-width:760px){.path ol{grid-template-columns:1fr;gap:18px}}
 /* offer table */
 .care{padding-top:90px;padding-bottom:90px;background:var(--mist)}
 .care .tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:32px 0 18px}
@@ -142,6 +132,19 @@ footer b{color:var(--teal);font-size:20px}
   .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
   .bar .btn{min-height:52px}
 }
+/* floor plan route */
+.plan{padding-top:20px;padding-bottom:90px}
+.plan-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;margin-top:36px;align-items:center}
+.plan svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.plan .route-path{fill:none;stroke:var(--sage);stroke-width:4;stroke-dasharray:2 12;stroke-linecap:round}
+.plan .route-draw{fill:none;stroke:var(--teal);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.rooms{list-style:none;margin:0;padding:0}
+.rooms li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);color:#5E6C70;transition:color .3s}
+.rooms .no{width:36px;height:36px;border-radius:50%;border:2px solid var(--sage);display:grid;place-items:center;font-weight:700;color:var(--teal);transition:background-color .3s,color .3s}
+.rooms li.reached{color:var(--slate)}
+.rooms li.reached .no{background:var(--teal);border-color:var(--teal);color:#fff}
+.rooms b{display:block;font-size:21px;color:var(--teal)}
+@media (max-width:900px){.plan-grid{grid-template-columns:1fr;gap:24px}.plan svg{order:-1}}
 </style>
 </head>
 <body>
@@ -206,19 +209,31 @@ footer b{color:var(--teal);font-size:20px}
   </div>
 </section>
 
-<section class="path pad" aria-labelledby="h-path" data-route>
-  <h2 id="h-path" data-split>From first call to fewer visits</h2>
-  <svg viewBox="0 0 1000 80" aria-hidden="true">
-    <path class="route-path" d="M20 40 H980"/>
-    <path class="route-draw" d="M20 40 H980"/>
-    <circle cx="20" cy="40" r="7" fill="#7FB7A4"/><circle cx="500" cy="40" r="7" fill="#7FB7A4"/><circle cx="980" cy="40" r="7" fill="#7FB7A4"/>
-    <g class="route-dot"><circle r="18" fill="#0F5257"/><circle r="7" fill="#fff"/></g>
-  </svg>
-  <ol>
-    <li data-at="0.02"><b>Book</b>Call or message and pick a time for your assessment.</li>
-    <li data-at="0.5"><b>Treat</b>Follow-up sessions build on the plan from your first visit.</li>
-    <li data-at="0.98"><b>Manage it yourself</b>As you improve, the home exercises carry more of the work.</li>
-  </ol>
+<section class="plan pad" aria-labelledby="h-path" data-route>
+  <h2 id="h-path" data-split>Your way through the clinic</h2>
+  <div class="plan-grid">
+    <ol class="rooms">
+      <li data-at="0.2"><span class="no">1</span><div><b>Reception</b>Check in and fill in a short form about your pain.</div></li>
+      <li data-at="0.55"><span class="no">2</span><div><b>Assessment room</b>A private room for the first look at how you move.</div></li>
+      <li data-at="0.96"><span class="no">3</span><div><b>Exercise area</b>Where the physio shows you your home exercises.</div></li>
+    </ol>
+    <svg viewBox="0 0 900 520" aria-hidden="true">
+      <rect x="10" y="10" width="880" height="500" fill="#fff"/>
+      <rect x="40" y="90" width="190" height="44" rx="6" fill="#7FB7A4"/>
+      <g fill="#EEF4F3" stroke="#7FB7A4" stroke-width="3"><circle cx="70" cy="250" r="18"/><circle cx="120" cy="250" r="18"/><circle cx="170" cy="250" r="18"/></g>
+      <rect x="350" y="70" width="200" height="64" rx="10" fill="#7FB7A4"/><rect x="350" y="70" width="44" height="64" rx="10" fill="#0F5257" opacity=".35"/>
+      <g fill="#EEF4F3" stroke="#7FB7A4" stroke-width="3"><rect x="650" y="60" width="80" height="190" rx="8"/><rect x="770" y="60" width="80" height="190" rx="8"/></g>
+      <path d="M80 510 H10 V10 H890 V510 H180 M300 10 V360 M300 440 V510 M300 300 H410 M490 300 H600 M600 10 V360 M600 440 V510" fill="none" stroke="#0F5257" stroke-width="6"/>
+      <g font-family="Figtree,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#fff">
+        <circle cx="150" cy="390" r="26" fill="#0F5257"/><text x="150" y="400">1</text>
+        <circle cx="450" cy="220" r="26" fill="#0F5257"/><text x="450" y="230">2</text>
+        <circle cx="750" cy="330" r="26" fill="#0F5257"/><text x="750" y="340">3</text>
+      </g>
+      <path class="route-path" d="M130 505 V400 H450 V160 V400 H760 V200"/>
+      <path class="route-draw" d="M130 505 V400 H450 V160 V400 H760 V200"/>
+      <g class="route-dot"><circle r="15" fill="#0F5257"/><circle r="6" fill="#fff"/></g>
+    </svg>
+  </div>
 </section>
 
 <section class="care pad" id="care" aria-labelledby="h-care" data-offer>

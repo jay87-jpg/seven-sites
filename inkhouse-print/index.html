@@ -66,17 +66,6 @@ p{margin:0}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:860px){.hero .row{grid-template-columns:1fr}.hero .acts{justify-content:flex-start}}
 /* route through the press */
-.press{padding:80px 0;background:var(--k);color:var(--paper)}
-.press svg{width:100%;height:auto;margin-top:30px}
-.route-path{fill:none;stroke:#4A4647;stroke-width:3}
-.route-draw{fill:none;stroke:var(--y);stroke-width:3}
-.press ol{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.press li{border-top:6px solid #4A4647;padding-top:12px;transition:border-color .3s}
-.press li:nth-child(1).reached{border-color:var(--c)}
-.press li:nth-child(2).reached{border-color:var(--m)}
-.press li:nth-child(3).reached{border-color:var(--y)}
-.press li b{display:block;font-size:24px;font-stretch:115%;margin-bottom:4px}
-@media (max-width:760px){.press ol{grid-template-columns:1fr}}
 /* steps */
 .proof{padding:90px 0}
 .proof .grid{display:grid;grid-template-columns:auto 1fr;gap:40px;margin-top:36px;align-items:start}
@@ -141,6 +130,27 @@ footer b{font-size:26px;font-stretch:125%}
   .bar{display:grid;grid-template-columns:1fr 1fr;gap:0;position:fixed;left:0;right:0;bottom:0;z-index:45;border-top:2px solid var(--k);background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
   .bar .btn{min-height:60px;border:0}
 }
+/* rubber stamp route */
+.stamps{padding:90px 0;background:var(--k);color:var(--paper);overflow:hidden}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.st-list{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:22px}
+.st-list li{padding-left:20px;border-left:6px solid #4A4647;transition:border-color .3s}
+.st-list li:nth-child(1).on{border-color:var(--m)}
+.st-list li:nth-child(2).on{border-color:var(--c)}
+.st-list li:nth-child(3).on{border-color:var(--paper)}
+.st-list b{display:block;font-size:26px;font-stretch:115%;margin-bottom:2px}
+.desk{display:grid;place-items:center;padding:20px 0}
+.proof-sheet{position:relative;width:min(380px,100%);aspect-ratio:210/297;background:#fff;transform:rotate(-3deg);padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:12px 12px 0 #4A4647}
+.blk{display:block;height:30%;background:var(--c);flex:none}
+.blk.b2{height:12%;width:62%;background:var(--y)}
+.ln{display:block;height:10px;background:#DAD8D3;flex:none}
+.ln.short{width:55%}
+.stamp{position:absolute;left:50%;top:var(--t);padding:8px 16px;border:5px solid currentColor;border-radius:10px;font:900 clamp(18px,2.3vw,26px)/1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.9);transition:opacity .15s,transform .35s cubic-bezier(.2,1.4,.4,1);mix-blend-mode:multiply}
+.s1{--t:22%;--r:-11deg;color:var(--m)}
+.s2{--t:56%;--r:7deg;color:var(--c)}
+.s3{--t:82%;--r:-5deg;color:var(--k)}
+.stamp.on{opacity:.92;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}
+@media (max-width:860px){.st-grid{grid-template-columns:1fr;gap:30px}}
 </style>
 </head>
 <body>
@@ -174,20 +184,24 @@ footer b{font-size:26px;font-stretch:125%}
   </div>
 </section>
 
-<section class="press" aria-labelledby="h-press" data-route="rotate">
-  <div class="wrap">
-    <h2 id="h-press" data-split>File in, prints out</h2>
-    <svg viewBox="0 0 1200 160" aria-hidden="true">
-      <path class="route-path" d="M20 120 H300 C 360 120 360 40 420 40 H760 C 820 40 820 120 880 120 H1180"/>
-      <path class="route-draw" d="M20 120 H300 C 360 120 360 40 420 40 H760 C 820 40 820 120 880 120 H1180"/>
-      <g fill="none" stroke="#6B6869" stroke-width="3"><circle cx="390" cy="40" r="26"/><circle cx="390" cy="96" r="26"/><circle cx="850" cy="120" r="26"/><circle cx="850" cy="64" r="26"/></g>
-      <g class="route-dot"><rect x="-22" y="-16" width="44" height="32" fill="#F7F7F2"/><rect x="-16" y="-10" width="10" height="20" fill="#00A3E0"/><rect x="-4" y="-10" width="10" height="20" fill="#E6007E"/><rect x="8" y="-10" width="8" height="20" fill="#FFE600"/></g>
-    </svg>
-    <ol>
-      <li data-at="0.08"><b>Send</b>Share your design as a PDF or image, or tell us what you need.</li>
-      <li data-at="0.5"><b>Proof</b>We send back a proof. Nothing prints until you say yes.</li>
-      <li data-at="0.95"><b>Collect</b>Pick up the finished prints at the shop. Placeholder: add delivery if offered.</li>
-    </ol>
+<section class="stamps" aria-labelledby="h-press">
+  <div class="wrap st-grid">
+    <div>
+      <h2 id="h-press" data-split>File in, prints out</h2>
+      <ol class="st-list">
+        <li data-stamp="0.22"><b>Send</b>Share your design as a PDF or image, or tell us what you need.</li>
+        <li data-stamp="0.52"><b>Proof</b>We send back a proof. Nothing prints until you say yes.</li>
+        <li data-stamp="0.82"><b>Collect</b>Pick up the finished prints at the shop. Placeholder: add delivery if offered.</li>
+      </ol>
+    </div>
+    <div class="desk">
+      <div class="proof-sheet" aria-hidden="true">
+        <span class="blk b1"></span><span class="blk b2"></span><span class="ln"></span><span class="ln"></span><span class="ln short"></span><span class="ln"></span><span class="ln short"></span>
+        <span class="stamp s1">File received</span>
+        <span class="stamp s2">Proof approved</span>
+        <span class="stamp s3">Ready to collect</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -303,7 +317,12 @@ footer b{font-size:26px;font-stretch:125%}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
-window.SITE={init({gsap,anim}){ if(!anim) return;
+window.SITE={init({gsap,anim}){
+  const ST=window.ScrollTrigger;
+{const stamps=[...document.querySelectorAll('.stamp')],items=[...document.querySelectorAll('.st-list [data-stamp]')];
+   const set=p=>items.forEach((li,i)=>{const on=p>=+li.dataset.stamp;li.classList.toggle('on',on);stamps[i].classList.toggle('on',on)});
+   if(anim&&ST){set(0);ST.create({trigger:'.stamps .desk',start:'top 75%',end:'bottom 40%',scrub:true,onUpdate:s=>set(s.progress)})}else set(1);}
+ if(!anim) return;
   // Colour plates start out of register and slide into place.
   gsap.timeline({delay:.15})
     .from('.plate .gc',{x:-40,y:-14,duration:1.1,ease:'power3.out'},0)

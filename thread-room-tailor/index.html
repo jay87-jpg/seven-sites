@@ -59,15 +59,6 @@ p{margin:0}
 .form-shirt .stitch{fill:none;stroke:var(--thread);stroke-width:3;stroke-dasharray:8 7}
 @media (max-width:860px){.hero .grid{grid-template-columns:1fr}.form-shirt{max-width:280px;justify-self:center}}
 /* stitch route across */
-.seam{padding:70px 0;background:var(--ink);color:var(--white)}
-.seam svg{width:100%;height:auto;margin-top:30px}
-.route-path{fill:none;stroke:rgba(255,255,255,.2);stroke-width:2}
-.route-draw{fill:none;stroke:var(--thread);stroke-width:4;stroke-linecap:round}
-.seam ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.seam li{opacity:.55;transition:opacity .4s}
-.seam li.reached{opacity:1}
-.seam li b{display:block;font:600 24px Syne,sans-serif;color:var(--thread);margin-bottom:4px}
-@media (max-width:760px){.seam ol{grid-template-columns:1fr;gap:18px}}
 /* steps */
 .craft{padding:100px 0}
 .craft .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;margin-top:40px}
@@ -135,6 +126,19 @@ footer b{font:800 24px Syne,sans-serif}
   .bar .btn{min-height:52px;border-color:#fff}
   .bar .btn-ghost{color:#fff}
 }
+/* pattern piece route */
+.pattern h2{font-size:clamp(36px,4.6vw,64px)}
+.pattern{padding:90px 0;background-color:#2E5E4E;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:40px 40px;color:#fff}
+.pat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:60px;align-items:center}
+.marks{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:24px}
+.marks li{display:grid;grid-template-columns:44px 1fr;gap:14px;opacity:.6;transition:opacity .3s}
+.marks li.reached{opacity:1}
+.notch{width:36px;height:32px;background:var(--thread);color:var(--ink);font-weight:600;font-size:15px;display:flex;justify-content:center;padding-top:2px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.marks b{display:block;font:600 24px Syne,sans-serif;color:var(--thread);margin-bottom:2px}
+.cutpiece{width:100%;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.25))}
+.cutpiece .route-path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:8 6}
+.cutpiece .route-draw{fill:none;stroke:var(--pin);stroke-width:3}
+@media (max-width:860px){.pat-grid{grid-template-columns:1fr;gap:30px}.cutpiece{max-width:300px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -175,19 +179,25 @@ footer b{font:800 24px Syne,sans-serif}
   </div>
 </section>
 
-<section class="seam" aria-labelledby="h-seam" data-route="rotate">
-  <div class="wrap">
-    <h2 id="h-seam" data-split>From booking to wearing it</h2>
-    <svg viewBox="0 0 1100 120" aria-hidden="true">
-      <path class="route-path" d="M10 60 Q 150 0 280 60 T 550 60 T 820 60 T 1090 60" stroke-dasharray="10 8"/>
-      <path class="route-draw" d="M10 60 Q 150 0 280 60 T 550 60 T 820 60 T 1090 60"/>
-      <g class="route-dot"><path d="M-30 0 H22" stroke="#E9ECF2" stroke-width="4" stroke-linecap="round"/><ellipse cx="18" cy="0" rx="6" ry="3" fill="none" stroke="#E9ECF2" stroke-width="2"/></g>
+<section class="pattern" aria-labelledby="h-seam" data-route="rotate">
+  <div class="wrap pat-grid">
+    <div>
+      <h2 id="h-seam" data-split>From booking to wearing it</h2>
+      <ol class="marks">
+        <li data-at="0.14"><span class="notch" aria-hidden="true">1</span><div><b>Measure</b>Come in, choose the fabric or bring your own, and we take your measurements.</div></li>
+        <li data-at="0.5"><span class="notch" aria-hidden="true">2</span><div><b>Fit</b>Try the piece half-made. We pin what needs to change.</div></li>
+        <li data-at="0.86"><span class="notch" aria-hidden="true">3</span><div><b>Collect</b>Pick it up finished. Placeholder: add your real turnaround.</div></li>
+      </ol>
+    </div>
+    <svg class="cutpiece" viewBox="0 0 370 520" aria-hidden="true">
+      <path d="M120 40 Q160 76 210 66 L300 34 L334 96 Q302 146 312 196 L340 486 H80 L64 196 Q54 146 30 112 Z" fill="#FFFFFF"/>
+      <path d="M200 150 V420 M190 166 l10 -16 10 16 M190 404 l10 16 10 -16" stroke="#5A6072" stroke-width="2" fill="none"/>
+      <text x="216" y="292" font-family="Work Sans,sans-serif" font-size="17" fill="#5A6072">Front, cut 2</text>
+      <path class="route-path" d="M120 40 Q160 76 210 66 L300 34 L334 96 Q302 146 312 196 L340 486 H80 L64 196 Q54 146 30 112 Z"/>
+      <path class="route-draw" d="M120 40 Q160 76 210 66 L300 34 L334 96 Q302 146 312 196 L340 486 H80 L64 196 Q54 146 30 112 Z"/>
+      <g class="notches"></g>
+      <g class="route-dot"><g transform="translate(-6 0)"><path d="M0 0 L34 -7 L34 -3z M0 0 L34 7 L34 3z" fill="#A9B4C6" stroke="#1E2350" stroke-width="1.5"/><circle cx="-10" cy="-8" r="7" fill="none" stroke="#C8323C" stroke-width="4"/><circle cx="-10" cy="8" r="7" fill="none" stroke="#C8323C" stroke-width="4"/></g></g>
     </svg>
-    <ol>
-      <li data-at="0.08"><b>Measure</b>Come in, choose the fabric or bring your own, and we take your measurements.</li>
-      <li data-at="0.5"><b>Fit</b>Try the piece half-made. We pin what needs to change.</li>
-      <li data-at="0.95"><b>Collect</b>Pick it up finished. Placeholder: add your real turnaround.</li>
-    </ol>
   </div>
 </section>
 
@@ -302,6 +312,11 @@ footer b{font:800 24px Syne,sans-serif}
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
 window.SITE={init({gsap,anim}){
+  const ST=window.ScrollTrigger;
+{const pp=document.querySelector('.cutpiece .route-path'),ng=document.querySelector('.piece .notches');
+   if(pp&&ng){const L=pp.getTotalLength();document.querySelectorAll('.marks [data-at]').forEach(li=>{const t=+li.dataset.at*L,a=pp.getPointAtLength(t),b=pp.getPointAtLength(Math.min(L,t+1)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+     ng.insertAdjacentHTML('beforeend','<path transform="translate('+a.x+' '+a.y+') rotate('+ang+')" d="M-10 0 L0 16 L10 0Z" fill="#E1A325"/>')})}}
+
   // The red mark slides down the tape as you read.
   const mk=document.querySelector('.tape .mark');
   const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0;mk.style.transform=`translateY(${p*(innerHeight-3)}px)`};
