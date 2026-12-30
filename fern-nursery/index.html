@@ -38,12 +38,12 @@ h2{font-size:clamp(34px,4vw,52px);line-height:1.05;font-weight:600;margin:0 0 6p
 .cover-art{width:min(360px,80%);margin:26px 0}
 .cover p{font-size:24px;max-width:24ch}
 .turn{margin-top:20px;font-style:italic;color:var(--rust)}
-.drawing{width:100%;max-width:340px;height:auto;margin:10px auto 18px;display:block}
+.drawing{width:100%;max-width:340px;max-height:min(300px,34vh);height:auto;margin:10px auto 18px;display:block}
 .care{display:grid;gap:10px;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--pencil);border-bottom:1px solid var(--pencil)}
 .care div{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:baseline}
 .care dt{font-weight:600}
 .care dd{margin:0}
-.ask{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;border-radius:2px}
+.ask{display:inline-flex;align-items:center;margin:14px 0 4px;min-height:50px;padding:0 20px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;border-radius:2px}
 .grow{display:grid;gap:18px;margin-top:20px}
 .grow div{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
 .grow svg{width:84px;height:84px}
@@ -108,12 +108,12 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <p class="plate">Plate 1, indoor</p>
     <h2 id="t3">Money plant</h2>
     <p class="latin">Epipremnum aureum</p>
+    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20money%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <svg class="drawing" viewBox="0 0 300 260" fill="none" stroke="#24301F" stroke-width="2" aria-hidden="true">
       <path d="M40 20 C 80 80 60 140 120 170 S 220 200 250 250"/>
       <g fill="#4F7A43" fill-opacity=".85"><path d="M62 60 c-28 -6 -36 -30 -30 -44 c18 4 32 20 30 44z"/><path d="M76 110 c26 -10 46 -2 52 14 c-18 10 -40 6 -52 -14z"/><path d="M118 168 c-26 10 -48 0 -52 -16 c18 -8 40 -2 52 16z"/><path d="M176 196 c20 -18 42 -18 52 -6 c-12 16 -34 20 -52 6z"/><path d="M228 232 c-24 6 -40 -6 -42 -20 c16 -4 34 4 42 20z"/></g>
     </svg>
     <dl class="care"><div><dt>Light</dt><dd>Low to bright indirect light</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Space</dt><dd>Shelf, hanging pot or a pole to climb</dd></div></dl>
-    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20money%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <span class="folio">1</span>
   </article>
 
@@ -121,13 +121,13 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <p class="plate">Plate 2, indoor</p>
     <h2 id="t4">Snake plant</h2>
     <p class="latin">Dracaena trifasciata</p>
+    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20snake%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <svg class="drawing" viewBox="0 0 300 260" fill="none" stroke="#24301F" stroke-width="2" aria-hidden="true">
       <path d="M90 210 h120 l-14 44 h-92z" fill="#B5643C"/>
       <g fill="#4F7A43" fill-opacity=".85"><path d="M130 210 C 118 150 120 80 136 20 C 148 80 148 150 142 210z"/><path d="M150 210 C 150 150 166 96 192 50 C 196 110 176 160 162 210z"/><path d="M116 210 C 104 160 88 120 66 90 C 70 140 94 180 106 210z"/><path d="M168 210 C 182 170 210 150 236 140 C 226 170 196 196 178 210z"/></g>
       <g stroke="#ECE8D8" stroke-width="1.5"><path d="M134 190 l4 -6 M134 160 l4 -6 M136 130 l4 -6 M136 100 l4 -6"/></g>
     </svg>
     <dl class="care"><div><dt>Light</dt><dd>Copes with low light, likes bright</dd></div><div><dt>Water</dt><dd>Little. Let the soil dry out between waterings</dd></div><div><dt>Space</dt><dd>Floor or table, grows upright</dd></div></dl>
-    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20snake%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <span class="folio">2</span>
   </article>
 
@@ -135,6 +135,7 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <p class="plate">Plate 3, outdoor</p>
     <h2 id="t5">Hibiscus</h2>
     <p class="latin">Hibiscus rosa-sinensis</p>
+    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20hibiscus%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <svg class="drawing" viewBox="0 0 300 260" fill="none" stroke="#24301F" stroke-width="2" aria-hidden="true">
       <path d="M150 250 C 150 200 140 170 150 130"/>
       <g fill="#4F7A43" fill-opacity=".85"><path d="M148 200 c-30 0 -44 -14 -48 -30 c22 0 40 10 48 30z"/><path d="M152 176 c30 -2 44 -16 46 -32 c-22 0 -40 12 -46 32z"/></g>
@@ -142,7 +143,6 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
       <path d="M150 120 l40 -60" stroke-width="2.5"/><circle cx="190" cy="58" r="5" fill="#E7C34A"/>
     </svg>
     <dl class="care"><div><dt>Light</dt><dd>Full sun for the most flowers</dd></div><div><dt>Water</dt><dd>Regularly, more in hot weather</dd></div><div><dt>Space</dt><dd>Large pot or garden bed</dd></div></dl>
-    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20hibiscus%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <span class="folio">3</span>
   </article>
 
@@ -150,13 +150,13 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <p class="plate">Plate 4, outdoor</p>
     <h2 id="t6">Jasmine</h2>
     <p class="latin">Jasminum sambac</p>
+    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20jasmine%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <svg class="drawing" viewBox="0 0 300 260" fill="none" stroke="#24301F" stroke-width="2" aria-hidden="true">
       <path d="M60 250 C 90 200 70 150 120 120 S 200 80 230 20"/>
       <g fill="#4F7A43" fill-opacity=".85"><ellipse cx="86" cy="200" rx="18" ry="8" transform="rotate(-30 86 200)"/><ellipse cx="104" cy="140" rx="18" ry="8" transform="rotate(20 104 140)"/><ellipse cx="170" cy="96" rx="18" ry="8" transform="rotate(-40 170 96)"/><ellipse cx="206" cy="56" rx="16" ry="7" transform="rotate(30 206 56)"/></g>
       <g fill="#FFFFFF"><g transform="translate(140 110)"><circle r="6" cx="0" cy="-9"/><circle r="6" cx="9" cy="0"/><circle r="6" cx="0" cy="9"/><circle r="6" cx="-9" cy="0"/></g><g transform="translate(222 34)"><circle r="5" cx="0" cy="-7"/><circle r="5" cx="7" cy="0"/><circle r="5" cx="0" cy="7"/><circle r="5" cx="-7" cy="0"/></g></g>
     </svg>
     <dl class="care"><div><dt>Light</dt><dd>Sun for most of the day</dd></div><div><dt>Water</dt><dd>Keep the soil lightly moist</dd></div><div><dt>Space</dt><dd>Needs a fence, trellis or rail to climb</dd></div></dl>
-    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20jasmine%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <span class="folio">4</span>
   </article>
 
@@ -164,13 +164,13 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <p class="plate">Plate 5, fruit</p>
     <h2 id="t7">Lemon</h2>
     <p class="latin">Citrus limon</p>
+    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20lemon%20sapling%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <svg class="drawing" viewBox="0 0 300 260" fill="none" stroke="#24301F" stroke-width="2" aria-hidden="true">
       <path d="M150 250 V150 M150 190 l-40 -40 M150 170 l44 -44"/>
       <g fill="#4F7A43" fill-opacity=".85"><circle cx="150" cy="110" r="54"/><circle cx="104" cy="140" r="30"/><circle cx="198" cy="124" r="32"/></g>
       <g fill="#E7C34A" stroke="#24301F"><ellipse cx="128" cy="112" rx="13" ry="10"/><ellipse cx="178" cy="98" rx="13" ry="10"/><ellipse cx="160" cy="146" rx="13" ry="10"/></g>
     </svg>
     <dl class="care"><div><dt>Light</dt><dd>Full sun</dd></div><div><dt>Water</dt><dd>Deeply, then let the top dry</dd></div><div><dt>Space</dt><dd>A large pot with drainage, or the ground</dd></div></dl>
-    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20lemon%20sapling%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <span class="folio">5</span>
   </article>
 
@@ -178,13 +178,13 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <p class="plate">Plate 6, fruit</p>
     <h2 id="t8">Guava</h2>
     <p class="latin">Psidium guajava</p>
+    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20guava%20sapling%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <svg class="drawing" viewBox="0 0 300 260" fill="none" stroke="#24301F" stroke-width="2" aria-hidden="true">
       <path d="M150 250 C 146 200 156 170 150 140 M150 180 C 120 160 100 150 80 150 M152 165 C 180 150 200 140 226 140"/>
       <g fill="#4F7A43" fill-opacity=".85"><ellipse cx="80" cy="140" rx="30" ry="14" transform="rotate(-15 80 140)"/><ellipse cx="226" cy="130" rx="30" ry="14" transform="rotate(15 226 130)"/><ellipse cx="150" cy="96" rx="40" ry="20" transform="rotate(-80 150 96)"/></g>
       <g fill="#9FBF5A" stroke="#24301F"><circle cx="112" cy="176" r="18"/><circle cx="192" cy="168" r="16"/></g>
     </svg>
     <dl class="care"><div><dt>Light</dt><dd>Full sun</dd></div><div><dt>Water</dt><dd>Regularly while young, less once settled</dd></div><div><dt>Space</dt><dd>Best in the ground, grows into a small tree</dd></div></dl>
-    <a class="ask" href="https://wa.me/910000000000?text=Is%20the%20guava%20sapling%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a>
     <span class="folio">6</span>
   </article>
 
