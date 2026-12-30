@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inkhouse Print Shop (sample site)</title>
+<meta name="description" content="Sample website for a print shop. Visiting cards, flyers, banners, stickers and wedding cards. Send your file and get a proof first.">
+<link rel="canonical" href="https://jay87-jpg.github.io/seven-sites/inkhouse-print/">
+<meta property="og:title" content="Inkhouse Print Shop (sample site)">
+<meta property="og:description" content="Send your file, check the proof, collect your prints. Sample website.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://schema.org/Store","name":"Inkhouse Print Shop (sample)","description":"Sample website for a print shop. Replace with real business details before launch."}</script>
+<style>
+:root{--paper:#F7F7F2;--c:#00A3E0;--m:#E6007E;--y:#FFE600;--k:#231F20;--grey:#6B6869}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--k);font:400 19px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--y);color:var(--k);padding:10px 16px;z-index:99}
+.skip:focus{top:12px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+h1,h2,h3{margin:0;line-height:.95;font-weight:900;font-stretch:125%;letter-spacing:-.02em}
+h2{font-size:clamp(36px,6vw,80px)}
+h3{font-size:24px;font-stretch:110%;font-weight:800;line-height:1.1}
+p{margin:0}
+.sample{font-size:15px;text-align:center;padding:8px 16px;background:var(--k);color:var(--paper)}
+/* crop marks on framed sections */
+.crop{position:relative}
+.crop::before,.crop::after{content:"";position:absolute;width:26px;height:26px;pointer-events:none}
+.crop::before{left:8px;top:8px;border-left:1.5px solid var(--k);border-top:1.5px solid var(--k)}
+.crop::after{right:8px;bottom:8px;border-right:1.5px solid var(--k);border-bottom:1.5px solid var(--k)}
+/* header */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1.5px solid var(--k)}
+.top.scrolled{box-shadow:0 8px 0 -4px var(--y)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:900 22px Archivo,sans-serif;font-stretch:125%;text-decoration:none;min-height:44px}
+.swatch{display:flex}
+.swatch i{width:12px;height:22px;display:block}
+.top nav{margin-left:auto;display:flex}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600;font-stretch:90%}
+.top nav a:hover{background:var(--y)}
+.progress{position:absolute;left:0;bottom:-1.5px;height:4px;width:100%;background:linear-gradient(90deg,var(--c) 0 33.3%,var(--m) 33.3% 66.6%,var(--y) 66.6%)}
+@media (max-width:760px){.top nav{display:none}.top .btn{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;font:800 18px Archivo,sans-serif;font-stretch:105%;text-decoration:none;border:2px solid var(--k);border-radius:0}
+.btn-k{background:var(--k);color:var(--paper)}
+.btn-y{background:var(--y);color:var(--k)}
+.btn-p{background:var(--paper);color:var(--k)}
+.btn-m{background:var(--m);color:#fff;border-color:var(--m)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--c)}
+.top .btn{min-height:46px;font-size:16px;padding:0 16px}
+/* hero: plates in register */
+.hero{padding:60px 0 70px;overflow:hidden}
+.plate{position:relative;font-size:clamp(70px,16.5vw,250px);font-weight:900;font-stretch:125%;line-height:.82;letter-spacing:-.04em}
+.plate .l{display:block}
+.plate .ghost{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none}
+.plate .gc{color:var(--c);transform:translate(-.025em,-.012em)}.plate .gm{color:var(--m);transform:translate(.02em,.01em)}.plate .gy{color:var(--y);transform:translate(-.01em,.022em)}
+.plate .key{position:relative;color:var(--k);mix-blend-mode:multiply}
+.hero .row{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;margin-top:34px;align-items:end}
+.hero .lead{font-size:clamp(21px,2.3vw,26px);max-width:32ch;font-stretch:95%}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:860px){.hero .row{grid-template-columns:1fr}.hero .acts{justify-content:flex-start}}
+/* route through the press */
+.press{padding:80px 0;background:var(--k);color:var(--paper)}
+.press svg{width:100%;height:auto;margin-top:30px}
+.route-path{fill:none;stroke:#4A4647;stroke-width:3}
+.route-draw{fill:none;stroke:var(--y);stroke-width:3}
+.press ol{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.press li{border-top:6px solid #4A4647;padding-top:12px;transition:border-color .3s}
+.press li:nth-child(1).reached{border-color:var(--c)}
+.press li:nth-child(2).reached{border-color:var(--m)}
+.press li:nth-child(3).reached{border-color:var(--y)}
+.press li b{display:block;font-size:24px;font-stretch:115%;margin-bottom:4px}
+@media (max-width:760px){.press ol{grid-template-columns:1fr}}
+/* steps */
+.proof{padding:90px 0}
+.proof .grid{display:grid;grid-template-columns:auto 1fr;gap:40px;margin-top:36px;align-items:start}
+.vt{display:flex;flex-direction:column;gap:8px}
+.vt button{all:unset;box-sizing:border-box;min-width:200px;min-height:64px;padding:10px 18px;border:2px solid var(--k);font:800 21px Archivo,sans-serif;font-stretch:110%;display:flex;align-items:center;gap:12px;background:var(--paper)}
+.vt button i{width:16px;height:16px;display:block}
+.vt button[aria-selected=true]{background:var(--k);color:var(--paper)}
+.vt button:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+.sheet{background:#fff;border:2px solid var(--k);box-shadow:10px 10px 0 var(--c)}
+.sheet figure{margin:0;display:grid;grid-template-columns:1.2fr 1fr}
+.sheet .zoom{aspect-ratio:4/3;width:100%;border-right:2px solid var(--k)}
+.sheet figcaption{padding:26px;font-size:20px;align-self:center}
+.hint{font-size:16px;color:var(--grey);margin-top:20px}
+@media (max-width:860px){.proof .grid{grid-template-columns:1fr}.vt{flex-direction:row}.vt button{min-width:0;flex:1;font-size:16px;padding:8px;justify-content:center}.vt button i{display:none}.sheet figure{grid-template-columns:1fr}.sheet .zoom{border-right:0;border-bottom:2px solid var(--k)}}
+/* offer */
+.jobs{padding:20px 0 90px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:30px 0 20px}
+.tb{min-height:48px;padding:0 16px;border:2px solid var(--k);background:var(--paper);font:700 17px Archivo,sans-serif;color:var(--k)}
+.tb[aria-pressed=true]{background:var(--y)}
+.fld{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:16px}
+.fld input,.fld select,.fld textarea{min-height:52px;border:2px solid var(--k);border-radius:0;padding:0 14px;font:400 18px Archivo,sans-serif;background:#fff;color:var(--k);width:100%}
+.fld textarea{padding:12px 14px;min-height:96px}
+.count{font-size:16px;color:var(--grey);margin-bottom:10px}
+.sheets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0;border-left:2px solid var(--k);border-top:2px solid var(--k)}
+.job{border-right:2px solid var(--k);border-bottom:2px solid var(--k);padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff;position:relative}
+.job .size{font-size:15px;color:var(--grey);font-weight:600}
+.job svg{height:90px;width:auto}
+.job p{font-size:17px}
+.job .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.job .row .btn{min-height:46px;font-size:16px;padding:0 16px}
+.sticker{position:absolute;top:18px;right:18px;background:var(--m);color:#fff;font:800 14px Archivo,sans-serif;font-stretch:110%;padding:8px 10px;transform:rotate(4deg)}
+.empty{padding:24px 0}
+/* checks */
+.checks{padding:90px 0;background:var(--y)}
+.checks ul{list-style:none;padding:0;margin:36px 0 0}
+.checks li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;padding:24px 0;border-top:2px solid var(--k)}
+.checks li:last-child{border-bottom:2px solid var(--k)}
+.checks b{font-size:clamp(24px,3vw,34px);font-stretch:115%;line-height:1.05}
+@media (max-width:760px){.checks li{grid-template-columns:1fr;gap:6px}}
+.who{padding:100px 0}
+.who .big{font-size:clamp(40px,8vw,112px);font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.03em;max-width:15ch}
+.who .src{margin-top:20px;font-size:17px;color:var(--grey)}
+.send{padding:90px 0;background:var(--c);color:var(--k)}
+.send .grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:0;margin-top:36px;border:2px solid var(--k);background:var(--paper)}
+.send .cell{padding:28px;display:flex;flex-direction:column;gap:12px;border-right:2px solid var(--k)}
+.send .cell:last-child{border-right:0;background:#fff}
+.tel{font-size:clamp(20px,6.6vw,30px);font-weight:900;font-stretch:110%;text-decoration:none;white-space:nowrap}
+form{display:grid;gap:12px}
+.hp{position:absolute;left:-9999px}
+[data-form-msg]{padding:12px 14px;font-size:17px;background:var(--y);border:2px solid var(--k);font-weight:600}
+@media (max-width:960px){.send .grid{grid-template-columns:1fr}.send .cell{border-right:0;border-bottom:2px solid var(--k)}.send .cell:last-child{border-bottom:0}}
+.faq{padding:90px 0}
+.faq details{border-top:2px solid var(--k)}
+.faq details:last-of-type{border-bottom:2px solid var(--k)}
+.faq summary{min-height:66px;display:flex;align-items:center;font-weight:800;font-stretch:110%;font-size:21px}
+.faq details p{padding-bottom:20px;max-width:62ch}
+footer{background:var(--k);color:var(--paper);padding:50px 0 130px;font-size:17px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer b{font-size:26px;font-stretch:125%}
+.bar{display:none}
+@media (max-width:760px){
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:0;position:fixed;left:0;right:0;bottom:0;z-index:45;border-top:2px solid var(--k);background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+  .bar .btn{min-height:60px;border:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="sample">Sample website for a made-up print shop. Names, numbers and jobs listed are placeholders.</p>
+<header class="top" data-header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="swatch" aria-hidden="true"><i style="background:#00A3E0"></i><i style="background:#E6007E"></i><i style="background:#FFE600"></i><i style="background:#231F20"></i></span>Inkhouse</a>
+    <nav aria-label="Main"><a href="#proof">How it works</a><a href="#jobs">What we print</a><a href="#send">Send a file</a><a href="#faq">Questions</a></nav>
+    <a class="btn btn-y" href="#send">Send a file</a>
+  </div>
+  <span class="progress" data-progress aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="hero crop" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1" class="plate">
+      <span class="key"><span class="l">Ink</span><span class="l">house</span></span>
+      <span class="ghost gc" aria-hidden="true"><span class="l">Ink</span><span class="l">house</span></span>
+      <span class="ghost gm" aria-hidden="true"><span class="l">Ink</span><span class="l">house</span></span>
+      <span class="ghost gy" aria-hidden="true"><span class="l">Ink</span><span class="l">house</span></span>
+      <span class="sr"> print shop</span>
+    </h1>
+    <div class="row">
+      <p class="lead" data-in>A print shop for cards, flyers, banners and stickers. Send your file, check a proof, then we print.</p>
+      <div class="acts" data-in>
+        <a class="btn btn-k" href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20print%20something." target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a class="btn btn-p" href="tel:+910000000000">Call the shop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="press" aria-labelledby="h-press" data-route="rotate">
+  <div class="wrap">
+    <h2 id="h-press" data-split>File in, prints out</h2>
+    <svg viewBox="0 0 1200 160" aria-hidden="true">
+      <path class="route-path" d="M20 120 H300 C 360 120 360 40 420 40 H760 C 820 40 820 120 880 120 H1180"/>
+      <path class="route-draw" d="M20 120 H300 C 360 120 360 40 420 40 H760 C 820 40 820 120 880 120 H1180"/>
+      <g fill="none" stroke="#6B6869" stroke-width="3"><circle cx="390" cy="40" r="26"/><circle cx="390" cy="96" r="26"/><circle cx="850" cy="120" r="26"/><circle cx="850" cy="64" r="26"/></g>
+      <g class="route-dot"><rect x="-22" y="-16" width="44" height="32" fill="#F7F7F2"/><rect x="-16" y="-10" width="10" height="20" fill="#00A3E0"/><rect x="-4" y="-10" width="10" height="20" fill="#E6007E"/><rect x="8" y="-10" width="8" height="20" fill="#FFE600"/></g>
+    </svg>
+    <ol>
+      <li data-at="0.08"><b>Send</b>Share your design as a PDF or image, or tell us what you need.</li>
+      <li data-at="0.5"><b>Proof</b>We send back a proof. Nothing prints until you say yes.</li>
+      <li data-at="0.95"><b>Collect</b>Pick up the finished prints at the shop. Placeholder: add delivery if offered.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="proof crop" id="proof" aria-labelledby="h-proof">
+  <div class="wrap">
+    <h2 id="h-proof" data-split>What happens to your file</h2>
+    <div class="grid" data-steps>
+      <div class="vt" role="tablist" aria-label="Print steps">
+        <button role="tab" id="pt1" aria-controls="pp1" data-step-tab><i style="background:#00A3E0"></i>Check</button>
+        <button role="tab" id="pt2" aria-controls="pp2" data-step-tab><i style="background:#E6007E"></i>Proof</button>
+        <button role="tab" id="pt3" aria-controls="pp3" data-step-tab><i style="background:#FFE600"></i>Print</button>
+      </div>
+      <div>
+        <div class="sheet" data-steps-stage>
+          <figure id="pp1" role="tabpanel" aria-labelledby="pt1" data-step class="is-on">
+            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#fff"/><rect x="90" y="50" width="220" height="200" fill="#F7F7F2" stroke="#231F20" stroke-width="2"/><rect x="104" y="64" width="192" height="172" fill="none" stroke="#E6007E" stroke-width="2" stroke-dasharray="6 6"/><circle cx="260" cy="200" r="40" fill="none" stroke="#231F20" stroke-width="6"/><path d="M290 230 l40 40" stroke="#231F20" stroke-width="10" stroke-linecap="round"/></svg>
+            <figcaption>We check size, bleed and image quality, and tell you if anything will print badly.</figcaption>
+          </figure>
+          <figure id="pp2" role="tabpanel" aria-labelledby="pt2" data-step>
+            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#fff"/><rect x="110" y="40" width="180" height="220" fill="#F7F7F2" stroke="#231F20" stroke-width="2" transform="rotate(-4 200 150)"/><rect x="130" y="70" width="140" height="70" fill="#00A3E0"/><path d="M130 160h140M130 180h100M130 200h120" stroke="#231F20" stroke-width="6"/><path d="M240 210 l20 20 40 -50" stroke="#E6007E" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
+            <figcaption>You get a proof on WhatsApp. Reply with changes, or say yes to print.</figcaption>
+          </figure>
+          <figure id="pp3" role="tabpanel" aria-labelledby="pt3" data-step>
+            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#fff"/><g stroke="#231F20" stroke-width="2"><rect x="120" y="150" width="160" height="100" fill="#F7F7F2"/><rect x="128" y="140" width="160" height="100" fill="#F7F7F2"/><rect x="136" y="130" width="160" height="100" fill="#F7F7F2"/></g><rect x="150" y="145" width="60" height="30" fill="#E6007E"/><rect x="215" y="145" width="60" height="30" fill="#FFE600"/><path d="M150 190h120M150 205h80" stroke="#231F20" stroke-width="5"/></svg>
+            <figcaption>We print, trim and pack the job, then message you when it is ready.</figcaption>
+          </figure>
+        </div>
+        <p class="hint">Use the buttons, the arrow keys, the mouse wheel over the picture, or swipe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs" aria-labelledby="h-jobs" data-offer>
+  <div class="wrap">
+    <h2 id="h-jobs" data-split>What we print</h2>
+    <div class="tools">
+      <div role="group" aria-label="Filter print jobs" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="tb" data-filter="all" aria-pressed="true">All</button>
+        <button class="tb" data-filter="paper" aria-pressed="false">Paper</button>
+        <button class="tb" data-filter="large" aria-pressed="false">Large format</button>
+        <button class="tb" data-filter="events" aria-pressed="false">Events</button>
+      </div>
+      <label class="fld" for="jq" style="flex:1 1 200px">Search<input id="jq" type="search" data-search placeholder="Try sticker"></label>
+      <label class="fld" for="js" style="flex:0 1 170px">Sort<select id="js" data-sort><option value="default">Shop order</option><option value="az">A to Z</option><option value="za">Z to A</option></select></label>
+    </div>
+    <p class="count" data-count aria-live="polite"></p>
+    <ul class="sheets" data-list>
+      <li class="job" data-item data-cat="paper" data-name="Visiting cards"><span class="sticker" data-rot="4">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="10" y="20" width="100" height="60" fill="#fff" stroke="#231F20" stroke-width="2"/><rect x="26" y="10" width="100" height="60" fill="#00A3E0"/></svg><span class="size">Standard card size</span><h3>Visiting cards</h3><p>Single or double sided, on thick card.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Visiting%20cards" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
+      <li class="job" data-item data-cat="paper" data-name="Flyers"><span class="sticker" data-rot="-3">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="40" y="4" width="60" height="82" fill="#FFE600" stroke="#231F20" stroke-width="2"/><path d="M50 20h40M50 32h30" stroke="#231F20" stroke-width="4"/></svg><span class="size">A5 and A4</span><h3>Flyers</h3><p>Handouts and menus in colour.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Flyers" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
+      <li class="job" data-item data-cat="paper" data-name="Stickers"><span class="sticker" data-rot="5">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><circle cx="50" cy="45" r="30" fill="#E6007E"/><circle cx="96" cy="50" r="24" fill="#00A3E0" stroke="#231F20" stroke-width="2"/></svg><span class="size">Sheets or cut to shape</span><h3>Stickers</h3><p>Labels for jars, boxes and bags.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Stickers" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
+      <li class="job" data-item data-cat="large" data-name="Flex banners"><span class="sticker" data-rot="-4">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="6" y="20" width="128" height="44" fill="#231F20"/><path d="M20 42h100" stroke="#FFE600" stroke-width="8"/><path d="M14 64v22M126 64v22" stroke="#231F20" stroke-width="3"/></svg><span class="size">Any width, to order</span><h3>Flex banners</h3><p>For shop fronts, stalls and events.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Flex%20banner" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
+      <li class="job" data-item data-cat="large" data-name="Posters"><span class="sticker" data-rot="3">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="44" y="2" width="56" height="86" fill="#fff" stroke="#231F20" stroke-width="2"/><circle cx="72" cy="36" r="16" fill="#E6007E"/></svg><span class="size">A3 and larger</span><h3>Posters</h3><p>Glossy or matte, for walls and notice boards.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Posters" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
+      <li class="job" data-item data-cat="events paper" data-name="Wedding cards"><span class="sticker" data-rot="-5">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><path d="M20 20h100v60H20z" fill="#fff" stroke="#231F20" stroke-width="2"/><path d="M20 20l50 34 50 -34" fill="none" stroke="#E6007E" stroke-width="3"/></svg><span class="size">Your design or ours</span><h3>Wedding cards</h3><p>Invitations with envelopes, printed to your count.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Wedding%20cards" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
+    </ul>
+    <div class="empty" data-empty hidden><p>Nothing matches that. Ask us, we may still print it.</p><button class="tb" data-reset style="margin-top:12px">Show all jobs</button></div>
+  </div>
+</section>
+
+<section class="checks" aria-labelledby="h-checks">
+  <div class="wrap">
+    <h2 id="h-checks" data-split>Before you send a file</h2>
+    <ul>
+      <li><b>Add 3 mm bleed</b><p>Let colours run past the edge so nothing white shows after trimming.</p></li>
+      <li><b>Use big images</b><p>Photos taken from social media often look blurry in print.</p></li>
+      <li><b>Turn text into outlines</b><p>Or send the fonts with the file so the words print as you set them.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="who crop" aria-labelledby="h-who">
+  <div class="wrap">
+    <h2 id="h-who" class="sr">Who runs the press</h2>
+    <p class="big">[Owner's name] checks every proof.</p>
+    <p class="src">Placeholder. Add the owner's real name and a real source line.</p>
+  </div>
+</section>
+
+<section class="send" id="send" aria-labelledby="h-send">
+  <div class="wrap">
+    <h2 id="h-send" data-split>Send a print job</h2>
+    <div class="grid">
+      <div class="cell"><h3>Call</h3><a class="tel" href="tel:+910000000000">+91 00000 00000</a><p>Sample number. [Name], owner. Hours: add yours.</p></div>
+      <div class="cell"><h3>WhatsApp</h3><p>Attach your file there and say how many you need.</p><a class="btn btn-k" href="https://wa.me/910000000000" target="_blank" rel="noopener">Open WhatsApp</a></div>
+      <div class="cell">
+        <h3>Describe the job</h3>
+        <form data-wa-form data-wa="910000000000" data-intro="Hello Inkhouse, I want to print:" novalidate>
+          <label class="fld" for="i-name">Your name *<input id="i-name" name="name" required autocomplete="name"></label>
+          <label class="fld" for="i-job">What to print<select id="i-job" name="job"><option>Visiting cards</option><option>Flyers</option><option>Stickers</option><option>Flex banner</option><option>Posters</option><option>Wedding cards</option><option>Something else</option></select></label>
+          <label class="fld" for="i-qty">How many *<input id="i-qty" name="qty" required inputmode="numeric" pattern="[0-9]+" placeholder="500"></label>
+          <label class="fld" for="i-note">Size, paper or deadline<textarea id="i-note" name="note"></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-m" type="submit">Send on WhatsApp</button>
+          <p data-form-msg role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq" data-split style="margin-bottom:28px">Questions</h2>
+    <details><summary>Which file types do you take?</summary><p>PDF is best. JPG and PNG also work if the image is large enough. Placeholder: confirm the formats you accept.</p></details>
+    <details><summary>Can you design it for me?</summary><p>Placeholder answer. Say whether you offer design, and how it is charged.</p></details>
+    <details><summary>How fast can I get it?</summary><p>Placeholder answer. Add your real turnaround times.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div><b>Inkhouse</b><p>Print shop. Address: add yours.</p></div><div><p>+91 00000 00000 (sample)</p><p>Hours: add your hours</p><p>Sample site, not a real shop.</p></div></div></footer>
+<div class="bar" data-bar><a class="btn btn-y" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-k" href="tel:+910000000000">Call</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+window.SITE={init({gsap,anim}){ if(!anim) return;
+  // Colour plates start out of register and slide into place.
+  gsap.timeline({delay:.15})
+    .from('.plate .gc',{x:-40,y:-14,duration:1.1,ease:'power3.out'},0)
+    .from('.plate .gm',{x:34,y:18,duration:1.1,ease:'power3.out'},0.08)
+    .from('.plate .gy',{x:-18,y:26,duration:1.1,ease:'power3.out'},0.16)
+    .from('.plate .key',{opacity:0,duration:.6},0.6)
+    .from('.hero [data-in]',{y:20,opacity:0,stagger:.12,duration:.6},0.7);
+}};
+</script>
+<script src="core.js" defer></script>
+</body>
+</html>

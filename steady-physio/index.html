@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Steady Physiotherapy Clinic (sample site)</title>
+<meta name="description" content="Sample website for a physiotherapy clinic. Book an assessment for back, neck, knee or sports pain.">
+<link rel="canonical" href="https://jay87-jpg.github.io/seven-sites/steady-physio/">
+<meta property="og:title" content="Steady Physiotherapy Clinic (sample site)">
+<meta property="og:description" content="Assessment, hands-on treatment and a home exercise plan. Sample website.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F5257">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Physiotherapy","name":"Steady Physiotherapy Clinic (sample)","description":"Sample website for a physiotherapy clinic. Replace with real business details before launch."}</script>
+<style>
+:root{--white:#FFFFFF;--mist:#EEF4F3;--teal:#0F5257;--sage:#7FB7A4;--slate:#3D4A4F;--line:#CFDDDA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--slate);font:400 19px/1.7 Figtree,system-ui,sans-serif}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--teal);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{top:12px}
+h1,h2,h3{margin:0;color:var(--teal);font-weight:500;line-height:1.12;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.4vw,52px);max-width:18ch}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+/* side rail */
+.rail{position:sticky;top:0;height:100vh;padding:32px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;background:var(--white);z-index:40}
+.rail .logo{font-weight:700;font-size:22px;color:var(--teal);text-decoration:none;line-height:1.2}
+.rail .logo span{display:block;font-weight:400;font-size:16px;color:var(--slate)}
+.rail nav{display:flex;flex-direction:column}
+.rail nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:18px;border-left:3px solid transparent;padding-left:12px;margin-left:-15px}
+.rail nav a:hover{border-color:var(--sage)}
+.rail .book{margin-top:auto}
+.rail .meter{position:absolute;right:-2px;top:0;width:3px;height:100%;background:var(--line)}
+.rail .meter i{display:block;width:100%;height:100%;background:var(--teal);transform-origin:50% 0}
+.sample{font-size:15px;padding:10px 0;color:var(--slate);border-bottom:1px solid var(--line)}
+.content{min-width:0}
+.pad{padding-inline:clamp(16px,5vw,80px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:10px;font:700 18px Figtree,sans-serif;text-decoration:none;border:2px solid var(--teal)}
+.btn-t{background:var(--teal);color:#fff}
+.btn-o{background:transparent;color:var(--teal)}
+.btn:hover{background:#0B4246;color:#fff}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .rail.scrolled{box-shadow:0 4px 18px rgba(15,82,87,.12)}
+  .rail nav{display:none}
+  .rail .book{margin:0;min-height:46px;padding:0 16px;font-size:16px}
+  .rail .meter{left:0;right:auto;top:auto;bottom:-1px;width:100%;height:3px}
+  .rail .meter i{transform-origin:0 50%}
+}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:70px;background:var(--mist)}
+.hero h1{font-size:clamp(42px,6vw,78px);max-width:14ch}
+.hero .lead{font-size:clamp(20px,2vw,23px);max-width:34ch;margin:22px 0 30px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.spine{width:100%;max-width:360px;justify-self:center}
+.spine .v{fill:var(--white);stroke:var(--teal);stroke-width:3}
+.spine .disc{fill:var(--sage)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.spine{max-width:240px;order:-1}}
+/* steps viewer */
+.visit{padding-top:90px;padding-bottom:90px}
+.visit .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;margin-top:40px;align-items:start}
+.list-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.list-tabs button{all:unset;box-sizing:border-box;min-height:72px;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;align-items:center;font-size:21px;color:var(--slate)}
+.list-tabs button[aria-selected=true]{color:var(--teal);font-weight:700}
+.list-tabs button[aria-selected=true] .n{background:var(--teal);color:#fff}
+.list-tabs .n{width:30px;height:30px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;font-size:15px}
+.list-tabs button:focus-visible{outline:3px solid var(--teal)}
+.room{background:var(--mist);border-radius:6px;overflow:hidden}
+.room figure{margin:0}
+.room .zoom{aspect-ratio:5/4;width:100%}
+.room figcaption{padding:20px 24px 24px;font-size:19px}
+.hint{font-size:16px;margin-top:12px}
+@media (max-width:900px){.visit .grid{grid-template-columns:1fr;gap:24px}}
+/* route */
+.path{padding-top:20px;padding-bottom:90px}
+.path svg{margin-top:36px;width:100%;height:auto}
+.route-path{fill:none;stroke:var(--line);stroke-width:4}
+.route-draw{fill:none;stroke:var(--teal);stroke-width:4}
+.path ol{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.path li{color:#7B8A8E;transition:color .4s}
+.path li.reached{color:var(--slate)}
+.path li b{display:block;color:inherit;font-size:21px;margin-bottom:4px}
+.path li.reached b{color:var(--teal)}
+@media (max-width:760px){.path ol{grid-template-columns:1fr;gap:18px}}
+/* offer table */
+.care{padding-top:90px;padding-bottom:90px;background:var(--mist)}
+.care .tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:32px 0 18px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--teal);border-radius:10px;overflow:hidden}
+.seg button{min-height:48px;padding:0 18px;border:0;background:var(--white);font:500 17px Figtree,sans-serif;color:var(--teal);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.fld{display:flex;flex-direction:column;font-size:16px;font-weight:500;gap:4px}
+.fld input,.fld select,.fld textarea{min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 14px;font:400 18px Figtree,sans-serif;background:#fff;color:var(--slate);width:100%}
+.fld textarea{padding:12px 14px;min-height:96px}
+.count{font-size:16px;margin-bottom:8px}
+.rows{list-style:none;padding:0;margin:0;border-top:2px solid var(--teal)}
+.rows li{display:grid;grid-template-columns:1.2fr 2fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center}
+.rows .tagline{font-size:15px;color:var(--teal);font-weight:500}
+.rows .end{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.rows .end .btn{min-height:46px;font-size:16px;padding:0 18px}
+.sticker{font-size:15px;font-weight:700;color:var(--teal);background:var(--white);border:2px solid var(--sage);padding:6px 12px;border-radius:30px;white-space:nowrap}
+.empty{padding:24px 0}
+@media (max-width:760px){.rows li{grid-template-columns:1fr;gap:8px}.rows .end{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+/* expect */
+.expect{padding-top:90px;padding-bottom:90px}
+.expect dl{margin:36px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.expect dt{font-size:24px;color:var(--teal);font-weight:500;padding:22px 0;border-top:1px solid var(--line)}
+.expect dd{margin:0;padding:22px 0;border-top:1px solid var(--line)}
+@media (max-width:760px){.expect dd{border-top:0;padding-top:0}}
+@media (max-width:760px){.expect dl{grid-template-columns:1fr}}
+/* who */
+.who{padding-top:80px;padding-bottom:80px;background:var(--teal);color:#fff}
+.who .big{font-size:clamp(34px,5.5vw,70px);line-height:1.08;max-width:20ch;font-weight:500}
+.who .src{margin-top:18px;opacity:.85;font-size:17px}
+/* book */
+.bookit{padding-top:90px;padding-bottom:90px}
+.cols{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:36px}
+.ways{display:grid;gap:26px}
+.ways .tel{font-size:clamp(24px,7vw,40px);color:var(--teal);font-weight:700;text-decoration:none;white-space:nowrap}
+form{display:grid;gap:14px;background:var(--mist);padding:28px;border-radius:6px}
+.hp{position:absolute;left:-9999px}
+[data-form-msg]{padding:14px;border-radius:8px;font-weight:500;font-size:17px}
+[data-form-msg].ok{background:var(--sage);color:#0B3236}
+[data-form-msg].bad{background:#FBE4E4;color:#8A1C1C}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.faq{padding-top:20px;padding-bottom:100px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{min-height:64px;display:flex;align-items:center;font-size:21px;color:var(--teal);font-weight:500}
+.faq details p{padding-bottom:22px;max-width:60ch}
+footer{border-top:1px solid var(--line);padding-top:40px;padding-bottom:120px;font-size:17px;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+footer b{color:var(--teal);font-size:20px}
+.bar{display:none}
+@media (max-width:760px){
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .bar .btn{min-height:52px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<header class="rail" data-header>
+  <a class="logo" href="#top">Steady<span>Physiotherapy clinic</span></a>
+  <nav aria-label="Main"><a href="#visit">Your first visit</a><a href="#care">Treatments</a><a href="#book">Book</a><a href="#faq">Questions</a></nav>
+  <a class="btn btn-t book" href="#book">Book a visit</a>
+  <span class="meter" aria-hidden="true"><i data-progress></i></span>
+</header>
+<div class="content">
+<p class="sample pad">Sample website for a made-up clinic. Names, numbers and treatments are placeholders, not medical advice.</p>
+<main id="main">
+<section class="hero pad" id="top" aria-labelledby="h1">
+  <div>
+    <h1 id="h1" data-in>Physiotherapy for back, neck and joint pain</h1>
+    <p class="lead" data-in>Start with an assessment. Leave with a treatment plan and exercises you can do at home.</p>
+    <div class="acts" data-in>
+      <a class="btn btn-t" href="tel:+910000000000">Call to book</a>
+      <a class="btn btn-o" href="https://wa.me/910000000000?text=Hello%2C%20I%20would%20like%20to%20book%20an%20assessment." target="_blank" rel="noopener">WhatsApp the clinic</a>
+    </div>
+  </div>
+  <svg class="spine" viewBox="0 0 200 420" aria-hidden="true">
+    <g id="spine">
+      <g class="seg-v"><rect class="v" x="60" y="10" width="80" height="40" rx="14"/><rect class="disc" x="72" y="52" width="56" height="8" rx="4"/></g>
+      <g class="seg-v"><rect class="v" x="56" y="62" width="88" height="42" rx="14"/><rect class="disc" x="70" y="106" width="60" height="8" rx="4"/></g>
+      <g class="seg-v"><rect class="v" x="52" y="116" width="96" height="44" rx="14"/><rect class="disc" x="68" y="162" width="64" height="8" rx="4"/></g>
+      <g class="seg-v"><rect class="v" x="48" y="172" width="104" height="46" rx="14"/><rect class="disc" x="66" y="220" width="68" height="8" rx="4"/></g>
+      <g class="seg-v"><rect class="v" x="44" y="230" width="112" height="48" rx="14"/><rect class="disc" x="64" y="280" width="72" height="8" rx="4"/></g>
+      <g class="seg-v"><rect class="v" x="40" y="290" width="120" height="50" rx="14"/><rect class="disc" x="62" y="342" width="76" height="8" rx="4"/></g>
+      <g class="seg-v"><path class="v" d="M50 352 h100 l-30 60 h-40z"/></g>
+    </g>
+  </svg>
+</section>
+
+<section class="visit pad" id="visit" aria-labelledby="h-visit">
+  <h2 id="h-visit" data-split>What happens at your first visit</h2>
+  <div class="grid" data-steps>
+    <div class="list-tabs" role="tablist" aria-label="First visit steps">
+      <button role="tab" id="vt1" aria-controls="v1" data-step-tab><span class="n">1</span>We listen and assess</button>
+      <button role="tab" id="vt2" aria-controls="v2" data-step-tab><span class="n">2</span>Hands-on treatment</button>
+      <button role="tab" id="vt3" aria-controls="v3" data-step-tab><span class="n">3</span>Your home plan</button>
+    </div>
+    <div>
+      <div class="room" data-steps-stage>
+        <figure id="v1" role="tabpanel" aria-labelledby="vt1" data-step class="is-on">
+          <svg class="zoom" viewBox="0 0 400 320" aria-hidden="true"><rect width="400" height="320" fill="#EEF4F3"/><rect x="60" y="70" width="160" height="200" rx="8" fill="#fff" stroke="#0F5257" stroke-width="3"/><g stroke="#7FB7A4" stroke-width="6" stroke-linecap="round"><path d="M85 110h100M85 140h80M85 170h110M85 200h60"/></g><circle cx="300" cy="130" r="34" fill="#7FB7A4"/><path d="M250 270 q50 -100 100 0" fill="#0F5257"/></svg>
+          <figcaption>We ask where it hurts, when it started and what makes it worse, then test how you move.</figcaption>
+        </figure>
+        <figure id="v2" role="tabpanel" aria-labelledby="vt2" data-step>
+          <svg class="zoom" viewBox="0 0 400 320" aria-hidden="true"><rect width="400" height="320" fill="#EEF4F3"/><rect x="40" y="210" width="320" height="24" rx="6" fill="#0F5257"/><rect x="60" y="234" width="12" height="50" fill="#3D4A4F"/><rect x="328" y="234" width="12" height="50" fill="#3D4A4F"/><path d="M80 200 h220 q20 0 20 -14 v-6 h-260z" fill="#7FB7A4"/><circle cx="330" cy="176" r="18" fill="#7FB7A4"/><g fill="#fff" stroke="#0F5257" stroke-width="3"><ellipse cx="190" cy="150" rx="26" ry="14"/><ellipse cx="230" cy="150" rx="26" ry="14"/></g></svg>
+          <figcaption>Treatment can include joint mobilisation, soft tissue work and guided movement, chosen for your assessment.</figcaption>
+        </figure>
+        <figure id="v3" role="tabpanel" aria-labelledby="vt3" data-step>
+          <svg class="zoom" viewBox="0 0 400 320" aria-hidden="true"><rect width="400" height="320" fill="#EEF4F3"/><rect x="40" y="250" width="320" height="10" rx="5" fill="#7FB7A4"/><circle cx="200" cy="90" r="22" fill="#0F5257"/><path d="M200 112 v70 M200 130 l-50 -30 M200 130 l50 -30 M200 182 l-36 66 M200 182 l36 66" stroke="#0F5257" stroke-width="12" stroke-linecap="round" fill="none"/></svg>
+          <figcaption>You leave with a few exercises, written down, and a plan for how often to come back.</figcaption>
+        </figure>
+      </div>
+      <p class="hint">Choose a step, use the arrow keys, scroll over the picture or swipe it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="path pad" aria-labelledby="h-path" data-route>
+  <h2 id="h-path" data-split>From first call to fewer visits</h2>
+  <svg viewBox="0 0 1000 80" aria-hidden="true">
+    <path class="route-path" d="M20 40 H980"/>
+    <path class="route-draw" d="M20 40 H980"/>
+    <circle cx="20" cy="40" r="7" fill="#7FB7A4"/><circle cx="500" cy="40" r="7" fill="#7FB7A4"/><circle cx="980" cy="40" r="7" fill="#7FB7A4"/>
+    <g class="route-dot"><circle r="18" fill="#0F5257"/><circle r="7" fill="#fff"/></g>
+  </svg>
+  <ol>
+    <li data-at="0.02"><b>Book</b>Call or message and pick a time for your assessment.</li>
+    <li data-at="0.5"><b>Treat</b>Follow-up sessions build on the plan from your first visit.</li>
+    <li data-at="0.98"><b>Manage it yourself</b>As you improve, the home exercises carry more of the work.</li>
+  </ol>
+</section>
+
+<section class="care pad" id="care" aria-labelledby="h-care" data-offer>
+  <h2 id="h-care" data-split>Treatments</h2>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Filter treatments">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="pain" aria-pressed="false">Pain</button>
+      <button data-filter="sport" aria-pressed="false">Sport</button>
+      <button data-filter="rehab" aria-pressed="false">After surgery</button>
+    </div>
+    <label class="fld" for="cq" style="flex:1 1 220px">Search treatments<input id="cq" type="search" data-search placeholder="Try knee"></label>
+    <label class="fld" for="cs" style="flex:0 1 190px">Sort<select id="cs" data-sort><option value="default">Clinic order</option><option value="az">A to Z</option><option value="za">Z to A</option></select></label>
+  </div>
+  <p class="count" data-count aria-live="polite"></p>
+  <ul class="rows" data-list>
+    <li data-item data-cat="pain" data-name="First assessment"><div><h3>First assessment</h3><span class="tagline">Start here</span></div><p>A full look at your pain and movement, with a plan at the end.</p><div class="end"><span class="sticker">Price on request</span><a class="btn btn-t" href="tel:+910000000000">Call to book</a></div></li>
+    <li data-item data-cat="pain" data-name="Back and neck pain"><div><h3>Back and neck pain</h3><span class="tagline">Pain</span></div><p>Treatment and exercises for stiffness and pain in the spine.</p><div class="end"><span class="sticker">Price on request</span><a class="btn btn-t" href="tel:+910000000000">Call to book</a></div></li>
+    <li data-item data-cat="pain sport" data-name="Knee and ankle"><div><h3>Knee and ankle</h3><span class="tagline">Pain and sport</span></div><p>For sprains, runner's knee and joints that give way.</p><div class="end"><span class="sticker">Price on request</span><a class="btn btn-t" href="tel:+910000000000">Call to book</a></div></li>
+    <li data-item data-cat="sport" data-name="Sports injury"><div><h3>Sports injury</h3><span class="tagline">Sport</span></div><p>Return-to-play plans after strains and muscle tears.</p><div class="end"><span class="sticker">Price on request</span><a class="btn btn-t" href="tel:+910000000000">Call to book</a></div></li>
+    <li data-item data-cat="rehab" data-name="Rehab after surgery"><div><h3>Rehab after surgery</h3><span class="tagline">After surgery</span></div><p>Step-by-step exercise after joint replacement or ligament repair, with your surgeon's notes.</p><div class="end"><span class="sticker">Price on request</span><a class="btn btn-t" href="tel:+910000000000">Call to book</a></div></li>
+    <li data-item data-cat="pain" data-name="Shoulder pain"><div><h3>Shoulder pain</h3><span class="tagline">Pain</span></div><p>For frozen shoulder and pain when you lift your arm.</p><div class="end"><span class="sticker">Price on request</span><a class="btn btn-t" href="tel:+910000000000">Call to book</a></div></li>
+  </ul>
+  <div class="empty" data-empty hidden><p>No treatment matches that. Call and describe your problem instead.</p><button class="btn btn-o" data-reset style="margin-top:12px">Show all treatments</button></div>
+</section>
+
+<section class="expect pad" aria-labelledby="h-exp">
+  <h2 id="h-exp" data-split>What you can expect</h2>
+  <dl>
+    <dt>A plan you understand</dt><dd>Each step of treatment is explained before it starts.</dd>
+    <dt>Exercises written down</dt><dd>You get your home exercises on paper or by message.</dd>
+    <dt>Bring your reports</dt><dd>Scans and doctor's notes help the assessment. Placeholder: confirm what to bring.</dd>
+    <dt>Comfortable clothes</dt><dd>Wear clothes you can move in so we can see the painful area.</dd>
+  </dl>
+</section>
+
+<section class="who pad" aria-labelledby="h-who">
+  <h2 id="h-who" class="sr">Who treats you</h2>
+  <p class="big">[Physiotherapist's name] sees every patient at the clinic.</p>
+  <p class="src">Placeholder. Add the real name, qualification and registration number.</p>
+</section>
+
+<section class="bookit pad" id="book" aria-labelledby="h-book">
+  <h2 id="h-book" data-split>Book an assessment</h2>
+  <div class="cols">
+    <div class="ways">
+      <div><h3>Call</h3><a class="tel" href="tel:+910000000000">+91 00000 00000</a><p>Sample number. [Name], physiotherapist. Hours: add your hours.</p></div>
+      <div><h3>WhatsApp</h3><p>Send your name and what hurts. We reply with times.</p><a class="btn btn-o" style="margin-top:10px" href="https://wa.me/910000000000" target="_blank" rel="noopener">Open WhatsApp</a></div>
+    </div>
+    <form data-wa-form data-wa="910000000000" data-intro="Hello, I would like to book an assessment." novalidate>
+      <h3>Request a time</h3>
+      <label class="fld" for="b-name">Your name *<input id="b-name" name="name" required autocomplete="name"></label>
+      <label class="fld" for="b-phone">Phone number *<input id="b-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{8,}"></label>
+      <label class="fld" for="b-where">Where it hurts<select id="b-where" name="where"><option>Back or neck</option><option>Knee or ankle</option><option>Shoulder</option><option>After surgery</option><option>Something else</option></select></label>
+      <label class="fld" for="b-note">Anything we should know<textarea id="b-note" name="note"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-t" type="submit">Send request on WhatsApp</button>
+      <p data-form-msg role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="faq pad" id="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq" data-split>Questions</h2>
+  <details><summary>Do I need a doctor's referral?</summary><p>Placeholder answer. State your clinic's real referral rule.</p></details>
+  <details><summary>How long is a session?</summary><p>Placeholder answer. Add the real session length.</p></details>
+  <details><summary>Is there parking?</summary><p>Placeholder answer. Describe parking near the clinic.</p></details>
+</section>
+</main>
+<footer class="pad"><div><b>Steady Physiotherapy</b><p>Address: add yours.</p></div><div><p>+91 00000 00000 (sample)</p><p>Hours: add your hours</p><p>Sample site, not a real clinic.</p></div></footer>
+</div>
+</div>
+<div class="bar" data-bar><a class="btn btn-t" href="tel:+910000000000">Call</a><a class="btn btn-o" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+window.SITE={init({gsap,anim}){
+  // Progress meter on the rail is vertical on desktop.
+  const m=document.querySelector('[data-progress]');
+  const desk=matchMedia('(min-width:901px)');
+  const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0;m.style.transform=desk.matches?`scaleY(${p})`:`scaleX(${p})`};
+  addEventListener('scroll',upd,{passive:true});upd();
+  if(!anim) return;
+  // The vertebrae start out of line and settle into a straight stack.
+  const segs=gsap.utils.toArray('.seg-v');
+  gsap.from(segs,{x:i=>[18,-22,26,-16,20,-12,8][i],rotate:i=>[6,-8,9,-5,7,-4,2][i],transformOrigin:'50% 50%',duration:1.4,ease:'power3.out',stagger:.07,delay:.2});
+  gsap.from('.hero [data-in]',{y:18,opacity:0,duration:.8,stagger:.12,ease:'power2.out'});
+}};
+</script>
+<script src="core.js" defer></script>
+</body>
+</html>

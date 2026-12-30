@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Splash Lane Swim School (sample site)</title>
+<meta name="description" content="Sample website for a children's swim school. Learn-to-swim lessons in small groups, from first splash to lengths.">
+<link rel="canonical" href="https://jay87-jpg.github.io/seven-sites/splash-swim-school/">
+<meta property="og:title" content="Splash Lane Swim School (sample site)">
+<meta property="og:description" content="Swimming lessons for children, level by level. Sample website.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#18B7C9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Splash Lane Swim School (sample)","description":"Sample website for a children's swim school. Replace with real business details before launch."}</script>
+<style>
+:root{--aqua:#18B7C9;--deep:#0A5E8C;--rope:#F2545B;--sun:#FFC845;--tile:#F4FBFD;--night:#063B57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tile);color:var(--night);font:500 20px/1.55 "Baloo 2",system-ui,sans-serif}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--sun);color:var(--night);padding:10px 16px;z-index:99;border-radius:10px}
+.skip:focus{top:12px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+h1,h2,h3{margin:0;font-weight:800;line-height:1}
+h2{font-size:clamp(40px,6.5vw,80px)}
+h3{font-size:26px;line-height:1.1}
+p{margin:0}
+.sample{background:var(--night);color:var(--tile);text-align:center;font-size:16px;padding:8px 16px}
+/* lane rope header */
+.top{position:sticky;top:0;z-index:40;background:var(--tile)}
+.top.scrolled{box-shadow:0 6px 18px rgba(6,59,87,.15)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
+.logo{font-weight:800;font-size:26px;text-decoration:none;color:var(--deep);min-height:44px;display:inline-flex;align-items:center}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;border-radius:12px;font-weight:700}
+.top nav a:hover{background:#DDF4F8}
+.rope{height:8px;background:repeating-linear-gradient(90deg,var(--rope) 0 24px,#fff 24px 32px,var(--sun) 32px 56px,#fff 56px 64px)}
+.progress{position:absolute;left:0;bottom:0;height:8px;width:100%;background:var(--deep)}
+@media (max-width:760px){.top nav{display:none}.top .btn{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:20px;font:800 20px "Baloo 2",sans-serif;text-decoration:none;border:0;box-shadow:0 5px 0 rgba(6,59,87,.35)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(6,59,87,.35)}
+.btn-sun{background:var(--sun);color:var(--night)}
+.btn-rope{background:var(--rope);color:#fff}
+.btn-white{background:#fff;color:var(--deep)}
+.btn-deep{background:var(--deep);color:#fff}
+.top .btn{min-height:48px;padding:0 18px;font-size:17px}
+/* hero: the pool */
+.hero{background:var(--aqua);color:#fff;position:relative;overflow:hidden;padding:70px 0 0}
+.hero .wrap{position:relative;z-index:2;text-align:left}
+.hero h1{font-size:clamp(66px,13vw,170px);line-height:.85;letter-spacing:-.02em}
+.hero h1 span{color:var(--sun);display:block}
+.hero .lead{font-size:clamp(22px,2.6vw,28px);max-width:28ch;margin:22px 0 28px;line-height:1.35}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px}
+.waves{position:relative;margin-top:60px;height:140px}
+.waves svg{position:absolute;left:0;bottom:0;width:200%;height:140px}
+.waves .w1{animation:drift 14s linear infinite}
+.waves .w2{animation:drift 9s linear infinite reverse;opacity:.6}
+@keyframes drift{to{transform:translateX(-50%)}}
+.floaty{position:absolute;right:6%;top:60px;width:min(30vw,300px);z-index:1;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(14px) rotate(4deg)}}
+@media (max-width:760px){.floaty{width:120px;top:auto;bottom:150px;right:16px;opacity:.9}}
+/* route: swimmer down the lane */
+.lane{background:var(--deep);color:#fff;padding:80px 0}
+.lane .pool{margin-top:40px;background:#0C6FA3;border-radius:24px;padding:30px 20px;position:relative}
+.lane svg{width:100%;height:auto}
+.route-path{fill:none;stroke:rgba(255,255,255,.18);stroke-width:4;stroke-dasharray:4 10}
+.route-draw{fill:none;stroke:var(--sun);stroke-width:5;stroke-linecap:round}
+.lane ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lane li{background:rgba(255,255,255,.08);border-radius:18px;padding:18px 20px;transition:background .3s}
+.lane li.reached{background:var(--sun);color:var(--night)}
+.lane li b{display:block;font-size:24px}
+@media (max-width:760px){.lane ol{grid-template-columns:1fr}}
+/* steps */
+.learn{padding:90px 0}
+.learn .box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px}
+.tank{border-radius:40px;overflow:hidden;background:var(--aqua);border:6px solid var(--deep)}
+.tank figure{margin:0}
+.tank .zoom{aspect-ratio:1/1;width:100%}
+.tank figcaption{background:var(--deep);color:#fff;padding:18px 24px;font-size:20px}
+.bubbles-tabs{display:flex;flex-direction:column;gap:14px}
+.bubbles-tabs button{all:unset;box-sizing:border-box;min-height:76px;border-radius:999px;padding:12px 26px;background:#DDF4F8;font:800 26px "Baloo 2",sans-serif;color:var(--deep);display:flex;align-items:center;gap:14px}
+.bubbles-tabs button .b{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.bubbles-tabs button[aria-selected=true]{background:var(--rope);color:#fff}
+.bubbles-tabs button[aria-selected=true] .b{color:var(--rope)}
+.bubbles-tabs button:focus-visible{outline:4px solid var(--sun)}
+.hint{font-size:17px;margin-top:12px}
+@media (max-width:860px){.learn .box{grid-template-columns:1fr}.bubbles-tabs{flex-direction:row}.bubbles-tabs button{flex:1;font-size:18px;min-height:60px;padding:8px 12px;justify-content:center}.bubbles-tabs .b{display:none!important}}
+/* levels */
+.levels{padding:40px 0 90px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:30px 0 20px}
+.pillb{min-height:50px;padding:0 20px;border-radius:999px;border:3px solid var(--deep);background:#fff;font:700 18px "Baloo 2",sans-serif;color:var(--deep)}
+.pillb[aria-pressed=true]{background:var(--deep);color:#fff}
+.fld{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:17px}
+.fld input,.fld select,.fld textarea{min-height:52px;border:3px solid var(--deep);border-radius:16px;padding:0 14px;font:500 19px "Baloo 2",sans-serif;background:#fff;color:var(--night);width:100%}
+.fld textarea{padding:10px 14px;min-height:96px}
+.count{font-size:17px;margin-bottom:12px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.lv{background:#fff;border-radius:28px;padding:26px;position:relative;display:flex;flex-direction:column;gap:10px;border-top:14px solid var(--aqua)}
+.lv[data-cat~=water]{border-top-color:var(--sun)}
+.lv[data-cat~=strokes]{border-top-color:var(--rope)}
+.lv .age{font-size:17px;color:var(--deep);font-weight:700}
+.lv p{font-size:18px}
+.lv .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.lv .row .btn{min-height:48px;font-size:17px;padding:0 18px}
+.sticker{position:absolute;right:16px;top:-30px;background:var(--sun);color:var(--night);font:800 16px/1.05 "Baloo 2",sans-serif;padding:10px 14px;border-radius:50% 50% 50% 8px;transform:rotate(6deg);text-align:center;box-shadow:0 4px 0 rgba(6,59,87,.3)}
+.empty{padding:24px 0}
+/* safety */
+.safe{padding:90px 0;background:var(--sun)}
+.safe ul{list-style:none;margin:36px 0 0;padding:0}
+.safe li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;padding:26px 0;border-top:4px dotted var(--night)}
+.safe b{font-size:clamp(26px,3vw,36px);line-height:1.05}
+@media (max-width:760px){.safe li{grid-template-columns:1fr;gap:6px}}
+.who{padding:90px 0;background:var(--rope);color:#fff}
+.who .big{font-size:clamp(44px,8.5vw,112px);font-weight:800;line-height:.9;max-width:14ch}
+.who .src{margin-top:18px;font-size:18px}
+.join{padding:90px 0}
+.join .grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:22px;margin-top:36px;align-items:start}
+.spot{background:#fff;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.spot.f{background:var(--aqua);color:var(--night)}
+.tel{font-size:clamp(22px,7.5vw,32px);font-weight:800;text-decoration:none;color:var(--deep);white-space:nowrap}
+form{display:grid;gap:12px}
+.hp{position:absolute;left:-9999px}
+[data-form-msg]{padding:12px 16px;border-radius:16px;font-size:18px;background:#fff;color:var(--night)}
+@media (max-width:900px){.join .grid{grid-template-columns:1fr}}
+.faq{padding:0 0 90px}
+.faq .q{display:grid;gap:12px;margin-top:28px}
+.faq details{background:#fff;border-radius:22px;padding:0 22px}
+.faq summary{min-height:64px;display:flex;align-items:center;font-weight:800;font-size:22px;color:var(--deep)}
+.faq details p{padding-bottom:18px}
+footer{background:var(--night);color:var(--tile);padding:50px 0 130px;font-size:18px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer b{font-size:30px}
+.bar{display:none}
+@media (max-width:760px){
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--tile);padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:8px solid var(--aqua)}
+  .bar .btn{min-height:54px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="sample">Sample website for a made-up swim school. Names, numbers and classes are placeholders.</p>
+<header class="top" data-header>
+  <div class="wrap">
+    <a class="logo" href="#top">Splash Lane</a>
+    <nav aria-label="Main"><a href="#learn">How they learn</a><a href="#levels">Levels</a><a href="#join">Join</a><a href="#faq">Questions</a></nav>
+    <a class="btn btn-rope" href="#join">Book a trial</a>
+  </div>
+  <div class="rope" style="position:relative"><span class="progress" data-progress aria-hidden="true"></span></div>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <svg class="floaty" data-loop viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="#F2545B"/><circle cx="100" cy="100" r="40" fill="#18B7C9"/><g fill="#fff"><path d="M100 20 a80 80 0 0 1 56 23 l-28 28 a40 40 0 0 0 -28 -11z"/><path d="M100 180 a80 80 0 0 1 -56 -23 l28 -28 a40 40 0 0 0 28 11z"/></g></svg>
+  <div class="wrap">
+    <h1 id="h1" data-in>Splash<span>Lane</span></h1>
+    <p class="lead" data-in>Swimming lessons for children, in small groups, one level at a time.</p>
+    <div class="acts" data-in>
+      <a class="btn btn-sun" href="tel:+910000000000">Call to book</a>
+      <a class="btn btn-white" href="https://wa.me/910000000000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20trial%20lesson." target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+  <div class="waves" data-loop aria-hidden="true">
+    <svg class="w2" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0 60 Q 180 10 360 60 T 720 60 T 1080 60 T 1440 60 T 1800 60 T 2160 60 T 2520 60 T 2880 60 V140 H0z" fill="#0A5E8C"/></svg>
+    <svg class="w1" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d="M0 90 Q 240 40 480 90 T 960 90 T 1440 90 T 1920 90 T 2400 90 T 2880 90 V140 H0z" fill="#0A5E8C"/></svg>
+  </div>
+</section>
+
+<section class="lane" aria-labelledby="h-lane" data-route>
+  <div class="wrap">
+    <h2 id="h-lane" data-split>Swim one length with us</h2>
+    <div class="pool">
+      <svg viewBox="0 0 1000 90" aria-hidden="true">
+        <path class="route-path" d="M30 45 H970"/>
+        <path class="route-draw" d="M30 45 H970"/>
+        <g class="route-dot"><circle r="16" fill="#FFC845"/><circle cx="2" cy="-2" r="5" fill="#063B57"/><path d="M-30 6 q8 -10 16 0 t16 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 -10 l20 -14 M14 10 l20 14" stroke="#FFC845" stroke-width="7" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+    <ol>
+      <li data-at="0.05"><b>Trial lesson</b>Your child joins a class so we can see where they are.</li>
+      <li data-at="0.5"><b>Their level</b>We place them in the group that matches what they can do.</li>
+      <li data-at="0.95"><b>Move up</b>When they can do every skill in the level, they move to the next.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="learn" id="learn" aria-labelledby="h-learn">
+  <div class="wrap">
+    <h2 id="h-learn" data-split>How a lesson goes</h2>
+    <div class="box" data-steps>
+      <div>
+        <div class="tank" data-steps-stage>
+          <figure id="l1" role="tabpanel" aria-labelledby="lt1" data-step class="is-on">
+            <svg class="zoom" viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#18B7C9"/><rect y="0" width="300" height="110" fill="#F4FBFD"/><rect x="0" y="100" width="300" height="20" fill="#0A5E8C"/><circle cx="110" cy="70" r="22" fill="#FFC845"/><path d="M110 92 v40 M90 110 h40" stroke="#063B57" stroke-width="10" stroke-linecap="round"/><path d="M60 180 q20 -10 40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-width="5" fill="none"/></svg>
+            <figcaption>Warm up. Sitting on the edge, kicking feet, getting used to the water.</figcaption>
+          </figure>
+          <figure id="l2" role="tabpanel" aria-labelledby="lt2" data-step>
+            <svg class="zoom" viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#18B7C9"/><rect x="60" y="150" width="180" height="30" rx="15" fill="#F2545B"/><circle cx="150" cy="135" r="20" fill="#FFC845"/><path d="M130 160 l-40 20 M170 160 l40 20" stroke="#063B57" stroke-width="9" stroke-linecap="round"/><g fill="#fff"><circle cx="70" cy="230" r="8"/><circle cx="220" cy="240" r="6"/><circle cx="160" cy="250" r="5"/></g></svg>
+            <figcaption>Practise. Floating and kicking with a board, with the teacher close by.</figcaption>
+          </figure>
+          <figure id="l3" role="tabpanel" aria-labelledby="lt3" data-step>
+            <svg class="zoom" viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#18B7C9"/><path d="M0 150 q40 -20 80 0 t80 0 t80 0 t80 0" stroke="#fff" stroke-width="5" fill="none"/><circle cx="170" cy="140" r="18" fill="#FFC845"/><path d="M150 150 l-80 6 M186 132 l40 -36" stroke="#063B57" stroke-width="9" stroke-linecap="round"/><rect x="230" y="40" width="40" height="40" rx="8" fill="#F2545B"/><path d="M240 60 l8 8 14 -16" stroke="#fff" stroke-width="5" fill="none"/></svg>
+            <figcaption>Play. A game at the end that uses the skill they learned today.</figcaption>
+          </figure>
+        </div>
+        <p class="hint">Tap a part, use the arrow keys, scroll over the picture or swipe it.</p>
+      </div>
+      <div class="bubbles-tabs" role="tablist" aria-label="Parts of a lesson">
+        <button role="tab" id="lt1" aria-controls="l1" data-step-tab><span class="b">1</span>Warm up</button>
+        <button role="tab" id="lt2" aria-controls="l2" data-step-tab><span class="b">2</span>Practise</button>
+        <button role="tab" id="lt3" aria-controls="l3" data-step-tab><span class="b">3</span>Play</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="levels" id="levels" aria-labelledby="h-levels" data-offer>
+  <div class="wrap">
+    <h2 id="h-levels" data-split>Pick a level</h2>
+    <div class="tools">
+      <div role="group" aria-label="Filter levels" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pillb" data-filter="all" aria-pressed="true">All levels</button>
+        <button class="pillb" data-filter="water" aria-pressed="false">First time</button>
+        <button class="pillb" data-filter="float" aria-pressed="false">Floating</button>
+        <button class="pillb" data-filter="strokes" aria-pressed="false">Strokes</button>
+      </div>
+      <label class="fld" for="lq" style="flex:1 1 200px">Search<input id="lq" type="search" data-search placeholder="Try back"></label>
+      <label class="fld" for="ls" style="flex:0 1 170px">Sort<select id="ls" data-sort><option value="default">Level order</option><option value="az">A to Z</option><option value="za">Z to A</option></select></label>
+    </div>
+    <p class="count" data-count aria-live="polite"></p>
+    <ul class="cards" data-list>
+      <li class="lv" data-item data-cat="water" data-name="Water babies" data-tilt><span class="sticker" data-rot="6">Price on request</span><span class="age">With a parent in the water</span><h3>Water babies</h3><p>Songs, splashing and getting the face wet without fear.</p><div class="row"><a class="btn btn-deep" href="tel:+910000000000">Call</a><a class="btn btn-sun" href="https://wa.me/910000000000?text=Water%20babies" target="_blank" rel="noopener">WhatsApp</a></div></li>
+      <li class="lv" data-item data-cat="water" data-name="First splash" data-tilt><span class="sticker" data-rot="-5">Price on request</span><span class="age">For new swimmers</span><h3>First splash</h3><p>Getting in alone, blowing bubbles, holding the wall.</p><div class="row"><a class="btn btn-deep" href="tel:+910000000000">Call</a><a class="btn btn-sun" href="https://wa.me/910000000000?text=First%20splash" target="_blank" rel="noopener">WhatsApp</a></div></li>
+      <li class="lv" data-item data-cat="float" data-name="Float and kick" data-tilt><span class="sticker" data-rot="4">Price on request</span><span class="age">Next step</span><h3>Float and kick</h3><p>Floating on front and back, kicking across with a board.</p><div class="row"><a class="btn btn-deep" href="tel:+910000000000">Call</a><a class="btn btn-sun" href="https://wa.me/910000000000?text=Float%20and%20kick" target="_blank" rel="noopener">WhatsApp</a></div></li>
+      <li class="lv" data-item data-cat="strokes" data-name="Front crawl" data-tilt><span class="sticker" data-rot="-6">Price on request</span><span class="age">Swims a few metres</span><h3>Front crawl</h3><p>Arms, breathing to the side, and a full width without help.</p><div class="row"><a class="btn btn-deep" href="tel:+910000000000">Call</a><a class="btn btn-sun" href="https://wa.me/910000000000?text=Front%20crawl" target="_blank" rel="noopener">WhatsApp</a></div></li>
+      <li class="lv" data-item data-cat="strokes" data-name="Back and breast" data-tilt><span class="sticker" data-rot="5">Price on request</span><span class="age">Confident swimmers</span><h3>Back and breast</h3><p>Backstroke and breaststroke, then swimming whole lengths.</p><div class="row"><a class="btn btn-deep" href="tel:+910000000000">Call</a><a class="btn btn-sun" href="https://wa.me/910000000000?text=Back%20and%20breast" target="_blank" rel="noopener">WhatsApp</a></div></li>
+    </ul>
+    <div class="empty" data-empty hidden><p>No level matches that.</p><button class="pillb" data-reset style="margin-top:12px">Show all levels</button></div>
+  </div>
+</section>
+
+<section class="safe" aria-labelledby="h-safe">
+  <div class="wrap">
+    <h2 id="h-safe" data-split>For parents</h2>
+    <ul>
+      <li><b>Small groups</b><p>Placeholder: add your real group size and teacher ratio.</p></li>
+      <li><b>Watch from the side</b><p>Placeholder: say where parents can sit during lessons.</p></li>
+      <li><b>Bring this</b><p>Swimsuit, towel, cap and a bottle of water.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="who" aria-labelledby="h-who">
+  <div class="wrap">
+    <h2 id="h-who" class="sr">Who teaches</h2>
+    <p class="big">[Coach's name] is in the water with them.</p>
+    <p class="src">Placeholder. Add the coach's real name and lifeguard or coaching certificate.</p>
+  </div>
+</section>
+
+<section class="join" id="join" aria-labelledby="h-join">
+  <div class="wrap">
+    <h2 id="h-join" data-split>Book a trial lesson</h2>
+    <div class="grid">
+      <div class="spot"><h3>Call</h3><a class="tel" href="tel:+910000000000">+91 00000 00000</a><p>Sample number. [Name], head coach. Office hours: add yours.</p></div>
+      <div class="spot"><h3>WhatsApp</h3><p>Send your child's age and what they can do now.</p><a class="btn btn-deep" href="https://wa.me/910000000000" target="_blank" rel="noopener">Open WhatsApp</a></div>
+      <div class="spot f">
+        <h3>Tell us about your child</h3>
+        <form data-wa-form data-wa="910000000000" data-intro="Hello Splash Lane, I would like to book a trial lesson." novalidate>
+          <label class="fld" for="s-parent">Your name *<input id="s-parent" name="parent" required autocomplete="name"></label>
+          <label class="fld" for="s-age">Child's age *<input id="s-age" name="age" required inputmode="numeric" pattern="[0-9]{1,2}" placeholder="6"></label>
+          <label class="fld" for="s-can">What they can do now<select id="s-can" name="can"><option>Never been in a pool</option><option>Happy in shallow water</option><option>Floats with help</option><option>Swims a few metres</option></select></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-rope" type="submit">Send on WhatsApp</button>
+          <p data-form-msg role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq" data-split>Questions</h2>
+    <div class="q">
+      <details><summary>What age can they start?</summary><p>Placeholder answer. Add the youngest age you teach.</p></details>
+      <details><summary>Is the pool heated?</summary><p>Placeholder answer. Say whether it is, and in which months.</p></details>
+      <details><summary>What if they miss a lesson?</summary><p>Placeholder answer. State your real make-up lesson rule.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div><b>Splash Lane</b><p>Swim school. Pool address: add yours.</p></div><div><p>+91 00000 00000 (sample)</p><p>Hours: add your hours</p><p>Sample site, not a real swim school.</p></div></div></footer>
+<div class="bar" data-bar><a class="btn btn-sun" href="tel:+910000000000">Call</a><a class="btn btn-deep" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+window.SITE={init({gsap,anim}){ if(!anim) return;
+  // The name dives in from above the water line, then the float bobs up.
+  gsap.timeline()
+    .from('.hero h1',{y:-120,opacity:0,duration:.9,ease:'back.out(1.6)'})
+    .from('.hero .lead',{y:24,opacity:0,duration:.5},'-=.3')
+    .from('.hero .acts .btn',{y:40,opacity:0,stagger:.1,duration:.6,ease:'back.out(2)'},'-=.2')
+    .from('.floaty',{y:200,opacity:0,duration:1,ease:'elastic.out(1,.6)'},0.3);
+}};
+</script>
+<script src="core.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fern and Field Plant Nursery (sample site)</title>
+<meta name="description" content="Sample website for a plant nursery. Indoor plants, fruit saplings, flowering shrubs and potting supplies.">
+<link rel="canonical" href="https://jay87-jpg.github.io/seven-sites/fern-nursery/">
+<meta property="og:title" content="Fern and Field Plant Nursery (sample site)">
+<meta property="og:description" content="Plants grown in our own beds, ready for your garden or balcony. Sample website.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2F4A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GardenStore","name":"Fern and Field Plant Nursery (sample)","description":"Sample website for a plant nursery. Replace with real business details before launch."}</script>
+<style>
+:root{--moss:#2F4A2B;--leaf:#6FA65A;--soil:#5B4636;--bud:#D9F07A;--paper:#F5F7EE;--twine:#B79A6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--moss);font:400 19px/1.6 "Familjen Grotesk",system-ui,sans-serif}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bud);color:var(--moss);padding:10px 16px;z-index:99}
+.skip:focus{top:12px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{margin:0;line-height:1.02;font-weight:700;letter-spacing:-.025em}
+h2{font-size:clamp(38px,6vw,76px)}
+h3{font-size:24px}
+p{margin:0}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.top{position:sticky;top:0;z-index:40;background:var(--moss);color:var(--paper)}
+.top.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:62px}
+.top .logo{font-weight:700;font-size:21px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}
+.top .logo svg{width:28px;height:28px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border-radius:6px}
+.top nav a:hover{background:rgba(255,255,255,.1)}
+.progress{position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--bud)}
+.sample{background:var(--bud);color:var(--moss);font-size:15px;text-align:center;padding:8px 16px}
+@media (max-width:760px){.top nav{display:none}.top .call{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border-radius:4px;font:700 18px "Familjen Grotesk",sans-serif;text-decoration:none;border:0}
+.btn-bud{background:var(--bud);color:var(--moss)}
+.btn-moss{background:var(--moss);color:var(--paper)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{filter:brightness(1.08)}
+.top .call{min-height:46px;font-size:16px;padding:0 16px}
+/* hero */
+.hero{background:var(--moss);color:var(--paper);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:30px;min-height:min(86vh,760px);padding-top:50px}
+.hero h1{font-size:clamp(56px,10vw,140px);line-height:.9}
+.hero h1 .hand{display:block;font-size:.5em;color:var(--bud);letter-spacing:0;margin-top:10px;line-height:1}
+.hero .lead{font-size:clamp(20px,2.2vw,24px);max-width:32ch;margin:26px 0 28px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:60px}
+.sprout{align-self:end;width:100%;max-width:440px;justify-self:end}
+.sprout .stem{fill:none;stroke:var(--leaf);stroke-width:10;stroke-linecap:round}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}.sprout{max-width:260px;justify-self:center;margin-top:-20px}.hero .acts{padding-bottom:10px}}
+/* steps */
+.grow{padding:90px 0}
+.grow .split{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;align-items:center}
+.bed{background:#E6EBD8;border-radius:200px 200px 12px 12px;overflow:hidden}
+.bed figure{margin:0}
+.bed .zoom{aspect-ratio:1/1;width:100%}
+.bed figcaption{padding:20px 28px 28px;font-size:19px}
+.tabs{display:grid;gap:14px}
+.tabs button{all:unset;box-sizing:border-box;padding:18px 22px;min-height:64px;border-left:6px solid var(--twine);font-size:22px;font-weight:500}
+.tabs button .hand{display:block;font-size:24px;color:var(--soil)}
+.tabs button[aria-selected=true]{border-color:var(--leaf);background:#fff}
+.tabs button:focus-visible{outline:3px solid var(--leaf)}
+.hint{font-size:16px;margin-top:10px}
+@media (max-width:860px){.grow .split{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,1fr);order:2}.tabs button{padding:12px;font-size:17px;border-left:0;border-top:6px solid var(--twine)}}
+/* route */
+.trip{padding:60px 0 90px;background:var(--soil);color:var(--paper)}
+.trip .row{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;margin-top:30px}
+.trip svg{width:100%;height:auto}
+.route-path{fill:none;stroke:#7A6150;stroke-width:22;stroke-linecap:round}
+.route-draw{fill:none;stroke:var(--bud);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 12}
+.trip ol{list-style:none;padding:0;margin:0;display:grid;gap:26px}
+.trip li{padding-left:22px;border-left:3px solid #7A6150;transition:border-color .3s}
+.trip li.reached{border-color:var(--bud)}
+.trip li b{display:block;font-size:24px}
+@media (max-width:860px){.trip .row{grid-template-columns:1fr}}
+/* tags */
+.plants{padding:90px 0}
+.plants .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:30px 0 20px}
+.chip{min-height:48px;padding:0 18px;border:2px solid var(--moss);background:transparent;border-radius:4px;font:500 17px "Familjen Grotesk",sans-serif;color:var(--moss)}
+.chip[aria-pressed=true]{background:var(--moss);color:var(--paper)}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:16px;font-weight:500}
+.fld input,.fld select,.fld textarea{min-height:50px;border:2px solid var(--moss);border-radius:4px;padding:0 14px;font:400 18px "Familjen Grotesk",sans-serif;background:#fff;color:var(--moss);width:100%}
+.fld textarea{padding:12px 14px;min-height:96px}
+.count{font-size:16px;margin-bottom:14px}
+.tags{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:34px 26px}
+.ptag{position:relative;background:#fff;border-radius:6px 6px 6px 6px;padding:46px 22px 22px;clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);display:flex;flex-direction:column;gap:8px}
+.ptag::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px var(--twine)}
+.ptag .latin{font-family:Caveat,cursive;font-size:24px;color:var(--soil);line-height:1}
+.ptag svg{width:70px;height:70px}
+.ptag p{font-size:17px}
+.ptag .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.ptag .row .btn{min-height:46px;font-size:16px;padding:0 16px}
+.sticker{align-self:flex-start;background:var(--bud);color:var(--moss);font:600 22px Caveat,cursive;padding:2px 12px;transform:rotate(-3deg)}
+.empty{padding:20px 0}
+/* reasons */
+.why{padding:20px 0 90px}
+.why ul{list-style:none;margin:30px 0 0;padding:0}
+.why li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;padding:28px 0;border-bottom:2px solid var(--moss)}
+.why li:first-child{border-top:2px solid var(--moss)}
+.why b{font-size:clamp(24px,3vw,34px);line-height:1.1}
+@media (max-width:760px){.why li{grid-template-columns:1fr;gap:6px}}
+/* who */
+.who{background:var(--leaf);color:var(--moss);padding:80px 0}
+.who .big{font-size:clamp(40px,7.5vw,96px);font-weight:700;line-height:.95;letter-spacing:-.03em;max-width:16ch}
+.who .src{margin-top:18px;font-size:17px}
+/* contact */
+.visit{padding:90px 0}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:22px;margin-top:36px;align-items:start}
+.card{padding:26px;border:2px solid var(--moss);border-radius:4px;display:flex;flex-direction:column;gap:12px}
+.card.fill{background:var(--moss);color:var(--paper);border-color:var(--moss)}
+.card.fill .fld input,.card.fill .fld select,.card.fill .fld textarea{border-color:var(--paper)}
+.tel{font-size:clamp(22px,7vw,30px);font-weight:700;text-decoration:none;white-space:nowrap}
+form{display:grid;gap:12px}
+.hp{position:absolute;left:-9999px}
+[data-form-msg]{padding:12px 14px;border-radius:4px;font-size:17px;background:var(--bud);color:var(--moss)}
+@media (max-width:900px){.visit .grid{grid-template-columns:1fr}}
+.faq{padding:0 0 90px}
+.faq details{border-top:2px solid var(--moss)}
+.faq details:last-of-type{border-bottom:2px solid var(--moss)}
+.faq summary{min-height:64px;display:flex;align-items:center;font-size:21px;font-weight:500}
+.faq details p{padding-bottom:20px;max-width:60ch}
+footer{background:var(--moss);color:var(--paper);padding:50px 0 120px;font-size:17px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{font-size:24px}
+.bar{display:none}
+@media (max-width:760px){
+  .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45}
+  .bar .btn{min-height:60px;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="sample">Sample website for a made-up nursery. Names, numbers and plants listed are placeholders.</p>
+<header class="top" data-header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 26V12" stroke="#D9F07A" stroke-width="3" stroke-linecap="round"/><path d="M14 14C6 14 4 6 4 4c6 0 10 4 10 10zM14 12c0-6 4-9 10-9 0 4-3 9-10 9z" fill="#6FA65A"/></svg>Fern &amp; Field</a>
+    <nav aria-label="Main"><a href="#grow">How we grow</a><a href="#plants">Plants</a><a href="#visit">Visit</a><a href="#faq">Questions</a></nav>
+    <a class="btn btn-bud call" href="tel:+910000000000">Call</a>
+  </div>
+  <span class="progress" data-progress aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1" data-in>Fern &amp; Field<span class="hand">plant nursery</span></h1>
+      <p class="lead" data-in>Indoor plants, fruit saplings and flowering shrubs, grown in our own beds. Ask what is ready this week.</p>
+      <div class="acts" data-in>
+        <a class="btn btn-bud" href="https://wa.me/910000000000?text=Hello%2C%20which%20plants%20are%20ready%20this%20week%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <a class="btn btn-line" href="tel:+910000000000">Call the nursery</a>
+      </div>
+    </div>
+    <svg class="sprout" viewBox="0 0 300 380" aria-hidden="true">
+      <path d="M40 330 h220 l-24 50 h-172z" fill="#5B4636"/>
+      <rect x="28" y="318" width="244" height="22" rx="4" fill="#7A6150"/>
+      <path class="stem" d="M150 320 C 150 260 140 220 150 150 S 160 70 150 30"/>
+      <g class="leaves" fill="#6FA65A">
+        <path class="lf" d="M148 250 C 100 250 70 220 60 190 C 100 186 140 210 148 250z"/>
+        <path class="lf" d="M152 200 C 200 196 230 166 240 136 C 200 134 160 160 152 200z"/>
+        <path class="lf" d="M148 140 C 110 140 86 114 80 90 C 112 88 142 108 148 140z"/>
+        <path class="lf" d="M152 80 C 184 76 204 54 210 34 C 182 34 158 50 152 80z" fill="#D9F07A"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="grow" id="grow" aria-labelledby="h-grow">
+  <div class="wrap">
+    <h2 id="h-grow" data-split>Seed to sapling</h2>
+    <div class="split" data-steps>
+      <div class="bed" data-steps-stage>
+        <figure id="g1" role="tabpanel" aria-labelledby="gt1" data-step class="is-on">
+          <svg class="zoom" viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#E6EBD8"/><rect x="40" y="180" width="220" height="80" fill="#5B4636"/><g fill="#D9F07A"><ellipse cx="90" cy="200" rx="8" ry="5"/><ellipse cx="150" cy="210" rx="8" ry="5"/><ellipse cx="210" cy="198" rx="8" ry="5"/></g><path d="M150 60 v60 M130 100 l20 20 20 -20" stroke="#2F4A2B" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+          <figcaption>Seeds go into trays of light soil in the shade house and are watered by hand.</figcaption>
+        </figure>
+        <figure id="g2" role="tabpanel" aria-labelledby="gt2" data-step>
+          <svg class="zoom" viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#E6EBD8"/><path d="M90 200 h120 l-14 60 h-92z" fill="#5B4636"/><path d="M150 200 v-70" stroke="#6FA65A" stroke-width="6"/><path d="M150 160 c-30 0 -40 -20 -44 -34 c24 0 40 12 44 34z M150 140 c26 -2 38 -20 42 -34 c-22 0 -38 12 -42 34z" fill="#6FA65A"/></svg>
+          <figcaption>When the first true leaves show, each seedling moves into its own bag of potting mix.</figcaption>
+        </figure>
+        <figure id="g3" role="tabpanel" aria-labelledby="gt3" data-step>
+          <svg class="zoom" viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#E6EBD8"/><circle cx="240" cy="60" r="26" fill="#D9F07A"/><path d="M80 220 h140 l-16 50 h-108z" fill="#5B4636"/><path d="M150 220 v-120" stroke="#2F4A2B" stroke-width="8"/><g fill="#6FA65A"><circle cx="150" cy="96" r="40"/><circle cx="118" cy="128" r="28"/><circle cx="184" cy="126" r="30"/></g></svg>
+          <figcaption>Young plants spend time in full sun so they are tough enough for your garden.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Growing stages">
+          <button role="tab" id="gt1" aria-controls="g1" data-step-tab><span class="hand">first</span>Sow</button>
+          <button role="tab" id="gt2" aria-controls="g2" data-step-tab><span class="hand">then</span>Pot on</button>
+          <button role="tab" id="gt3" aria-controls="g3" data-step-tab><span class="hand">last</span>Harden off</button>
+        </div>
+        <p class="hint">Pick a stage, use the arrow keys, scroll over the picture or swipe it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trip" aria-labelledby="h-trip" data-route="rotate">
+  <div class="wrap">
+    <h2 id="h-trip" data-split>From our beds to your balcony</h2>
+    <div class="row">
+      <ol>
+        <li data-at="0.1"><b>You ask</b>Tell us your space: sunny, shady, indoor, balcony.</li>
+        <li data-at="0.5"><b>We pick</b>We choose healthy plants that suit it and set them aside.</li>
+        <li data-at="0.92"><b>You take them home</b>Collect at the nursery. Placeholder: add delivery only if you offer it.</li>
+      </ol>
+      <svg viewBox="0 0 600 300" aria-hidden="true">
+        <path class="route-path" d="M30 250 C 120 250 120 60 260 80 S 380 260 470 200 S 560 60 570 50"/>
+        <path class="route-draw" d="M30 250 C 120 250 120 60 260 80 S 380 260 470 200 S 560 60 570 50"/>
+        <g class="route-dot"><g transform="translate(-24 -22)"><path d="M6 14 h28 v22 a4 4 0 0 1 -4 4 h-20 a4 4 0 0 1 -4 -4z" fill="#D9F07A"/><path d="M34 18 l14 -10" stroke="#D9F07A" stroke-width="5" stroke-linecap="round"/><path d="M10 14 a10 10 0 0 1 20 0" fill="none" stroke="#D9F07A" stroke-width="4"/></g></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="plants" id="plants" aria-labelledby="h-plants" data-offer>
+  <div class="wrap">
+    <h2 id="h-plants" data-split>In the beds now</h2>
+    <div class="tools">
+      <div role="group" aria-label="Filter plants" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="indoor" aria-pressed="false">Indoor</button>
+        <button class="chip" data-filter="outdoor" aria-pressed="false">Outdoor</button>
+        <button class="chip" data-filter="fruit" aria-pressed="false">Fruit</button>
+        <button class="chip" data-filter="supply" aria-pressed="false">Soil and pots</button>
+      </div>
+      <label class="fld" for="pq" style="flex:1 1 200px">Search<input id="pq" type="search" data-search placeholder="Try shade"></label>
+      <label class="fld" for="ps" style="flex:0 1 170px">Sort<select id="ps" data-sort><option value="default">Bed order</option><option value="az">A to Z</option><option value="za">Z to A</option></select></label>
+    </div>
+    <p class="count" data-count aria-live="polite"></p>
+    <ul class="tags" data-list>
+      <li class="ptag" data-item data-cat="indoor" data-name="Money plant"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M35 66 V30" stroke="#2F4A2B" stroke-width="3"/><path d="M35 40c-14 0-18-10-18-18 10 0 18 6 18 18zM35 32c12 0 16-10 16-18-10 0-16 6-16 18z" fill="#6FA65A"/></svg><span class="latin">Epipremnum</span><h3>Money plant</h3><p>Trailing vine for shade and indoor shelves.</p><span class="sticker" data-rot="-3">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Money%20plant" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+      <li class="ptag" data-item data-cat="indoor" data-name="Snake plant"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M26 66 C 22 40 24 20 28 6 C 32 22 32 44 30 66zM38 66 C 36 44 40 26 46 14 C 48 30 44 50 42 66z" fill="#6FA65A" stroke="#2F4A2B" stroke-width="2"/></svg><span class="latin">Dracaena</span><h3>Snake plant</h3><p>Upright leaves, needs little water.</p><span class="sticker" data-rot="2">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Snake%20plant" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+      <li class="ptag" data-item data-cat="outdoor" data-name="Hibiscus"><svg viewBox="0 0 70 70" aria-hidden="true"><g fill="#E8586A"><circle cx="35" cy="22" r="10"/><circle cx="48" cy="32" r="10"/><circle cx="43" cy="47" r="10"/><circle cx="27" cy="47" r="10"/><circle cx="22" cy="32" r="10"/></g><circle cx="35" cy="35" r="5" fill="#D9F07A"/></svg><span class="latin">Hibiscus</span><h3>Hibiscus</h3><p>Flowering shrub for full sun.</p><span class="sticker" data-rot="-2">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Hibiscus" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+      <li class="ptag" data-item data-cat="outdoor" data-name="Jasmine"><svg viewBox="0 0 70 70" aria-hidden="true"><g fill="#fff" stroke="#2F4A2B" stroke-width="2"><circle cx="24" cy="26" r="7"/><circle cx="44" cy="22" r="7"/><circle cx="36" cy="42" r="7"/></g><path d="M20 60 q16 -20 30 -8" stroke="#6FA65A" stroke-width="3" fill="none"/></svg><span class="latin">Jasminum</span><h3>Jasmine</h3><p>Climbing plant with scented white flowers.</p><span class="sticker" data-rot="3">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Jasmine" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+      <li class="ptag" data-item data-cat="fruit outdoor" data-name="Lemon sapling"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M35 66V36" stroke="#5B4636" stroke-width="4"/><circle cx="35" cy="26" r="20" fill="#6FA65A"/><ellipse cx="28" cy="28" rx="5" ry="6" fill="#D9F07A"/><ellipse cx="44" cy="22" rx="5" ry="6" fill="#D9F07A"/></svg><span class="latin">Citrus</span><h3>Lemon sapling</h3><p>Grows well in a large pot or the ground.</p><span class="sticker" data-rot="-4">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Lemon%20sapling" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+      <li class="ptag" data-item data-cat="fruit outdoor" data-name="Guava sapling"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M35 66V38" stroke="#5B4636" stroke-width="4"/><circle cx="35" cy="26" r="20" fill="#6FA65A"/><circle cx="40" cy="30" r="7" fill="#B9DA6B"/></svg><span class="latin">Psidium</span><h3>Guava sapling</h3><p>Hardy fruit tree for a sunny yard.</p><span class="sticker" data-rot="2">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Guava%20sapling" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+      <li class="ptag" data-item data-cat="supply" data-name="Potting mix bag"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M16 18 h38 l4 46 h-46z" fill="#B79A6B" stroke="#5B4636" stroke-width="3"/><path d="M24 34 h22" stroke="#5B4636" stroke-width="3"/></svg><span class="latin">for pots</span><h3>Potting mix bag</h3><p>Soil, compost and cocopeat ready to use.</p><span class="sticker" data-rot="-2">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Potting%20mix" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+      <li class="ptag" data-item data-cat="supply" data-name="Clay pots"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M14 26 h42 l-6 36 h-30z" fill="#B5643C" stroke="#5B4636" stroke-width="3"/><rect x="10" y="20" width="50" height="8" rx="2" fill="#C97A50"/></svg><span class="latin">all sizes</span><h3>Clay pots</h3><p>Plain clay pots with drainage holes.</p><span class="sticker" data-rot="3">Price on request</span><div class="row"><a class="btn btn-moss" href="https://wa.me/910000000000?text=Clay%20pots" target="_blank" rel="noopener">Ask</a><a class="btn btn-line" href="tel:+910000000000">Call</a></div></li>
+    </ul>
+    <div class="empty" data-empty hidden><p>Nothing in the beds matches that. Ask us, it may be on the way.</p><button class="chip" data-reset style="margin-top:12px">Show all plants</button></div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <h2 id="h-why" data-split>Before you buy</h2>
+    <ul>
+      <li><b>Walk the beds</b><p>Come and pick your own plant from the rows.</p></li>
+      <li><b>Ask about your spot</b><p>Tell us the light and space you have. We suggest what will cope.</p></li>
+      <li><b>Care notes</b><p>Placeholder: say here if you give a written care note with each plant.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="who" aria-labelledby="h-who">
+  <div class="wrap">
+    <h2 id="h-who" class="sr">Who grows the plants</h2>
+    <p class="big">[Grower's name] tends every bed.</p>
+    <p class="src">Placeholder. Add the grower's real name and how long the nursery has run, if you can prove it.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="h-visit">
+  <div class="wrap">
+    <h2 id="h-visit" data-split>Visit or ask first</h2>
+    <div class="grid">
+      <div class="card"><h3>Call</h3><a class="tel" href="tel:+910000000000">+91 00000 00000</a><p>Sample number. [Name], grower. Open: add your hours.</p></div>
+      <div class="card"><h3>WhatsApp</h3><p>Send a photo of your space and we suggest plants.</p><a class="btn btn-moss" href="https://wa.me/910000000000" target="_blank" rel="noopener">Open WhatsApp</a></div>
+      <div class="card fill">
+        <h3>Ask what's ready</h3>
+        <form data-wa-form data-wa="910000000000" data-intro="Hello Fern and Field, I am looking for plants." novalidate>
+          <label class="fld" for="n-name">Your name *<input id="n-name" name="name" required autocomplete="name"></label>
+          <label class="fld" for="n-space">Your space<select id="n-space" name="space"><option>Indoor, low light</option><option>Balcony, some sun</option><option>Garden, full sun</option><option>Not sure</option></select></label>
+          <label class="fld" for="n-want">What you are looking for *<textarea id="n-want" name="want" required placeholder="Two fruit saplings and some pots"></textarea></label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-bud" type="submit">Send on WhatsApp</button>
+          <p data-form-msg role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq" data-split style="margin-bottom:24px">Questions</h2>
+    <details><summary>Can you deliver large plants?</summary><p>Placeholder answer. Say whether you deliver, where, and how it is charged.</p></details>
+    <details><summary>Will you repot a plant I buy?</summary><p>Placeholder answer. Say whether you repot on the spot.</p></details>
+    <details><summary>What if a plant dies?</summary><p>Placeholder answer. State your real policy, if any.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div><b>Fern &amp; Field</b><p>Plant nursery. Address: add yours.</p></div><div><p>+91 00000 00000 (sample)</p><p>Open: add your hours</p><p>Sample site, not a real nursery.</p></div></div></footer>
+<div class="bar" data-bar><a class="btn btn-bud" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-moss" href="tel:+910000000000">Call</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+window.SITE={init({gsap,anim}){ if(!anim) return;
+  // The sprout grows: stem draws upward, then each leaf unfurls.
+  const stem=document.querySelector('.sprout .stem'),L=stem.getTotalLength();
+  gsap.set(stem,{strokeDasharray:L,strokeDashoffset:L});
+  gsap.timeline({delay:.15})
+    .to(stem,{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'})
+    .from('.sprout .lf',{scale:0,transformOrigin:(i)=>i%2?'0% 100%':'100% 100%',duration:.6,ease:'back.out(2)',stagger:.18},'-=.8')
+    .from('.hero [data-in]',{y:26,opacity:0,stagger:.12,duration:.7,ease:'power3.out'},0);
+}};
+</script>
+<script src="core.js" defer></script>
+</body>
+</html>
