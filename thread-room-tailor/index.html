@@ -4,333 +4,214 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Thread Room Tailoring (sample site)</title>
-<meta name="description" content="Sample website for a tailoring studio. Made-to-measure shirts, blouses, suits and alterations. Book a fitting.">
+<title>Thread Room, fill in your measurement card (sample)</title>
+<meta name="description" content="Sample tailoring studio site. Fill in your measurement card, watch the pattern update and send it to the tailor.">
 <link rel="canonical" href="https://jay87-jpg.github.io/seven-sites/thread-room-tailor/">
-<meta property="og:title" content="Thread Room Tailoring (sample site)">
-<meta property="og:description" content="Clothes cut to your measurements, with a fitting before the final stitch. Sample website.">
-<meta property="og:type" content="website">
+<meta property="og:title" content="Thread Room tailoring (sample)">
+<meta property="og:description" content="Your measurements, on a card, sent to the tailor before your fitting. Sample site.">
 <meta name="theme-color" content="#1E2350">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Thread Room Tailoring (sample)","description":"Sample website for a tailoring studio. Replace with real business details before launch."}</script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Thread Room (sample)","description":"Sample site for a tailoring studio. Replace with real details before launch."}</script>
 <style>
-:root{--ink:#1E2350;--sky:#E9ECF2;--thread:#E1A325;--pin:#C8323C;--slate:#5A6072;--white:#FFFFFF}
+:root{--navy:#1E2350;--chalk:#F7F7F4;--pink:#F2B8C6;--silver:#B9BEC9;--line:#D9DBE2;--slate:#4C5269}
 *{box-sizing:border-box}
-body{margin:0;background:var(--sky);color:var(--ink);font:400 19px/1.65 "Work Sans",system-ui,sans-serif;padding-left:64px}
-svg{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--pin);outline-offset:3px}
-.skip{position:absolute;left:80px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:99}
+body{margin:0;background:var(--chalk);color:var(--navy);font:400 19px/1.6 Jost,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--pink);color:var(--navy);padding:10px 16px;z-index:9}
 .skip:focus{top:12px}
-.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
-h1,h2,h3{font-family:Syne,sans-serif;margin:0;line-height:1;letter-spacing:-.02em}
-h2{font-size:clamp(32px,6.5vw,88px);font-weight:800;overflow-wrap:break-word}
-h3{font-size:26px;font-weight:600}
-p{margin:0}
-/* measuring tape */
-.tape{position:fixed;left:0;top:0;bottom:0;width:64px;background:var(--thread);z-index:30;overflow:hidden;border-right:2px solid var(--ink)}
-.tape svg{width:64px;height:100%}
-.tape .mark{position:absolute;left:0;top:0;width:64px;height:3px;background:var(--pin)}
-.sample{font-size:15px;padding:10px 0;color:var(--slate)}
-.top{position:sticky;top:0;z-index:40;background:var(--sky)}
-.top.scrolled{box-shadow:0 1px 0 var(--ink)}
-.top .wrap{display:flex;align-items:center;min-height:68px;gap:24px}
-.logo{font:800 22px Syne,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.top nav{margin-left:auto;display:flex;gap:6px}
-.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;text-decoration:none;font-weight:500}
-.top nav a:hover{text-decoration:underline;text-decoration-color:var(--pin);text-decoration-thickness:2px;text-underline-offset:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;font:600 18px "Work Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:0}
-.btn-ink{background:var(--ink);color:var(--white)}
-.btn-ghost{background:transparent;color:var(--ink)}
-.btn-pin{background:var(--pin);color:#fff;border-color:var(--pin)}
-.btn:hover{box-shadow:5px 5px 0 var(--thread)}
-.top .btn{min-height:46px;padding:0 16px;font-size:16px}
-@media (max-width:760px){body{padding-left:22px}.tape{width:22px}.tape svg,.tape .mark{width:22px}.wrap{width:calc(100% - 32px)}.top nav{display:none}.top .btn{margin-left:auto}.skip{left:30px}}
-/* hero */
-.hero{padding:40px 0 80px;position:relative}
-.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.hero h1{font-size:clamp(48px,15vw,160px);font-weight:800;line-height:.86}
-.hero h1 .l2{display:block;padding-left:.6em}
-.hero .lead{font-size:clamp(20px,2.2vw,24px);max-width:30ch;margin:30px 0}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
-.form-shirt{width:100%;max-width:460px;justify-self:end}
-.form-shirt .stitch{fill:none;stroke:var(--thread);stroke-width:3;stroke-dasharray:8 7}
-@media (max-width:860px){.hero .grid{grid-template-columns:1fr}.form-shirt{max-width:280px;justify-self:center}}
-/* stitch route across */
-/* steps */
-.craft{padding:100px 0}
-.craft .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;margin-top:40px}
-.board{background:var(--white);border:2px solid var(--ink)}
-.board figure{margin:0}
-.board .zoom{aspect-ratio:4/3;width:100%}
-.board figcaption{padding:18px 22px 24px;border-top:2px solid var(--ink)}
-.side{display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
-.side button{all:unset;box-sizing:border-box;min-height:84px;padding:18px 0;border-bottom:2px solid var(--ink);font:600 clamp(26px,3vw,38px) Syne,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.side button::after{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}
-.side button[aria-selected=true]{color:var(--pin)}
-.side button[aria-selected=true]::after{background:var(--pin);border-color:var(--pin)}
-.side button:focus-visible{outline:3px solid var(--pin)}
-.hint{font-size:16px;color:var(--slate);margin-top:14px}
-@media (max-width:860px){.craft .grid{grid-template-columns:1fr}.side{order:-1;flex-direction:row}.side button{flex:1;font-size:19px;min-height:60px;justify-content:center}.side button::after{display:none}}
-/* offer */
-.work{padding:20px 0 100px}
-.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:30px 0 20px}
-.opt{min-height:48px;padding:0 18px;border:2px solid var(--ink);background:transparent;font:500 17px "Work Sans",sans-serif;color:var(--ink)}
-.opt[aria-pressed=true]{background:var(--ink);color:#fff}
-.fld{display:flex;flex-direction:column;gap:4px;font-size:16px;font-weight:500}
-.fld input,.fld select,.fld textarea{min-height:52px;border:2px solid var(--ink);border-radius:0;padding:0 14px;font:400 18px "Work Sans",sans-serif;background:var(--white);color:var(--ink);width:100%}
-.fld textarea{padding:12px 14px;min-height:96px}
-.count{font-size:16px;color:var(--slate);margin-bottom:8px}
-.pieces{list-style:none;padding:0;margin:0}
-.piece{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:30px;padding:30px 0;border-top:2px solid var(--ink);align-items:center}
-.piece:last-child{border-bottom:2px solid var(--ink)}
-.piece h3{font-size:clamp(28px,3.6vw,46px);font-weight:800}
-.piece .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.piece .acts .btn{min-height:46px;font-size:16px;padding:0 16px}
-.sticker{justify-self:end;display:inline-block;background:var(--white);border:2px dashed var(--pin);color:var(--pin);font:600 15px "Work Sans",sans-serif;padding:10px 14px;transform:rotate(-3deg);white-space:nowrap}
-.empty{padding:24px 0}
-@media (max-width:760px){.piece{grid-template-columns:1fr;gap:10px}.sticker{justify-self:start}}
-/* fitting notes */
-.notes{padding:90px 0;background:var(--white)}
-.notes .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
-.notes .cols div{border-top:6px solid var(--thread);padding-top:18px}
-.notes b{display:block;font:600 24px Syne,sans-serif;margin-bottom:8px}
-@media (max-width:860px){.notes .cols{grid-template-columns:1fr;gap:26px}}
-.who{padding:100px 0}
-.who .big{font:800 clamp(40px,8vw,110px)/.92 Syne,sans-serif;letter-spacing:-.03em;max-width:15ch}
-.who .src{margin-top:20px;color:var(--slate);font-size:17px}
-.book{padding:90px 0;background:var(--ink);color:var(--white)}
-.book .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;margin-top:36px}
-.book .tel{font:800 clamp(20px,6vw,36px) Syne,sans-serif;text-decoration:none;color:var(--thread);white-space:nowrap}
-.book .ways{display:grid;gap:30px;align-content:start}
-.book .btn-ghost{color:#fff;border-color:#fff}
-.book form{display:grid;gap:14px}
-.book .fld input,.book .fld select,.book .fld textarea{border-color:var(--white)}
-.hp{position:absolute;left:-9999px}
-[data-form-msg]{padding:14px;font-size:17px;background:var(--thread);color:var(--ink);font-weight:500}
-.book .grid>*{min-width:0}
-@media (max-width:860px){.book .grid{grid-template-columns:1fr;gap:36px}}
-.faq{padding:90px 0}
-.faq details{border-top:2px solid var(--ink)}
-.faq details:last-of-type{border-bottom:2px solid var(--ink)}
-.faq summary{min-height:68px;display:flex;align-items:center;font:600 22px Syne,sans-serif}
-.faq details p{padding-bottom:22px;max-width:60ch}
-footer{padding:40px 0 120px;border-top:2px solid var(--ink);font-size:17px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer b{font:800 24px Syne,sans-serif}
-.bar{display:none}
-@media (max-width:760px){
-  .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:22px;right:0;bottom:0;z-index:45;background:var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
-  .bar .btn{min-height:52px;border-color:#fff}
-  .bar .btn-ghost{color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.stage{position:sticky;top:0;height:100vh;background:var(--navy);color:var(--chalk);display:flex;flex-direction:column;padding:28px clamp(20px,3vw,44px)}
+.stage .brand{font:800 26px "Bodoni Moda",serif;letter-spacing:.01em}
+.stage .brand span{font:400 15px Jost,sans-serif;display:block;color:var(--silver);letter-spacing:0}
+.diagram{flex:1;display:grid;place-items:center;min-height:0}
+.diagram svg{width:100%;max-width:460px;max-height:100%;height:auto}
+.garment{fill:none;stroke:var(--chalk);stroke-width:2.5}
+.mline{stroke:var(--silver);stroke-width:2;stroke-dasharray:6 6;transition:stroke .2s}
+.mtext{fill:var(--silver);font:500 15px Jost,sans-serif;transition:fill .2s}
+.m.on .mline{stroke:var(--pink);stroke-dasharray:none;stroke-width:3}
+.m.on .mtext{fill:var(--pink);font-weight:600}
+.m.set .mtext{fill:var(--chalk)}
+.stage .caption{font-size:15px;color:var(--silver);margin:0}
+.paper{padding:clamp(28px,5vw,72px) clamp(20px,5vw,72px) 80px}
+.sample{font-size:15px;color:var(--slate);border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 30px}
+h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing:-.01em}
+.intro{font-size:22px;max-width:30ch;margin:18px 0 0;color:var(--slate)}
+.card{margin-top:44px;background:#fff;border:1px solid var(--line);padding:26px clamp(18px,3vw,32px) 30px;position:relative}
+.card::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:6px;background:repeating-linear-gradient(90deg,var(--navy) 0 1px,transparent 1px 10px)}
+.card h2{font:500 32px/1.1 "Bodoni Moda",serif;margin:8px 0 4px}
+.card .sub{color:var(--slate);margin:0 0 20px;font-size:17px}
+.kind{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.kind input{position:absolute;opacity:0}
+.kind div{position:relative}
+.kind label{display:grid;place-items:center;min-height:52px;border:1px solid var(--navy);cursor:pointer;font-weight:500}
+.kind input:checked+label{background:var(--navy);color:var(--chalk)}
+.kind input:focus-visible+label{outline:3px solid var(--pink);outline-offset:2px}
+.meas{display:grid;gap:4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow label{font-weight:600}
+.mrow label small{display:block;font-weight:400;color:var(--slate);font-size:15px}
+.mrow .in{display:flex;align-items:center;border-bottom:2px solid var(--navy)}
+.mrow input{width:100%;min-height:50px;border:0;background:transparent;font-size:22px;text-align:right;padding:0 6px}
+.mrow input:focus{outline:none}
+.mrow .in:focus-within{border-color:#C25B76}
+.mrow .u{color:var(--slate);font-size:16px}
+.who{display:grid;gap:12px;margin-top:22px}
+.who label{display:grid;gap:4px;font-weight:600;font-size:17px}
+.who input,.who select{min-height:52px;border:1px solid var(--silver);padding:0 12px;background:#fff}
+.send{margin-top:22px;width:100%;min-height:58px;border:0;background:var(--navy);color:var(--chalk);font-weight:600;font-size:19px;cursor:pointer;letter-spacing:.02em}
+.send:hover{background:#151938}
+.cmsg{margin:12px 0 0;font-size:17px;font-weight:500}
+.cmsg:empty{display:none}
+.tip{font-size:16px;color:var(--slate);margin:14px 0 0}
+.work{margin-top:70px}
+.work h2,.studio h2{font:500 clamp(30px,4vw,44px)/1.1 "Bodoni Moda",serif;margin:0 0 14px}
+.work ul{list-style:none;margin:0;padding:0}
+.work li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.work li b{font:500 clamp(24px,3vw,32px)/1.1 "Bodoni Moda",serif}
+.work li span{color:var(--slate);font-size:17px;text-align:right;max-width:24ch}
+.studio{margin-top:70px}
+.tel{font:800 clamp(28px,5vw,40px) "Bodoni Moda",serif;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:48px;margin:4px 0 10px}
+.studio p{margin:4px 0;color:var(--slate)}
+.wa{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:1px solid var(--navy);text-decoration:none;color:var(--navy);font-weight:600;margin-top:12px}
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .stage{position:sticky;top:0;height:auto;z-index:5;padding:10px 16px 6px;flex-direction:row;align-items:center;gap:12px}
+  .stage .brand{font-size:20px;min-width:96px}
+  .stage .brand span{display:none}
+  .diagram{flex:1}
+  .diagram svg{max-width:none;height:150px;width:100%}
+  .stage .caption{display:none}
 }
-/* pattern piece route */
-.pattern h2{font-size:clamp(36px,4.6vw,64px)}
-.pattern{padding:90px 0;background-color:#2E5E4E;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:40px 40px;color:#fff}
-.pat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:60px;align-items:center}
-.marks{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:24px}
-.marks li{display:grid;grid-template-columns:44px 1fr;gap:14px;opacity:.6;transition:opacity .3s}
-.marks li.reached{opacity:1}
-.notch{width:36px;height:32px;background:var(--thread);color:var(--ink);font-weight:600;font-size:15px;display:flex;justify-content:center;padding-top:2px;clip-path:polygon(0 0,100% 0,50% 100%)}
-.marks b{display:block;font:600 24px Syne,sans-serif;color:var(--thread);margin-bottom:2px}
-.cutpiece{width:100%;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.25))}
-.cutpiece .route-path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:8 6}
-.cutpiece .route-draw{fill:none;stroke:var(--pin);stroke-width:3}
-@media (max-width:860px){.pat-grid{grid-template-columns:1fr;gap:30px}.cutpiece{max-width:300px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="tape" aria-hidden="true">
-  <svg preserveAspectRatio="none" viewBox="0 0 64 1000">
-    <defs><pattern id="ticks" width="64" height="20" patternUnits="userSpaceOnUse"><path d="M0 0.5 H18 M0 10.5 H10" stroke="#1E2350" stroke-width="1.5"/></pattern></defs>
-    <rect width="64" height="1000" fill="url(#ticks)"/>
-  </svg>
-  <span class="mark"></span>
+<a class="skip" href="#card">Skip to the measurement card</a>
+<div class="split">
+  <aside class="stage" aria-label="Pattern preview">
+    <div class="brand">Thread Room<span>Tailoring studio</span></div>
+    <div class="diagram">
+      <svg id="pat" viewBox="0 0 420 460" role="img" aria-label="Garment pattern with your measurements">
+        <path class="garment" id="g-shirt" d="M150 40 L210 66 L270 40 L350 80 L392 190 L332 208 L322 168 L322 430 L98 430 L98 168 L88 208 L28 190 L70 80 Z"/>
+        <path class="garment" id="g-kurta" d="M160 40 L210 70 L260 40 L330 70 L380 200 L328 214 L314 170 L340 440 L80 440 L106 170 L92 214 L40 200 L90 70 Z" style="display:none"/>
+        <path class="garment" id="g-trouser" d="M110 30 H310 L330 440 H232 L210 150 L188 440 H90 Z" style="display:none"/>
+        <g class="m" data-m="chest"><path class="mline" id="l-chest" d="M100 170 H320"/><text class="mtext" id="t-chest" x="210" y="160" text-anchor="middle">Chest</text></g>
+        <g class="m" data-m="waist"><path class="mline" id="l-waist" d="M100 290 H320"/><text class="mtext" id="t-waist" x="210" y="280" text-anchor="middle">Waist</text></g>
+        <g class="m" data-m="shoulder"><path class="mline" id="l-shoulder" d="M150 52 H270"/><text class="mtext" id="t-shoulder" x="210" y="30" text-anchor="middle">Shoulder</text></g>
+        <g class="m" data-m="sleeve"><path class="mline" id="l-sleeve" d="M350 80 L392 190"/><text class="mtext" id="t-sleeve" x="400" y="130" text-anchor="end">Sleeve</text></g>
+        <g class="m" data-m="length"><path class="mline" id="l-length" d="M60 66 V430"/><text class="mtext" id="t-length" x="50" y="250" text-anchor="middle" transform="rotate(-90 50 250)">Length</text></g>
+      </svg>
+    </div>
+    <p class="caption">The line you are filling in turns pink. Numbers appear as you type.</p>
+  </aside>
+
+  <main class="paper" id="main">
+    <p class="sample">Sample site for a made-up studio. Names and numbers are placeholders.</p>
+    <h1>Thread Room</h1>
+    <p class="intro">Fill in your measurement card before you come. We cut a pattern from it and fit it on you.</p>
+
+    <form class="card" id="card" novalidate>
+      <h2>Measurement card</h2>
+      <p class="sub">In centimetres. Leave out any you don't know, we'll take them at the fitting.</p>
+      <div class="kind" role="radiogroup" aria-label="What should we make?">
+        <div><input type="radio" name="kind" id="k1" value="Shirt" checked><label for="k1">Shirt</label></div>
+        <div><input type="radio" name="kind" id="k2" value="Kurta"><label for="k2">Kurta</label></div>
+        <div><input type="radio" name="kind" id="k3" value="Trousers"><label for="k3">Trousers</label></div>
+      </div>
+      <div class="meas" id="meas"></div>
+      <div class="who">
+        <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
+        <label for="c-fab">Fabric<select id="c-fab" name="fabric"><option>I'll bring my own</option><option>Show me what you have</option></select></label>
+      </div>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="send" type="submit">Send card to the tailor</button>
+      <p class="cmsg" id="cmsg" role="status"></p>
+      <p class="tip">Measure over a thin shirt, tape snug but not tight. Your card is also kept on this device.</p>
+    </form>
+
+    <section class="work" aria-labelledby="h-w">
+      <h2 id="h-w">What we make</h2>
+      <ul>
+        <li><b>Shirts</b><span>Collar, cuff and fit of your choice</span></li>
+        <li><b>Kurtas</b><span>Any length, lined or unlined</span></li>
+        <li><b>Blouses</b><span>Neck and sleeve to your design</span></li>
+        <li><b>Trousers</b><span>Flat front or pleated</span></li>
+        <li><b>Alterations</b><span>Hems, sides and sleeves</span></li>
+      </ul>
+      <p class="tip">Prices are given at the fitting. Placeholder: add real prices if you want them shown.</p>
+    </section>
+
+    <section class="studio" aria-labelledby="h-s">
+      <h2 id="h-s">The studio</h2>
+      <a class="tel" href="tel:+910000000000">+91 00000 00000</a>
+      <p>[Tailor's name], placeholder</p>
+      <p>Address: add yours. Hours: add yours.</p>
+      <p>The number above is a sample placeholder.</p>
+      <a class="wa" href="https://wa.me/910000000000" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </section>
+  </main>
 </div>
-<p class="sample wrap">Sample website for a made-up tailoring studio. Names, numbers and services are placeholders.</p>
-<header class="top" data-header>
-  <div class="wrap">
-    <a class="logo" href="#top">Thread Room</a>
-    <nav aria-label="Main"><a href="#craft">How it's made</a><a href="#work">What we make</a><a href="#book">Fittings</a><a href="#faq">Questions</a></nav>
-    <a class="btn btn-ink" href="#book">Book a fitting</a>
-  </div>
-</header>
-<main id="main">
-<section class="hero" id="top" aria-labelledby="h1">
-  <div class="wrap grid">
-    <div>
-      <h1 id="h1" data-in>Thread<span class="l2">Room</span></h1>
-      <p class="lead" data-in>A tailoring studio. Shirts, blouses and suits cut to your measurements, with a fitting before the last stitch.</p>
-      <div class="acts" data-in>
-        <a class="btn btn-ink" href="tel:+910000000000">Call the studio</a>
-        <a class="btn btn-ghost" href="https://wa.me/910000000000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20fitting." target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-    <svg class="form-shirt" viewBox="0 0 400 440" aria-hidden="true">
-      <path class="body" d="M140 40 L200 70 L260 40 L340 80 L380 180 L320 200 L310 160 L310 420 L90 420 L90 160 L80 200 L20 180 L60 80 Z" fill="#FFFFFF" stroke="#1E2350" stroke-width="3"/>
-      <path class="stitch" d="M150 60 L200 88 L250 60 L322 96 L356 172 L330 182 L296 140 L296 404 L104 404 L104 140 L70 182 L44 172 L78 96 Z"/>
-      <path d="M200 70 V420" stroke="#1E2350" stroke-width="2"/>
-      <g fill="#1E2350"><circle cx="212" cy="130" r="5"/><circle cx="212" cy="190" r="5"/><circle cx="212" cy="250" r="5"/><circle cx="212" cy="310" r="5"/></g>
-      <g class="pins"><circle cx="120" cy="230" r="8" fill="#C8323C"/><path d="M120 230 l40 30" stroke="#5A6072" stroke-width="2"/><circle cx="280" cy="300" r="8" fill="#C8323C"/><path d="M280 300 l-38 26" stroke="#5A6072" stroke-width="2"/></g>
-    </svg>
-  </div>
-</section>
-
-<section class="pattern" aria-labelledby="h-seam" data-route="rotate">
-  <div class="wrap pat-grid">
-    <div>
-      <h2 id="h-seam" data-split>From booking to wearing it</h2>
-      <ol class="marks">
-        <li data-at="0.14"><span class="notch" aria-hidden="true">1</span><div><b>Measure</b>Come in, choose the fabric or bring your own, and we take your measurements.</div></li>
-        <li data-at="0.5"><span class="notch" aria-hidden="true">2</span><div><b>Fit</b>Try the piece half-made. We pin what needs to change.</div></li>
-        <li data-at="0.86"><span class="notch" aria-hidden="true">3</span><div><b>Collect</b>Pick it up finished. Placeholder: add your real turnaround.</div></li>
-      </ol>
-    </div>
-    <svg class="cutpiece" viewBox="0 0 370 520" aria-hidden="true">
-      <path d="M120 40 Q160 76 210 66 L300 34 L334 96 Q302 146 312 196 L340 486 H80 L64 196 Q54 146 30 112 Z" fill="#FFFFFF"/>
-      <path d="M200 150 V420 M190 166 l10 -16 10 16 M190 404 l10 16 10 -16" stroke="#5A6072" stroke-width="2" fill="none"/>
-      <text x="216" y="292" font-family="Work Sans,sans-serif" font-size="17" fill="#5A6072">Front, cut 2</text>
-      <path class="route-path" d="M120 40 Q160 76 210 66 L300 34 L334 96 Q302 146 312 196 L340 486 H80 L64 196 Q54 146 30 112 Z"/>
-      <path class="route-draw" d="M120 40 Q160 76 210 66 L300 34 L334 96 Q302 146 312 196 L340 486 H80 L64 196 Q54 146 30 112 Z"/>
-      <g class="notches"></g>
-      <g class="route-dot"><g transform="translate(-6 0)"><path d="M0 0 L34 -7 L34 -3z M0 0 L34 7 L34 3z" fill="#A9B4C6" stroke="#1E2350" stroke-width="1.5"/><circle cx="-10" cy="-8" r="7" fill="none" stroke="#C8323C" stroke-width="4"/><circle cx="-10" cy="8" r="7" fill="none" stroke="#C8323C" stroke-width="4"/></g></g>
-    </svg>
-  </div>
-</section>
-
-<section class="craft" id="craft" aria-labelledby="h-craft">
-  <div class="wrap">
-    <h2 id="h-craft" data-split>On the cutting table</h2>
-    <div class="grid" data-steps>
-      <div>
-        <div class="board" data-steps-stage>
-          <figure id="c1" role="tabpanel" aria-labelledby="ct1" data-step class="is-on">
-            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#E9ECF2"/><rect x="40" y="130" width="320" height="40" fill="#E1A325"/><g stroke="#1E2350" stroke-width="2"><path d="M60 130v14M80 130v8M100 130v14M120 130v8M140 130v14M160 130v8M180 130v14M200 130v8M220 130v14M240 130v8M260 130v14M280 130v8M300 130v14M320 130v8M340 130v14"/></g></svg>
-            <figcaption>Measure. Chest, waist, shoulder, sleeve and length, written on your own card.</figcaption>
-          </figure>
-          <figure id="c2" role="tabpanel" aria-labelledby="ct2" data-step>
-            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#E9ECF2"/><rect x="50" y="50" width="300" height="200" fill="#1E2350"/><path d="M110 80 h120 l30 60 v80 h-180 v-80z" fill="none" stroke="#E9ECF2" stroke-width="3" stroke-dasharray="10 8"/><g transform="translate(270 190) rotate(-30)"><circle cx="0" cy="0" r="12" fill="none" stroke="#C8323C" stroke-width="4"/><circle cx="0" cy="30" r="12" fill="none" stroke="#C8323C" stroke-width="4"/><path d="M8 8 L60 -10 M8 22 L60 40" stroke="#E9ECF2" stroke-width="4"/></g></svg>
-            <figcaption>Cut. Your pattern is chalked onto the fabric and cut by hand.</figcaption>
-          </figure>
-          <figure id="c3" role="tabpanel" aria-labelledby="ct3" data-step>
-            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#E9ECF2"/><path d="M150 40 L200 60 L250 40 L310 70 L290 130 L270 120 L270 270 L130 270 L130 120 L110 130 L90 70 Z" fill="#fff" stroke="#1E2350" stroke-width="3"/><g fill="#C8323C"><circle cx="150" cy="170" r="7"/><circle cx="250" cy="170" r="7"/><circle cx="160" cy="230" r="7"/><circle cx="240" cy="230" r="7"/></g></svg>
-            <figcaption>Fit. You try it on, we pin the changes, then it goes back for final stitching.</figcaption>
-          </figure>
-        </div>
-        <p class="hint">Use the buttons, the arrow keys, the mouse wheel over the picture, or swipe.</p>
-      </div>
-      <div class="side" role="tablist" aria-label="Tailoring steps">
-        <button role="tab" id="ct1" aria-controls="c1" data-step-tab>Measure</button>
-        <button role="tab" id="ct2" aria-controls="c2" data-step-tab>Cut</button>
-        <button role="tab" id="ct3" aria-controls="c3" data-step-tab>Fit</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="work" id="work" aria-labelledby="h-work" data-offer>
-  <div class="wrap">
-    <h2 id="h-work" data-split>What we make</h2>
-    <div class="tools">
-      <div role="group" aria-label="Filter services" style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="opt" data-filter="all" aria-pressed="true">All</button>
-        <button class="opt" data-filter="new" aria-pressed="false">Made to measure</button>
-        <button class="opt" data-filter="alter" aria-pressed="false">Alterations</button>
-      </div>
-      <label class="fld" for="wq" style="flex:1 1 200px">Search<input id="wq" type="search" data-search placeholder="Try hem"></label>
-      <label class="fld" for="ws" style="flex:0 1 170px">Sort<select id="ws" data-sort><option value="default">Studio order</option><option value="az">A to Z</option><option value="za">Z to A</option></select></label>
-    </div>
-    <p class="count" data-count aria-live="polite"></p>
-    <ul class="pieces" data-list>
-      <li class="piece" data-item data-cat="new" data-name="Shirt"><h3>Shirt</h3><div><p>Collar, cuff and fit of your choice. Bring fabric or choose from ours.</p><div class="acts"><a class="btn btn-ink" href="tel:+910000000000">Call</a><a class="btn btn-ghost" href="https://wa.me/910000000000?text=Shirt" target="_blank" rel="noopener">WhatsApp</a></div></div><span class="sticker" data-rot="-3">Price on request</span></li>
-      <li class="piece" data-item data-cat="new" data-name="Blouse"><h3>Blouse</h3><div><p>Stitched to your measurements, with the neck and sleeve you want.</p><div class="acts"><a class="btn btn-ink" href="tel:+910000000000">Call</a><a class="btn btn-ghost" href="https://wa.me/910000000000?text=Blouse" target="_blank" rel="noopener">WhatsApp</a></div></div><span class="sticker" data-rot="2">Price on request</span></li>
-      <li class="piece" data-item data-cat="new" data-name="Suit"><h3>Suit</h3><div><p>Jacket and trousers, with two fittings before it is finished.</p><div class="acts"><a class="btn btn-ink" href="tel:+910000000000">Call</a><a class="btn btn-ghost" href="https://wa.me/910000000000?text=Suit" target="_blank" rel="noopener">WhatsApp</a></div></div><span class="sticker" data-rot="-2">Price on request</span></li>
-      <li class="piece" data-item data-cat="new" data-name="Kurta"><h3>Kurta</h3><div><p>Straight or flared, any length, with or without a lining.</p><div class="acts"><a class="btn btn-ink" href="tel:+910000000000">Call</a><a class="btn btn-ghost" href="https://wa.me/910000000000?text=Kurta" target="_blank" rel="noopener">WhatsApp</a></div></div><span class="sticker" data-rot="3">Price on request</span></li>
-      <li class="piece" data-item data-cat="alter" data-name="Hem and length"><h3>Hem and length</h3><div><p>Trousers, skirts and sleeves taken up or let down.</p><div class="acts"><a class="btn btn-ink" href="tel:+910000000000">Call</a><a class="btn btn-ghost" href="https://wa.me/910000000000?text=Hem" target="_blank" rel="noopener">WhatsApp</a></div></div><span class="sticker" data-rot="-4">Price on request</span></li>
-      <li class="piece" data-item data-cat="alter" data-name="Take in or let out"><h3>Take in or let out</h3><div><p>Waist and side seams adjusted so a piece fits again.</p><div class="acts"><a class="btn btn-ink" href="tel:+910000000000">Call</a><a class="btn btn-ghost" href="https://wa.me/910000000000?text=Take%20in" target="_blank" rel="noopener">WhatsApp</a></div></div><span class="sticker" data-rot="2">Price on request</span></li>
-    </ul>
-    <div class="empty" data-empty hidden><p>Nothing matches that. Describe the job on WhatsApp instead.</p><button class="opt" data-reset style="margin-top:12px">Show everything</button></div>
-  </div>
-</section>
-
-<section class="notes" aria-labelledby="h-notes">
-  <div class="wrap">
-    <h2 id="h-notes" data-split>Before your fitting</h2>
-    <div class="cols">
-      <div><b>Bring a piece you like</b>A shirt or blouse that fits well helps us match it.</div>
-      <div><b>Wear the right shoes</b>For trousers and suits, wear the shoes you will wear with them.</div>
-      <div><b>Your card stays here</b>We keep your measurements for next time. Placeholder: confirm this.</div>
-    </div>
-  </div>
-</section>
-
-<section class="who" aria-labelledby="h-who">
-  <div class="wrap">
-    <h2 id="h-who" class="sr">Who cuts your clothes</h2>
-    <p class="big">[Tailor's name] cuts every pattern.</p>
-    <p class="src">Placeholder. Add the tailor's real name and training.</p>
-  </div>
-</section>
-
-<section class="book" id="book" aria-labelledby="h-book">
-  <div class="wrap">
-    <h2 id="h-book" data-split>Book a fitting</h2>
-    <div class="grid">
-      <div class="ways">
-        <div><h3>Call</h3><a class="tel" href="tel:+910000000000">+91 00000 00000</a><p>Sample number. [Name], tailor. Hours: add your hours.</p></div>
-        <div><h3>WhatsApp</h3><p style="margin-bottom:12px">Send a photo of the style you want.</p><a class="btn btn-ghost" href="https://wa.me/910000000000" target="_blank" rel="noopener">Open WhatsApp</a></div>
-      </div>
-      <form data-wa-form data-wa="910000000000" data-intro="Hello Thread Room, I would like to book a fitting." novalidate>
-        <label class="fld" for="t-name">Your name *<input id="t-name" name="name" required autocomplete="name"></label>
-        <label class="fld" for="t-what">What you want made<select id="t-what" name="what"><option>Shirt</option><option>Blouse</option><option>Suit</option><option>Kurta</option><option>Alteration</option></select></label>
-        <label class="fld" for="t-when">Day that suits you *<input id="t-when" name="when" required placeholder="Next Tuesday evening"></label>
-        <label class="fld" for="t-note">Notes<textarea id="t-note" name="note" placeholder="Bringing my own fabric"></textarea></label>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-pin" type="submit">Send on WhatsApp</button>
-        <p data-form-msg role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq" aria-labelledby="h-faq">
-  <div class="wrap">
-    <h2 id="h-faq" data-split style="margin-bottom:28px">Questions</h2>
-    <details><summary>Can I bring my own fabric?</summary><p>Placeholder answer. Say yes or no, and how much fabric to bring.</p></details>
-    <details><summary>How long does a suit take?</summary><p>Placeholder answer. Add your real turnaround times.</p></details>
-    <details><summary>Do you do urgent orders?</summary><p>Placeholder answer. State whether you take rush jobs.</p></details>
-  </div>
-</section>
-</main>
-<footer><div class="wrap"><div><b>Thread Room</b><p>Tailoring studio. Address: add yours.</p></div><div><p>+91 00000 00000 (sample)</p><p>Hours: add your hours</p><p>Sample site, not a real studio.</p></div></div></footer>
-<div class="bar" data-bar><a class="btn btn-pin" href="tel:+910000000000">Call</a><a class="btn btn-ghost" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
-window.SITE={init({gsap,anim}){
-  const ST=window.ScrollTrigger;
-{const pp=document.querySelector('.cutpiece .route-path'),ng=document.querySelector('.piece .notches');
-   if(pp&&ng){const L=pp.getTotalLength();document.querySelectorAll('.marks [data-at]').forEach(li=>{const t=+li.dataset.at*L,a=pp.getPointAtLength(t),b=pp.getPointAtLength(Math.min(L,t+1)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
-     ng.insertAdjacentHTML('beforeend','<path transform="translate('+a.x+' '+a.y+') rotate('+ang+')" d="M-10 0 L0 16 L10 0Z" fill="#E1A325"/>')})}}
-
-  // The red mark slides down the tape as you read.
-  const mk=document.querySelector('.tape .mark');
-  const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0;mk.style.transform=`translateY(${p*(innerHeight-3)}px)`};
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-  if(!anim) return;
-  // The stitch runs round the shirt, then the pins drop in.
-  const st=document.querySelector('.form-shirt .stitch');
-  gsap.timeline({delay:.1})
-    .from('.hero h1',{xPercent:-8,opacity:0,duration:.9,ease:'power3.out'})
-    .from('.hero .lead, .hero .acts',{y:20,opacity:0,stagger:.12,duration:.6},'-=.5')
-    .fromTo(st,{strokeDashoffset:900},{strokeDashoffset:0,duration:1.6,ease:'none'},0.2)
-    .from('.form-shirt .pins > *',{y:-40,opacity:0,stagger:.1,duration:.4,ease:'bounce.out'},'-=.4');
-}};
+(() => {
+  const SETS = {
+    Shirt: [['chest', 'Chest', 'Round the fullest part'], ['waist', 'Waist', 'Round the navel'], ['shoulder', 'Shoulder', 'Point to point across the back'], ['sleeve', 'Sleeve', 'Shoulder point to wrist bone'], ['length', 'Length', 'Base of collar to hem']],
+    Kurta: [['chest', 'Chest', 'Round the fullest part'], ['waist', 'Waist', 'Round the navel'], ['shoulder', 'Shoulder', 'Point to point across the back'], ['sleeve', 'Sleeve', 'Shoulder point to wrist bone'], ['length', 'Length', 'Base of collar to where it should end']],
+    Trousers: [['waist', 'Waist', 'Where the trousers sit'], ['chest', 'Hip', 'Round the fullest part of the seat'], ['length', 'Length', 'Waist to ankle, outside leg']]
+  };
+  const LINES = {
+    Shirt: { chest: 'M100 170 H320', waist: 'M100 290 H320', shoulder: 'M150 52 H270', sleeve: 'M350 80 L392 190', length: 'M60 66 V430' },
+    Kurta: { chest: 'M106 170 H314', waist: 'M100 300 H320', shoulder: 'M160 52 H260', sleeve: 'M330 70 L380 200', length: 'M60 60 V440' },
+    Trousers: { waist: 'M110 40 H310', chest: 'M104 120 H316', length: 'M60 30 V440' }
+  };
+  const meas = document.getElementById('meas'), f = document.getElementById('card');
+  const svgM = [...document.querySelectorAll('#pat .m')];
+  let kind = 'Shirt', vals = {};
+  const label = (k, base) => { const v = vals[k]; return v ? base + ' ' + v + ' cm' : base; };
+  const draw = () => {
+    document.getElementById('g-shirt').style.display = kind === 'Shirt' ? '' : 'none';
+    document.getElementById('g-kurta').style.display = kind === 'Kurta' ? '' : 'none';
+    document.getElementById('g-trouser').style.display = kind === 'Trousers' ? '' : 'none';
+    const set = SETS[kind];
+    svgM.forEach(g => {
+      const k = g.dataset.m, row = set.find(r => r[0] === k);
+      g.style.display = row ? '' : 'none'; if (!row) return;
+      g.querySelector('.mline').setAttribute('d', LINES[kind][k]);
+      g.querySelector('.mtext').textContent = label(k, row[1]);
+      g.classList.toggle('set', !!vals[k]);
+    });
+    if (kind === 'Trousers') { document.getElementById('t-waist').setAttribute('y', 30); document.getElementById('t-chest').setAttribute('y', 112); }
+    else { document.getElementById('t-waist').setAttribute('y', kind === 'Kurta' ? 290 : 280); document.getElementById('t-chest').setAttribute('y', 160); }
+  };
+  const build = () => {
+    meas.innerHTML = '';
+    SETS[kind].forEach(([k, name, how]) => {
+      const row = document.createElement('div'); row.className = 'mrow';
+      row.innerHTML = `<label for="m-${k}">${name}<small>${how}</small></label><span class="in"><input id="m-${k}" name="${k}" inputmode="decimal" autocomplete="off"><span class="u">cm</span></span>`;
+      const inp = row.querySelector('input'); inp.value = vals[k] || '';
+      inp.addEventListener('focus', () => svgM.forEach(g => g.classList.toggle('on', g.dataset.m === k)));
+      inp.addEventListener('blur', () => svgM.forEach(g => g.classList.remove('on')));
+      inp.addEventListener('input', () => { const v = inp.value.replace(/[^0-9.]/g, '').slice(0, 5); inp.value = v; if (v) vals[k] = v; else delete vals[k]; draw(); });
+      meas.appendChild(row);
+    });
+    draw();
+  };
+  f.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', () => { kind = r.value; build(); }));
+  const m = document.getElementById('cmsg');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (f.elements.website.value) return;
+    if (!f.elements.name.value.trim()) { m.textContent = 'Add your name so we know whose card it is.'; f.elements.name.focus(); return; }
+    const lines = SETS[kind].map(([k, n]) => `${n}: ${vals[k] ? vals[k] + ' cm' : 'take at fitting'}`).join('\n');
+    const text = `Hello Thread Room, here is my measurement card.\nMake: ${kind}\n${lines}\nFabric: ${f.elements.fabric.value}\nName: ${f.elements.name.value.trim()}`;
+    try { localStorage.setItem('thread-room-card', JSON.stringify({ at: new Date().toISOString(), kind, vals, name: f.elements.name.value.trim() })); } catch (_) {}
+    window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    m.textContent = 'WhatsApp opened with your card. Press send there to finish.';
+  });
+  try { const saved = JSON.parse(localStorage.getItem('thread-room-card') || 'null'); if (saved && SETS[saved.kind]) { kind = saved.kind; vals = saved.vals || {}; f.querySelector(`[name=kind][value="${kind}"]`).checked = true; f.elements.name.value = saved.name || ''; } } catch (_) {}
+  build();
+})();
 </script>
-<script src="core.js" defer></script>
 </body>
 </html>

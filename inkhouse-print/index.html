@@ -2,336 +2,244 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Inkhouse Print Shop (sample site)</title>
-<meta name="description" content="Sample website for a print shop. Visiting cards, flyers, banners, stickers and wedding cards. Send your file and get a proof first.">
+<title>Inkhouse print desk, set up your print job (sample)</title>
+<meta name="description" content="Sample print shop site. Pick a product, paper and quantity, see a live preview and send the job spec on WhatsApp.">
 <link rel="canonical" href="https://jay87-jpg.github.io/seven-sites/inkhouse-print/">
-<meta property="og:title" content="Inkhouse Print Shop (sample site)">
-<meta property="og:description" content="Send your file, check the proof, collect your prints. Sample website.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#F7F7F2">
+<meta property="og:title" content="Inkhouse print desk (sample)">
+<meta property="og:description" content="Set up a print job with a live preview. Sample site.">
+<meta name="theme-color" content="#E7E7E2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://schema.org/Store","name":"Inkhouse Print Shop (sample)","description":"Sample website for a print shop. Replace with real business details before launch."}</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Inkhouse (sample)","description":"Sample site for a print shop. Replace with real details before launch."}</script>
 <style>
-:root{--paper:#F7F7F2;--c:#00A3E0;--m:#E6007E;--y:#FFE600;--k:#231F20;--grey:#6B6869}
+:root{--desk:#E7E7E2;--panel:#FFFFFF;--line:#C9C9C2;--k:#1F1D1E;--c:#0093CB;--m:#D1006F;--y:#F4D800;--muted:#55534F}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--k);font:400 19px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%}
-svg{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--m);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--y);color:var(--k);padding:10px 16px;z-index:99}
+body{margin:0;background:var(--desk);color:var(--k);font:400 18px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--y);padding:10px 16px;z-index:9}
 .skip:focus{top:12px}
-.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
-h1,h2,h3{margin:0;line-height:.95;font-weight:900;font-stretch:125%;letter-spacing:-.02em}
-h2{font-size:clamp(36px,6vw,80px)}
-h3{font-size:24px;font-stretch:110%;font-weight:800;line-height:1.1}
-p{margin:0}
-.sample{font-size:15px;text-align:center;padding:8px 16px;background:var(--k);color:var(--paper)}
-/* crop marks on framed sections */
-.crop{position:relative}
-.crop::before,.crop::after{content:"";position:absolute;width:26px;height:26px;pointer-events:none}
-.crop::before{left:8px;top:8px;border-left:1.5px solid var(--k);border-top:1.5px solid var(--k)}
-.crop::after{right:8px;bottom:8px;border-right:1.5px solid var(--k);border-bottom:1.5px solid var(--k)}
-/* header */
-.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1.5px solid var(--k)}
-.top.scrolled{box-shadow:0 8px 0 -4px var(--y)}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.logo{display:inline-flex;align-items:center;gap:10px;font:900 22px Archivo,sans-serif;font-stretch:125%;text-decoration:none;min-height:44px}
-.swatch{display:flex}
-.swatch i{width:12px;height:22px;display:block}
-.top nav{margin-left:auto;display:flex}
-.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600;font-stretch:90%}
-.top nav a:hover{background:var(--y)}
-.progress{position:absolute;left:0;bottom:-1.5px;height:4px;width:100%;background:linear-gradient(90deg,var(--c) 0 33.3%,var(--m) 33.3% 66.6%,var(--y) 66.6%)}
-@media (max-width:760px){.top nav{display:none}.top .btn{margin-left:auto}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;font:800 18px Archivo,sans-serif;font-stretch:105%;text-decoration:none;border:2px solid var(--k);border-radius:0}
-.btn-k{background:var(--k);color:var(--paper)}
-.btn-y{background:var(--y);color:var(--k)}
-.btn-p{background:var(--paper);color:var(--k)}
-.btn-m{background:var(--m);color:#fff;border-color:var(--m)}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--c)}
-.top .btn{min-height:46px;font-size:16px;padding:0 16px}
-/* hero: plates in register */
-.hero{padding:60px 0 70px;overflow:hidden}
-.plate{position:relative;font-size:clamp(70px,16.5vw,250px);font-weight:900;font-stretch:125%;line-height:.82;letter-spacing:-.04em}
-.plate .l{display:block}
-.plate .ghost{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none}
-.plate .gc{color:var(--c);transform:translate(-.025em,-.012em)}.plate .gm{color:var(--m);transform:translate(.02em,.01em)}.plate .gy{color:var(--y);transform:translate(-.01em,.022em)}
-.plate .key{position:relative;color:var(--k);mix-blend-mode:multiply}
-.hero .row{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;margin-top:34px;align-items:end}
-.hero .lead{font-size:clamp(21px,2.3vw,26px);max-width:32ch;font-stretch:95%}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-@media (max-width:860px){.hero .row{grid-template-columns:1fr}.hero .acts{justify-content:flex-start}}
-/* route through the press */
-/* steps */
-.proof{padding:90px 0}
-.proof .grid{display:grid;grid-template-columns:auto 1fr;gap:40px;margin-top:36px;align-items:start}
-.vt{display:flex;flex-direction:column;gap:8px}
-.vt button{all:unset;box-sizing:border-box;min-width:200px;min-height:64px;padding:10px 18px;border:2px solid var(--k);font:800 21px Archivo,sans-serif;font-stretch:110%;display:flex;align-items:center;gap:12px;background:var(--paper)}
-.vt button i{width:16px;height:16px;display:block}
-.vt button[aria-selected=true]{background:var(--k);color:var(--paper)}
-.vt button:focus-visible{outline:3px solid var(--m);outline-offset:3px}
-.sheet{background:#fff;border:2px solid var(--k);box-shadow:10px 10px 0 var(--c)}
-.sheet figure{margin:0;display:grid;grid-template-columns:1.2fr 1fr}
-.sheet .zoom{aspect-ratio:4/3;width:100%;border-right:2px solid var(--k)}
-.sheet figcaption{padding:26px;font-size:20px;align-self:center}
-.hint{font-size:16px;color:var(--grey);margin-top:20px}
-@media (max-width:860px){.proof .grid{grid-template-columns:1fr}.vt{flex-direction:row}.vt button{min-width:0;flex:1;font-size:16px;padding:8px;justify-content:center}.vt button i{display:none}.sheet figure{grid-template-columns:1fr}.sheet .zoom{border-right:0;border-bottom:2px solid var(--k)}}
-/* offer */
-.jobs{padding:20px 0 90px}
-.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:30px 0 20px}
-.tb{min-height:48px;padding:0 16px;border:2px solid var(--k);background:var(--paper);font:700 17px Archivo,sans-serif;color:var(--k)}
-.tb[aria-pressed=true]{background:var(--y)}
-.fld{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:16px}
-.fld input,.fld select,.fld textarea{min-height:52px;border:2px solid var(--k);border-radius:0;padding:0 14px;font:400 18px Archivo,sans-serif;background:#fff;color:var(--k);width:100%}
-.fld textarea{padding:12px 14px;min-height:96px}
-.count{font-size:16px;color:var(--grey);margin-bottom:10px}
-.sheets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0;border-left:2px solid var(--k);border-top:2px solid var(--k)}
-.job{border-right:2px solid var(--k);border-bottom:2px solid var(--k);padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff;position:relative}
-.job .size{font-size:15px;color:var(--grey);font-weight:600}
-.job svg{height:90px;width:auto}
-.job p{font-size:17px}
-.job .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.job .row .btn{min-height:46px;font-size:16px;padding:0 16px}
-.sticker{position:absolute;top:18px;right:18px;background:var(--m);color:#fff;font:800 14px Archivo,sans-serif;font-stretch:110%;padding:8px 10px;transform:rotate(4deg)}
-.empty{padding:24px 0}
-/* checks */
-.checks{padding:90px 0;background:var(--y)}
-.checks ul{list-style:none;padding:0;margin:36px 0 0}
-.checks li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;padding:24px 0;border-top:2px solid var(--k)}
-.checks li:last-child{border-bottom:2px solid var(--k)}
-.checks b{font-size:clamp(24px,3vw,34px);font-stretch:115%;line-height:1.05}
-@media (max-width:760px){.checks li{grid-template-columns:1fr;gap:6px}}
-.who{padding:100px 0}
-.who .big{font-size:clamp(40px,8vw,112px);font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.03em;max-width:15ch}
-.who .src{margin-top:20px;font-size:17px;color:var(--grey)}
-.send{padding:90px 0;background:var(--c);color:var(--k)}
-.send .grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:0;margin-top:36px;border:2px solid var(--k);background:var(--paper)}
-.send .cell{padding:28px;display:flex;flex-direction:column;gap:12px;border-right:2px solid var(--k)}
-.send .cell:last-child{border-right:0;background:#fff}
-.tel{font-size:clamp(20px,6.6vw,30px);font-weight:900;font-stretch:110%;text-decoration:none;white-space:nowrap}
-form{display:grid;gap:12px}
-.hp{position:absolute;left:-9999px}
-[data-form-msg]{padding:12px 14px;font-size:17px;background:var(--y);border:2px solid var(--k);font-weight:600}
-@media (max-width:960px){.send .grid{grid-template-columns:1fr}.send .cell{border-right:0;border-bottom:2px solid var(--k)}.send .cell:last-child{border-bottom:0}}
-.faq{padding:90px 0}
-.faq details{border-top:2px solid var(--k)}
-.faq details:last-of-type{border-bottom:2px solid var(--k)}
-.faq summary{min-height:66px;display:flex;align-items:center;font-weight:800;font-stretch:110%;font-size:21px}
-.faq details p{padding-bottom:20px;max-width:62ch}
-footer{background:var(--k);color:var(--paper);padding:50px 0 130px;font-size:17px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-footer b{font-size:26px;font-stretch:125%}
-.bar{display:none}
+.toolbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--k);color:#fff;position:sticky;top:0;z-index:5}
+.toolbar .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px}
+.toolbar .logo i{width:10px;height:20px;display:inline-block}
+.toolbar .tag{font-size:14px;color:#D8D6D0;margin-left:4px}
+.toolbar a{margin-left:auto;color:#fff;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #6D6A66;text-decoration:none;font-size:16px}
+h1{font:400 clamp(34px,4.5vw,54px)/1 Anton,sans-serif;letter-spacing:.01em;margin:0}
+.ws{display:grid;grid-template-columns:340px minmax(0,1fr) 300px;gap:0;min-height:calc(100vh - 64px)}
+.opts{background:var(--panel);border-right:1px solid var(--line);padding:22px 20px 40px;overflow:auto}
+.opts .intro{color:var(--muted);margin:10px 0 20px;font-size:17px}
+.grp{border:0;margin:0 0 22px;padding:0}
+.grp legend,.lab{font-weight:700;font-size:15px;color:var(--muted);margin-bottom:8px;padding:0;display:block}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.prod input,.fin input,.sides input{position:absolute;opacity:0}
+.prod div,.fin div,.sides div{position:relative}
+.prod label{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);min-height:62px;cursor:pointer;font-weight:500;font-size:16px;line-height:1.2}
+.prod label small{color:var(--muted);font-weight:400;font-size:14px}
+.prod input:checked+label,.sides input:checked+label{border:2px solid var(--k);background:#F6F6F2}
+.prod input:focus-visible+label,.fin input:focus-visible+label,.sides input:focus-visible+label{outline:3px solid var(--m)}
+.fin{display:flex;gap:8px}
+.fin label{display:grid;place-items:center;gap:4px;width:84px;min-height:84px;border:1px solid var(--line);cursor:pointer;font-size:15px;padding:6px}
+.fin label span{width:40px;height:30px;border:1px solid var(--line)}
+.fin .matte span{background:#F1F0EB}
+.fin .gloss span{background:linear-gradient(135deg,#fff 0 35%,#E3E3DE 45%,#fff 55%)}
+.fin .tex span{background:repeating-linear-gradient(45deg,#EFEDE6 0 2px,#E2DFD6 2px 4px)}
+.fin input:checked+label{border:2px solid var(--k)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sides label{display:grid;place-items:center;min-height:50px;border:1px solid var(--line);cursor:pointer}
+.fld{display:grid;gap:4px;margin-bottom:14px}
+.fld input{min-height:50px;border:1px solid var(--line);padding:0 12px;background:#fff;font-size:18px}
+.qty{display:grid;grid-template-columns:50px 1fr 50px;border:1px solid var(--line)}
+.qty button{border:0;background:#F1F0EB;font-size:24px;cursor:pointer;min-height:50px}
+.qty input{border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;min-height:50px;font-size:20px;width:100%}
+/* canvas */
+.canvas{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;background-image:linear-gradient(#DADAD4 1px,transparent 1px),linear-gradient(90deg,#DADAD4 1px,transparent 1px);background-size:24px 24px;position:relative;min-width:0}
+.canvas .zoomtag{position:absolute;left:16px;top:12px;font-size:14px;color:var(--muted);background:var(--desk);padding:2px 8px}
+.bleedtoggle{position:absolute;right:16px;top:8px;display:flex;align-items:center;gap:8px;font-size:15px;background:var(--desk);padding:2px 8px;min-height:44px}
+.bleedtoggle input{width:22px;height:22px}
+.art{position:relative;background:#fff;box-shadow:0 14px 30px rgba(31,29,30,.18);transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),border-radius .35s;display:flex;flex-direction:column;justify-content:center;padding:max(12px,6%) max(12px,6%) max(12px,6%) max(24px,13%);overflow:hidden}
+.art.gloss::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none}
+.art.tex{background:repeating-linear-gradient(45deg,#FBFAF6 0 2px,#F2F0E8 2px 4px)}
+.art .bar{position:absolute;left:0;top:0;bottom:0;width:7%;background:var(--c)}
+.art .nm{font:400 clamp(22px,3.2vw,44px)/1 Anton,sans-serif;position:relative;z-index:1;overflow-wrap:anywhere}
+.art .ln{font-size:clamp(13px,1.4vw,18px);color:var(--muted);position:relative;z-index:1;margin-top:6px;overflow-wrap:anywhere}
+.art .dot{position:absolute;right:8%;bottom:10%;width:18%;aspect-ratio:1;border-radius:50%;background:var(--m);mix-blend-mode:multiply}
+.art .dot2{position:absolute;right:16%;bottom:16%;width:14%;aspect-ratio:1;border-radius:50%;background:var(--y);mix-blend-mode:multiply}
+.bleed{position:absolute;inset:-12px;border:1px dashed var(--m);pointer-events:none;display:none}
+.safe{position:absolute;inset:12px;border:1px dashed var(--c);pointer-events:none;display:none}
+.showbleed .bleed,.showbleed .safe{display:block}
+.wrapart{position:relative}
+.crop{position:absolute;width:18px;height:18px;border-color:var(--k);border-style:solid;border-width:0}
+.crop.tl{left:-28px;top:-28px;border-right-width:1px;border-bottom-width:1px}
+.crop.tr{right:-28px;top:-28px;border-left-width:1px;border-bottom-width:1px}
+.crop.bl{left:-28px;bottom:-28px;border-right-width:1px;border-top-width:1px}
+.crop.br{right:-28px;bottom:-28px;border-left-width:1px;border-top-width:1px}
+.dims{margin-top:40px;font-size:15px;color:var(--muted);text-align:center}
+.legend{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+/* spec */
+.spec{background:var(--panel);border-left:1px solid var(--line);padding:22px 20px 40px;display:flex;flex-direction:column;gap:16px}
+.spec h2{font-size:15px;color:var(--muted);margin:0;font-weight:700}
+.spec dl{margin:0;border-top:1px solid var(--line)}
+.spec dl div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0;font-weight:500;text-align:right}
+.send{min-height:58px;border:0;background:var(--k);color:#fff;font-weight:700;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.send i{width:8px;height:18px;display:inline-block}
+.smsg{font-size:16px;margin:0}
+.smsg:empty{display:none}
+.spec .note{font-size:15px;color:var(--muted)}
+.spec .call{font-weight:700;font-size:20px;color:var(--k);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.check{background:var(--k);color:#fff;padding:40px 20px}
+.check .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.check h2{font:400 34px/1 Anton,sans-serif;margin:0 0 20px;max-width:1000px;margin-inline:auto}
+.check b{display:block;font-size:20px;margin-bottom:4px}
+.check p{margin:0;color:#D8D6D0}
+.foot{text-align:center;font-size:15px;color:var(--muted);padding:20px 16px 40px}
+@media (max-width:1100px){.ws{grid-template-columns:300px minmax(0,1fr)}.spec{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px 30px}}
 @media (max-width:760px){
-  .bar{display:grid;grid-template-columns:1fr 1fr;gap:0;position:fixed;left:0;right:0;bottom:0;z-index:45;border-top:2px solid var(--k);background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
-  .bar .btn{min-height:60px;border:0}
+  .ws{grid-template-columns:1fr}
+  .canvas{order:-1;position:sticky;top:64px;z-index:3;min-height:0;height:min(42vh,300px);padding:18px 16px;border-bottom:1px solid var(--line);background-color:var(--desk)}
+  .opts{border-right:0}
+  .dims{margin-top:24px}
+  .legend,.zoomtag{display:none}
+  .bleedtoggle{top:auto;bottom:4px;right:10px}
+  .dims{align-self:flex-start;margin-top:30px}
+  .spec{display:flex;padding-bottom:110px}
+  .sendbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);z-index:6}
+  .sendbar .send{width:100%}
+  .check .in{grid-template-columns:1fr}
 }
-/* rubber stamp route */
-.stamps{padding:90px 0;background:var(--k);color:var(--paper);overflow:hidden}
-.st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
-.st-list{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:22px}
-.st-list li{padding-left:20px;border-left:6px solid #4A4647;transition:border-color .3s}
-.st-list li:nth-child(1).on{border-color:var(--m)}
-.st-list li:nth-child(2).on{border-color:var(--c)}
-.st-list li:nth-child(3).on{border-color:var(--paper)}
-.st-list b{display:block;font-size:26px;font-stretch:115%;margin-bottom:2px}
-.desk{display:grid;place-items:center;padding:20px 0}
-.proof-sheet{position:relative;width:min(380px,100%);aspect-ratio:210/297;background:#fff;transform:rotate(-3deg);padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:12px 12px 0 #4A4647}
-.blk{display:block;height:30%;background:var(--c);flex:none}
-.blk.b2{height:12%;width:62%;background:var(--y)}
-.ln{display:block;height:10px;background:#DAD8D3;flex:none}
-.ln.short{width:55%}
-.stamp{position:absolute;left:50%;top:var(--t);padding:8px 16px;border:5px solid currentColor;border-radius:10px;font:900 clamp(18px,2.3vw,26px)/1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.9);transition:opacity .15s,transform .35s cubic-bezier(.2,1.4,.4,1);mix-blend-mode:multiply}
-.s1{--t:22%;--r:-11deg;color:var(--m)}
-.s2{--t:56%;--r:7deg;color:var(--c)}
-.s3{--t:82%;--r:-5deg;color:var(--k)}
-.stamp.on{opacity:.92;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}
-@media (max-width:860px){.st-grid{grid-template-columns:1fr;gap:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<p class="sample">Sample website for a made-up print shop. Names, numbers and jobs listed are placeholders.</p>
-<header class="top" data-header>
-  <div class="wrap">
-    <a class="logo" href="#top"><span class="swatch" aria-hidden="true"><i style="background:#00A3E0"></i><i style="background:#E6007E"></i><i style="background:#FFE600"></i><i style="background:#231F20"></i></span>Inkhouse</a>
-    <nav aria-label="Main"><a href="#proof">How it works</a><a href="#jobs">What we print</a><a href="#send">Send a file</a><a href="#faq">Questions</a></nav>
-    <a class="btn btn-y" href="#send">Send a file</a>
-  </div>
-  <span class="progress" data-progress aria-hidden="true"></span>
-</header>
-<main id="main">
-<section class="hero crop" id="top" aria-labelledby="h1">
-  <div class="wrap">
-    <h1 id="h1" class="plate">
-      <span class="key"><span class="l">Ink</span><span class="l">house</span></span>
-      <span class="ghost gc" aria-hidden="true"><span class="l">Ink</span><span class="l">house</span></span>
-      <span class="ghost gm" aria-hidden="true"><span class="l">Ink</span><span class="l">house</span></span>
-      <span class="ghost gy" aria-hidden="true"><span class="l">Ink</span><span class="l">house</span></span>
-      <span class="sr"> print shop</span>
-    </h1>
-    <div class="row">
-      <p class="lead" data-in>A print shop for cards, flyers, banners and stickers. Send your file, check a proof, then we print.</p>
-      <div class="acts" data-in>
-        <a class="btn btn-k" href="https://wa.me/910000000000?text=Hello%2C%20I%20want%20to%20print%20something." target="_blank" rel="noopener">Send on WhatsApp</a>
-        <a class="btn btn-p" href="tel:+910000000000">Call the shop</a>
+<a class="skip" href="#opts">Skip to job options</a>
+<header class="toolbar"><span class="logo"><i style="background:#0093CB"></i><i style="background:#D1006F"></i><i style="background:#F4D800"></i><i style="background:#fff"></i> Inkhouse</span><span class="tag">Sample site</span><a href="tel:+910000000000">Call the shop</a></header>
+<main class="ws" id="main">
+  <form class="opts" id="opts" novalidate>
+    <h1>Set up your print job</h1>
+    <p class="intro">Pick what to print. The preview changes as you go. Send the spec, then attach your file in the chat.</p>
+    <fieldset class="grp"><legend>Product</legend>
+      <div class="prod">
+        <div><input type="radio" name="prod" id="p1" value="card" checked><label for="p1">Visiting cards<small>90 × 54 mm</small></label></div>
+        <div><input type="radio" name="prod" id="p2" value="flyer"><label for="p2">Flyer<small>A5, 148 × 210 mm</small></label></div>
+        <div><input type="radio" name="prod" id="p3" value="poster"><label for="p3">Poster<small>A3, 297 × 420 mm</small></label></div>
+        <div><input type="radio" name="prod" id="p4" value="sticker"><label for="p4">Round stickers<small>50 mm across</small></label></div>
+        <div><input type="radio" name="prod" id="p5" value="banner"><label for="p5">Flex banner<small>Size to order</small></label></div>
+        <div><input type="radio" name="prod" id="p6" value="invite"><label for="p6">Wedding card<small>Folded, with envelope</small></label></div>
       </div>
-    </div>
-  </div>
-</section>
+    </fieldset>
+    <fieldset class="grp"><legend>Paper finish</legend>
+      <div class="fin">
+        <div><input type="radio" name="fin" id="f1" value="Matte" checked><label for="f1" class="matte"><span></span>Matte</label></div>
+        <div><input type="radio" name="fin" id="f2" value="Gloss"><label for="f2" class="gloss"><span></span>Gloss</label></div>
+        <div><input type="radio" name="fin" id="f3" value="Textured"><label for="f3" class="tex"><span></span>Textured</label></div>
+      </div>
+    </fieldset>
+    <fieldset class="grp" id="sidesgrp"><legend>Sides</legend>
+      <div class="sides">
+        <div><input type="radio" name="sides" id="s1" value="Single sided" checked><label for="s1">Single</label></div>
+        <div><input type="radio" name="sides" id="s2" value="Double sided"><label for="s2">Double</label></div>
+      </div>
+    </fieldset>
+    <div class="fld"><span class="lab" id="q-l">How many</span><div class="qty" role="group" aria-labelledby="q-l"><button type="button" id="qm" aria-label="Fewer">−</button><input id="qn" name="qty" inputmode="numeric" value="100" aria-labelledby="q-l"><button type="button" id="qp" aria-label="More">+</button></div></div>
+    <div class="fld"><label class="lab" for="t1">Main line on the preview</label><input id="t1" name="line1" value="Your Name" maxlength="40"></div>
+    <div class="fld"><label class="lab" for="t2">Second line</label><input id="t2" name="line2" value="Job title, phone" maxlength="60"></div>
+    <div class="fld"><label class="lab" for="yn">Your name, for the order</label><input id="yn" name="name" autocomplete="name"></div>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <p class="note" style="font-size:15px;color:var(--muted)">Sizes and finishes shown are sample options. Placeholder: replace with what you really offer.</p>
+  </form>
 
-<section class="stamps" aria-labelledby="h-press">
-  <div class="wrap st-grid">
+  <section class="canvas" aria-label="Live preview">
+    <span class="zoomtag" id="zoom">Preview, not to scale</span>
+    <label class="bleedtoggle"><input type="checkbox" id="bt"> Show bleed and safe area</label>
+    <div class="wrapart" id="wrapart">
+      <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+      <div class="art" id="art" aria-hidden="true"><span class="bar"></span><span class="nm" id="nm">Your Name</span><span class="ln" id="ln">Job title, phone</span><span class="dot2"></span><span class="dot"></span><span class="bleed"></span><span class="safe"></span></div>
+    </div>
+    <p class="dims" id="dims">90 × 54 mm</p>
+    <p class="legend">Pink dashes: bleed, 3 mm past the edge. Blue dashes: keep text inside.</p>
+  </section>
+
+  <aside class="spec" aria-labelledby="sp-h">
     <div>
-      <h2 id="h-press" data-split>File in, prints out</h2>
-      <ol class="st-list">
-        <li data-stamp="0.22"><b>Send</b>Share your design as a PDF or image, or tell us what you need.</li>
-        <li data-stamp="0.52"><b>Proof</b>We send back a proof. Nothing prints until you say yes.</li>
-        <li data-stamp="0.82"><b>Collect</b>Pick up the finished prints at the shop. Placeholder: add delivery if offered.</li>
-      </ol>
+      <h2 id="sp-h">Job spec</h2>
+      <dl id="specdl"></dl>
     </div>
-    <div class="desk">
-      <div class="proof-sheet" aria-hidden="true">
-        <span class="blk b1"></span><span class="blk b2"></span><span class="ln"></span><span class="ln"></span><span class="ln short"></span><span class="ln"></span><span class="ln short"></span>
-        <span class="stamp s1">File received</span>
-        <span class="stamp s2">Proof approved</span>
-        <span class="stamp s3">Ready to collect</span>
-      </div>
+    <div>
+      <div class="sendbar"><button class="send" type="submit" form="opts"><i style="background:#0093CB"></i>Send spec on WhatsApp</button></div>
+      <p class="smsg" id="smsg" role="status"></p>
+      <p class="note">We reply with the price and a proof. Nothing prints until you say yes.</p>
+      <a class="call" href="tel:+910000000000">+91 00000 00000</a>
+      <p class="note">Sample number. [Owner's name], placeholder. Address and hours: add yours.</p>
     </div>
-  </div>
-</section>
-
-<section class="proof crop" id="proof" aria-labelledby="h-proof">
-  <div class="wrap">
-    <h2 id="h-proof" data-split>What happens to your file</h2>
-    <div class="grid" data-steps>
-      <div class="vt" role="tablist" aria-label="Print steps">
-        <button role="tab" id="pt1" aria-controls="pp1" data-step-tab><i style="background:#00A3E0"></i>Check</button>
-        <button role="tab" id="pt2" aria-controls="pp2" data-step-tab><i style="background:#E6007E"></i>Proof</button>
-        <button role="tab" id="pt3" aria-controls="pp3" data-step-tab><i style="background:#FFE600"></i>Print</button>
-      </div>
-      <div>
-        <div class="sheet" data-steps-stage>
-          <figure id="pp1" role="tabpanel" aria-labelledby="pt1" data-step class="is-on">
-            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#fff"/><rect x="90" y="50" width="220" height="200" fill="#F7F7F2" stroke="#231F20" stroke-width="2"/><rect x="104" y="64" width="192" height="172" fill="none" stroke="#E6007E" stroke-width="2" stroke-dasharray="6 6"/><circle cx="260" cy="200" r="40" fill="none" stroke="#231F20" stroke-width="6"/><path d="M290 230 l40 40" stroke="#231F20" stroke-width="10" stroke-linecap="round"/></svg>
-            <figcaption>We check size, bleed and image quality, and tell you if anything will print badly.</figcaption>
-          </figure>
-          <figure id="pp2" role="tabpanel" aria-labelledby="pt2" data-step>
-            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#fff"/><rect x="110" y="40" width="180" height="220" fill="#F7F7F2" stroke="#231F20" stroke-width="2" transform="rotate(-4 200 150)"/><rect x="130" y="70" width="140" height="70" fill="#00A3E0"/><path d="M130 160h140M130 180h100M130 200h120" stroke="#231F20" stroke-width="6"/><path d="M240 210 l20 20 40 -50" stroke="#E6007E" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
-            <figcaption>You get a proof on WhatsApp. Reply with changes, or say yes to print.</figcaption>
-          </figure>
-          <figure id="pp3" role="tabpanel" aria-labelledby="pt3" data-step>
-            <svg class="zoom" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#fff"/><g stroke="#231F20" stroke-width="2"><rect x="120" y="150" width="160" height="100" fill="#F7F7F2"/><rect x="128" y="140" width="160" height="100" fill="#F7F7F2"/><rect x="136" y="130" width="160" height="100" fill="#F7F7F2"/></g><rect x="150" y="145" width="60" height="30" fill="#E6007E"/><rect x="215" y="145" width="60" height="30" fill="#FFE600"/><path d="M150 190h120M150 205h80" stroke="#231F20" stroke-width="5"/></svg>
-            <figcaption>We print, trim and pack the job, then message you when it is ready.</figcaption>
-          </figure>
-        </div>
-        <p class="hint">Use the buttons, the arrow keys, the mouse wheel over the picture, or swipe.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="jobs" id="jobs" aria-labelledby="h-jobs" data-offer>
-  <div class="wrap">
-    <h2 id="h-jobs" data-split>What we print</h2>
-    <div class="tools">
-      <div role="group" aria-label="Filter print jobs" style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="tb" data-filter="all" aria-pressed="true">All</button>
-        <button class="tb" data-filter="paper" aria-pressed="false">Paper</button>
-        <button class="tb" data-filter="large" aria-pressed="false">Large format</button>
-        <button class="tb" data-filter="events" aria-pressed="false">Events</button>
-      </div>
-      <label class="fld" for="jq" style="flex:1 1 200px">Search<input id="jq" type="search" data-search placeholder="Try sticker"></label>
-      <label class="fld" for="js" style="flex:0 1 170px">Sort<select id="js" data-sort><option value="default">Shop order</option><option value="az">A to Z</option><option value="za">Z to A</option></select></label>
-    </div>
-    <p class="count" data-count aria-live="polite"></p>
-    <ul class="sheets" data-list>
-      <li class="job" data-item data-cat="paper" data-name="Visiting cards"><span class="sticker" data-rot="4">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="10" y="20" width="100" height="60" fill="#fff" stroke="#231F20" stroke-width="2"/><rect x="26" y="10" width="100" height="60" fill="#00A3E0"/></svg><span class="size">Standard card size</span><h3>Visiting cards</h3><p>Single or double sided, on thick card.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Visiting%20cards" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
-      <li class="job" data-item data-cat="paper" data-name="Flyers"><span class="sticker" data-rot="-3">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="40" y="4" width="60" height="82" fill="#FFE600" stroke="#231F20" stroke-width="2"/><path d="M50 20h40M50 32h30" stroke="#231F20" stroke-width="4"/></svg><span class="size">A5 and A4</span><h3>Flyers</h3><p>Handouts and menus in colour.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Flyers" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
-      <li class="job" data-item data-cat="paper" data-name="Stickers"><span class="sticker" data-rot="5">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><circle cx="50" cy="45" r="30" fill="#E6007E"/><circle cx="96" cy="50" r="24" fill="#00A3E0" stroke="#231F20" stroke-width="2"/></svg><span class="size">Sheets or cut to shape</span><h3>Stickers</h3><p>Labels for jars, boxes and bags.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Stickers" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
-      <li class="job" data-item data-cat="large" data-name="Flex banners"><span class="sticker" data-rot="-4">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="6" y="20" width="128" height="44" fill="#231F20"/><path d="M20 42h100" stroke="#FFE600" stroke-width="8"/><path d="M14 64v22M126 64v22" stroke="#231F20" stroke-width="3"/></svg><span class="size">Any width, to order</span><h3>Flex banners</h3><p>For shop fronts, stalls and events.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Flex%20banner" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
-      <li class="job" data-item data-cat="large" data-name="Posters"><span class="sticker" data-rot="3">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><rect x="44" y="2" width="56" height="86" fill="#fff" stroke="#231F20" stroke-width="2"/><circle cx="72" cy="36" r="16" fill="#E6007E"/></svg><span class="size">A3 and larger</span><h3>Posters</h3><p>Glossy or matte, for walls and notice boards.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Posters" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
-      <li class="job" data-item data-cat="events paper" data-name="Wedding cards"><span class="sticker" data-rot="-5">Price on request</span><svg viewBox="0 0 140 90" aria-hidden="true"><path d="M20 20h100v60H20z" fill="#fff" stroke="#231F20" stroke-width="2"/><path d="M20 20l50 34 50 -34" fill="none" stroke="#E6007E" stroke-width="3"/></svg><span class="size">Your design or ours</span><h3>Wedding cards</h3><p>Invitations with envelopes, printed to your count.</p><div class="row"><a class="btn btn-k" href="https://wa.me/910000000000?text=Wedding%20cards" target="_blank" rel="noopener">Ask</a><a class="btn btn-p" href="tel:+910000000000">Call</a></div></li>
-    </ul>
-    <div class="empty" data-empty hidden><p>Nothing matches that. Ask us, we may still print it.</p><button class="tb" data-reset style="margin-top:12px">Show all jobs</button></div>
-  </div>
-</section>
-
-<section class="checks" aria-labelledby="h-checks">
-  <div class="wrap">
-    <h2 id="h-checks" data-split>Before you send a file</h2>
-    <ul>
-      <li><b>Add 3 mm bleed</b><p>Let colours run past the edge so nothing white shows after trimming.</p></li>
-      <li><b>Use big images</b><p>Photos taken from social media often look blurry in print.</p></li>
-      <li><b>Turn text into outlines</b><p>Or send the fonts with the file so the words print as you set them.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="who crop" aria-labelledby="h-who">
-  <div class="wrap">
-    <h2 id="h-who" class="sr">Who runs the press</h2>
-    <p class="big">[Owner's name] checks every proof.</p>
-    <p class="src">Placeholder. Add the owner's real name and a real source line.</p>
-  </div>
-</section>
-
-<section class="send" id="send" aria-labelledby="h-send">
-  <div class="wrap">
-    <h2 id="h-send" data-split>Send a print job</h2>
-    <div class="grid">
-      <div class="cell"><h3>Call</h3><a class="tel" href="tel:+910000000000">+91 00000 00000</a><p>Sample number. [Name], owner. Hours: add yours.</p></div>
-      <div class="cell"><h3>WhatsApp</h3><p>Attach your file there and say how many you need.</p><a class="btn btn-k" href="https://wa.me/910000000000" target="_blank" rel="noopener">Open WhatsApp</a></div>
-      <div class="cell">
-        <h3>Describe the job</h3>
-        <form data-wa-form data-wa="910000000000" data-intro="Hello Inkhouse, I want to print:" novalidate>
-          <label class="fld" for="i-name">Your name *<input id="i-name" name="name" required autocomplete="name"></label>
-          <label class="fld" for="i-job">What to print<select id="i-job" name="job"><option>Visiting cards</option><option>Flyers</option><option>Stickers</option><option>Flex banner</option><option>Posters</option><option>Wedding cards</option><option>Something else</option></select></label>
-          <label class="fld" for="i-qty">How many *<input id="i-qty" name="qty" required inputmode="numeric" pattern="[0-9]+" placeholder="500"></label>
-          <label class="fld" for="i-note">Size, paper or deadline<textarea id="i-note" name="note"></textarea></label>
-          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-m" type="submit">Send on WhatsApp</button>
-          <p data-form-msg role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq" aria-labelledby="h-faq">
-  <div class="wrap">
-    <h2 id="h-faq" data-split style="margin-bottom:28px">Questions</h2>
-    <details><summary>Which file types do you take?</summary><p>PDF is best. JPG and PNG also work if the image is large enough. Placeholder: confirm the formats you accept.</p></details>
-    <details><summary>Can you design it for me?</summary><p>Placeholder answer. Say whether you offer design, and how it is charged.</p></details>
-    <details><summary>How fast can I get it?</summary><p>Placeholder answer. Add your real turnaround times.</p></details>
-  </div>
-</section>
+  </aside>
 </main>
-<footer><div class="wrap"><div><b>Inkhouse</b><p>Print shop. Address: add yours.</p></div><div><p>+91 00000 00000 (sample)</p><p>Hours: add your hours</p><p>Sample site, not a real shop.</p></div></div></footer>
-<div class="bar" data-bar><a class="btn btn-y" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-k" href="tel:+910000000000">Call</a></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<section class="check" aria-labelledby="ck-h">
+  <h2 id="ck-h">Before you attach the file</h2>
+  <div class="in">
+    <div><b>Add 3 mm bleed</b><p>Let colours run past the edge so no white shows after trimming.</p></div>
+    <div><b>Use big images</b><p>Photos saved from social media often print blurry.</p></div>
+    <div><b>Send a PDF</b><p>With fonts embedded, or text turned into outlines.</p></div>
+  </div>
+</section>
+<p class="foot">Inkhouse is a sample site for a made-up print shop.</p>
 <script>
-window.SITE={init({gsap,anim}){
-  const ST=window.ScrollTrigger;
-{const stamps=[...document.querySelectorAll('.stamp')],items=[...document.querySelectorAll('.st-list [data-stamp]')];
-   const set=p=>items.forEach((li,i)=>{const on=p>=+li.dataset.stamp;li.classList.toggle('on',on);stamps[i].classList.toggle('on',on)});
-   if(anim&&ST){set(0);ST.create({trigger:'.stamps .desk',start:'top 75%',end:'bottom 40%',scrub:true,onUpdate:s=>set(s.progress)})}else set(1);}
- if(!anim) return;
-  // Colour plates start out of register and slide into place.
-  gsap.timeline({delay:.15})
-    .from('.plate .gc',{x:-40,y:-14,duration:1.1,ease:'power3.out'},0)
-    .from('.plate .gm',{x:34,y:18,duration:1.1,ease:'power3.out'},0.08)
-    .from('.plate .gy',{x:-18,y:26,duration:1.1,ease:'power3.out'},0.16)
-    .from('.plate .key',{opacity:0,duration:.6},0.6)
-    .from('.hero [data-in]',{y:20,opacity:0,stagger:.12,duration:.6},0.7);
-}};
+(() => {
+  const P = {
+    card:{n:'Visiting cards',w:90,h:54,d:'90 × 54 mm',r:'8px',sides:true},
+    flyer:{n:'Flyer A5',w:148,h:210,d:'A5, 148 × 210 mm',r:'0',sides:true},
+    poster:{n:'Poster A3',w:297,h:420,d:'A3, 297 × 420 mm',r:'0',sides:false},
+    sticker:{n:'Round stickers',w:50,h:50,d:'50 mm across',r:'50%',sides:false},
+    banner:{n:'Flex banner',w:300,h:100,d:'Size to order, shown 3 : 1',r:'0',sides:false},
+    invite:{n:'Wedding card',w:150,h:150,d:'Folded, about 150 × 150 mm',r:'0',sides:true}
+  };
+  const f = document.getElementById('opts'), art = document.getElementById('art'), wrap = document.getElementById('wrapart'), canvas = document.querySelector('.canvas');
+  const qn = document.getElementById('qn');
+  const val = n => f.querySelector(`[name="${n}"]:checked`).value;
+  const fit = () => {
+    const p = P[val('prod')];
+    const mob = matchMedia('(max-width:760px)').matches; const cw = canvas.clientWidth - 90, ch = canvas.clientHeight - (mob ? 130 : 190);
+    const s = Math.min(cw / p.w, ch / p.h);
+    art.style.width = Math.max(60, p.w * s) + 'px'; art.style.height = Math.max(40, p.h * s) + 'px';
+    art.style.borderRadius = p.r;
+  };
+  const render = () => {
+    const k = val('prod'), p = P[k];
+    document.getElementById('sidesgrp').hidden = !p.sides;
+    art.classList.toggle('gloss', val('fin') === 'Gloss'); art.classList.toggle('tex', val('fin') === 'Textured');
+    document.getElementById('nm').textContent = f.elements.line1.value || ' ';
+    document.getElementById('ln').textContent = f.elements.line2.value || ' ';
+    document.getElementById('dims').textContent = p.d;
+    fit();
+    const rows = [['Product', p.n], ['Size', p.d], ['Finish', val('fin')]];
+    if (p.sides) rows.push(['Sides', val('sides')]);
+    rows.push(['Quantity', qn.value || '0']);
+    const dl = document.getElementById('specdl'); dl.innerHTML = '';
+    rows.forEach(([a, b]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; d.append(dt, dd); dl.appendChild(d); });
+    return rows;
+  };
+  f.addEventListener('input', render); f.addEventListener('change', render);
+  const step = d => { const v = Math.max(1, (parseInt(qn.value, 10) || 0) + d); qn.value = v; render(); };
+  document.getElementById('qm').onclick = () => step(-50); document.getElementById('qp').onclick = () => step(50);
+  qn.addEventListener('input', () => { qn.value = qn.value.replace(/\D/g, '').slice(0, 6); });
+  document.getElementById('bt').addEventListener('change', e => wrap.classList.toggle('showbleed', e.target.checked));
+  addEventListener('resize', fit);
+  const m = document.getElementById('smsg');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (f.elements.website.value) return;
+    if (!(parseInt(qn.value, 10) > 0)) { m.textContent = 'Add how many you need.'; qn.focus(); return; }
+    if (!f.elements.name.value.trim()) { m.textContent = 'Add your name for the order.'; f.elements.name.focus(); return; }
+    const rows = render();
+    const text = 'Hello Inkhouse, I want to print:\n' + rows.map(([a, b]) => `${a}: ${b}`).join('\n') + `\nName: ${f.elements.name.value.trim()}\nI will attach my file here.`;
+    try { const all = JSON.parse(localStorage.getItem('inkhouse-jobs') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('inkhouse-jobs', JSON.stringify(all)); } catch (_) {}
+    window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    m.textContent = 'WhatsApp opened with your spec. Attach your file and press send there.';
+  });
+  render();
+})();
 </script>
-<script src="core.js" defer></script>
 </body>
 </html>
