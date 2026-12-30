@@ -39,6 +39,7 @@ h2{font-size:clamp(34px,4vw,52px);line-height:1.05;font-weight:600;margin:0 0 6p
 .cover p{font-size:24px;max-width:24ch}
 .turn{margin-top:20px;font-style:italic;color:var(--rust)}
 .drawing{width:100%;max-width:340px;max-height:min(300px,34vh);height:auto;margin:10px auto 18px;display:block}
+.photo{display:block;width:100%;max-width:420px;height:min(300px,34vh);object-fit:cover;margin:10px auto 18px;border:1px solid var(--pencil);background:var(--paper2)}
 .care{display:grid;gap:10px;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--pencil);border-bottom:1px solid var(--pencil)}
 .care div{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:baseline}
 .care dt{font-weight:600}
@@ -104,7 +105,7 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <span class="folio">ii</span>
   </article>
 
-  <article class="page" aria-labelledby="t3">
+  <article class="page" aria-labelledby="t3" data-plant="money-plant">
     <p class="plate">Plate 1, indoor</p>
     <h2 id="t3">Money plant</h2>
     <p class="latin">Epipremnum aureum</p>
@@ -117,7 +118,7 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <span class="folio">1</span>
   </article>
 
-  <article class="page" aria-labelledby="t4">
+  <article class="page" aria-labelledby="t4" data-plant="snake-plant">
     <p class="plate">Plate 2, indoor</p>
     <h2 id="t4">Snake plant</h2>
     <p class="latin">Dracaena trifasciata</p>
@@ -131,7 +132,7 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <span class="folio">2</span>
   </article>
 
-  <article class="page" aria-labelledby="t5">
+  <article class="page" aria-labelledby="t5" data-plant="hibiscus">
     <p class="plate">Plate 3, outdoor</p>
     <h2 id="t5">Hibiscus</h2>
     <p class="latin">Hibiscus rosa-sinensis</p>
@@ -146,7 +147,7 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <span class="folio">3</span>
   </article>
 
-  <article class="page" aria-labelledby="t6">
+  <article class="page" aria-labelledby="t6" data-plant="jasmine">
     <p class="plate">Plate 4, outdoor</p>
     <h2 id="t6">Jasmine</h2>
     <p class="latin">Jasminum sambac</p>
@@ -160,7 +161,7 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <span class="folio">4</span>
   </article>
 
-  <article class="page" aria-labelledby="t7">
+  <article class="page" aria-labelledby="t7" data-plant="lemon">
     <p class="plate">Plate 5, fruit</p>
     <h2 id="t7">Lemon</h2>
     <p class="latin">Citrus limon</p>
@@ -174,7 +175,7 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     <span class="folio">5</span>
   </article>
 
-  <article class="page" aria-labelledby="t8">
+  <article class="page" aria-labelledby="t8" data-plant="guava">
     <p class="plate">Plate 6, fruit</p>
     <h2 id="t8">Guava</h2>
     <p class="latin">Psidium guajava</p>
@@ -278,6 +279,17 @@ dialog .close{margin:0 22px 20px;min-height:48px;padding:0 18px;border:1px solid
     window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.textContent = 'WhatsApp opened with your list. Press send there to finish.';
   });
+  // Plant photos added by the nursery in admin.html replace the drawings.
+  fetch('plants.json?v=' + Date.now()).then(r => r.ok ? r.json() : {}).then(j => {
+    Object.entries(j || {}).forEach(([id, x]) => {
+      const page = g.querySelector(`[data-plant="${id}"]`), svg = page && page.querySelector('svg.drawing');
+      if (!svg || !x || !x.photo) return;
+      const img = new Image(); img.className = 'photo'; img.decoding = 'async';
+      img.alt = 'Photo of ' + page.querySelector('h2').textContent + ' at the nursery';
+      img.onerror = () => img.replaceWith(svg); // fall back to the drawing if the photo is missing
+      img.src = x.photo; svg.replaceWith(img);
+    });
+  }).catch(() => {});
   update();
 })();
 </script>
